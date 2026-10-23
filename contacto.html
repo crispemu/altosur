@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto — Ingeniería Alto Sur SPA</title>
+  <meta name="description" content="Contacta a Ingeniería Alto Sur SPA. Augusto Matte 1941, Quinta Normal, Santiago. contacto@altosur.cl">
+  <link rel="icon" type="image/png" href="images/cropped-Icono-Solo-2-192x192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="hazard"></div>
+    <div class="header-inner container">
+      <a href="index.html" class="brand" aria-label="Ingeniería Alto Sur SPA — Inicio">
+        <img src="images/cropped-Diag-2-300x75.png" alt="Ingeniería Alto Sur SPA" class="brand-logo">
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="nosotros.html">Quiénes Somos</a>
+        <a href="servicios.html">Servicios</a>
+        <a href="sectores.html">Sectores</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="trabaja.html">Trabaja con Nosotros</a>
+        <a href="contacto.html" class="nav-cta">Contacto</a>
+      </nav>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="content">
+
+    <section class="hero">
+      <div class="hero__media">
+        <img src="images/Banner-1-V2-1.jpg" alt="Contacto Alto Sur">
+      </div>
+      <div class="hero__inner">
+        <span class="eyebrow">Contacto</span>
+        <h1>Hablemos de tu <span class="accent">operación</span></h1>
+        <p class="hero__sub">Datos institucionales, ubicación y canales de contacto de Ingeniería Alto Sur SPA.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="reveal">
+            <div class="section-head" style="margin-bottom:1.5rem;">
+              <span class="eyebrow">Datos institucionales</span>
+              <h2>Información de contacto</h2>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__label">Dirección</span>
+              <span class="contact-item__value">Augusto Matte 1941, Quinta Normal, Santiago, Chile</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__label">Correo</span>
+              <span class="contact-item__value"><a href="mailto:contacto@altosur.cl">contacto@altosur.cl</a></span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__label">Reclutamiento</span>
+              <span class="contact-item__value"><a href="mailto:reclutamiento@altosur.cl">reclutamiento@altosur.cl</a></span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__label">Sitio web</span>
+              <span class="contact-item__value"><a href="https://www.altosur.cl" target="_blank" rel="noopener">www.altosur.cl</a></span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item__label">Instagram</span>
+              <span class="contact-item__value"><a href="https://www.instagram.com/ing_altosur" target="_blank" rel="noopener">@ing_altosur</a></span>
+            </div>
+
+            <div class="social-row">
+              <a class="social" href="https://www.instagram.com/ing_altosur" target="_blank" rel="noopener">@ing_altosur</a>
+              <a class="social" href="#" rel="noopener">LinkedIn</a>
+              <a class="social" href="#" rel="noopener">Facebook</a>
+              <a class="social" href="#" rel="noopener">WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="reveal">
+            <div class="section-head" style="margin-bottom:1.5rem;">
+              <span class="eyebrow">Formulario</span>
+              <h2>Envíanos un mensaje</h2>
+            </div>
+            <form class="form" action="#" method="post" onsubmit="return false;">
+              <div class="form-row">
+                <div class="field">
+                  <label for="nombre">Nombre</label>
+                  <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+                </div>
+                <div class="field">
+                  <label for="telefono">Teléfono</label>
+                  <input type="tel" id="telefono" name="telefono" placeholder="+56 9 ...">
+                </div>
+              </div>
+              <div class="field">
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" name="correo" placeholder="tucorreo@empresa.cl" required>
+              </div>
+              <div class="field">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos tu requerimiento..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn--gold">Enviar formulario</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="hazard"></div>
+    <div class="footer-inner container">
+      <div class="footer-brand">
+        <img src="images/cropped-Diag-2-300x75.png" alt="Ingeniería Alto Sur SPA">
+        <p>Mantenimiento industrial integral de plantas mineras, industriales y refinerías.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegación</h4>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Quiénes Somos</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="sectores.html">Sectores</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="clientes.html">Clientes</a></li>
+          <li><a href="trabaja.html">Trabaja con Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:contacto@altosur.cl">contacto@altosur.cl</a></li>
+          <li><a href="mailto:reclutamiento@altosur.cl">reclutamiento@altosur.cl</a></li>
+          <li>Augusto Matte 1941, Quinta Normal, Santiago</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© <span data-year>2026</span> Ingeniería Alto Sur SPA. Todos los derechos reservados.</span>
+        <span>www.altosur.cl</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
