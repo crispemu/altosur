@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alto Sur — Sistema de Acreditación WebControl (Prototipo UI)</title>
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-header: #0f172a;
+      --bg-header-sub: #1e293b;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.18);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      font-size: 13.5px;
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Window Titlebar & Header */
+    .app-shell-bar {
+      background: var(--bg-header);
+      color: #f8fafc;
+      padding: 12px 24px 0 24px;
+      border-bottom: 1px solid #334155;
+      user-select: none;
+    }
+
+    .app-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+    }
+
+    .brand-title h1 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+    }
+
+    .brand-title p {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .env-pill {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .env-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    /* Free Navigation Tabs */
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid transparent;
+      border-bottom: none;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px 8px 0 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover {
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tab-btn.active {
+      background: var(--bg-app);
+      color: var(--text-main);
+      border-color: #334155;
+    }
+
+    .tab-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #334155;
+      color: #e2e8f0;
+    }
+
+    .tab-btn.active .tab-badge {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Main Content Container */
+    .main-container {
+      flex: 1;
+      max-width: 1460px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* Cards & Toolbars */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .toolbar-card {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .folder-picker-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 320px;
+    }
+
+    .field-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      font-size: 12.5px;
+    }
+
+    .input-control, .select-control {
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input-control:focus, .select-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .input-path {
+      flex: 1;
+      background: #f8fafc;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 12.5px;
+      color: #334155;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+    }
+
+    .btn-warning {
+      background: var(--warning);
+      color: #ffffff;
+    }
+    .btn-warning:hover:not(:disabled) {
+      background: #b45309;
+    }
+
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+
+    .btn-icon {
+      padding: 5px 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s;
+    }
+    .btn-icon:hover {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+    }
+
+    /* KPI Filter Cards (Screen 1) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(200px, 1fr)) minmax(240px, 1.2fr);
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card:hover {
+      border-color: #93c5fd;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .kpi-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .kpi-card.kpi-complete.active {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .kpi-card.kpi-incomplete.active {
+      border-color: var(--warning);
+      background: var(--warning-soft);
+    }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .kpi-complete .kpi-value { color: var(--success); }
+    .kpi-incomplete .kpi-value { color: var(--warning); }
+
+    .kpi-hint {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .search-box-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input-wrap input {
+      width: 100%;
+      padding-left: 32px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    /* Filter Active Bar */
+    .filter-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: #e2e8f0;
+      border-radius: 6px;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    /* Table Styles */
+    .table-card {
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      background: #f8fafc;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 11px 12px;
+      border-bottom: 2px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    tbody tr.row-selected {
+      background: #eff6ff;
+    }
+
+    tbody tr.row-error {
+      background: #fef2f2;
+    }
+
+    .col-center {
+      text-align: center;
+    }
+
+    .rut-cell {
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-weight: 600;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dv-alert-badge {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      font-family: 'Segoe UI', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      cursor: help;
+    }
+
+    .name-cell {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .rol-pill {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .files-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      cursor: help;
+    }
+
+    .files-count.has-unmapped {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: #fde68a;
+    }
+
+    .files-count.all-ok {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #bbf7d0;
+    }
+
+    .doc-cell {
+      text-align: center;
+      cursor: help;
+      font-size: 15px;
+      user-select: none;
+    }
+
+    .doc-missing {
+      color: #94a3b8;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-complete {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .status-incomplete {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid #fde68a;
+    }
+
+    .status-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .status-queue {
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .status-uploading {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    /* Footer Actions Bar */
+    .actions-footer {
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .actions-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Screen 2: Connection & Progress */
+    .connection-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 1100px) {
+      .connection-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .prereq-banner {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .imc-banner {
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      color: #6b21a8;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Progress Bar & Mini KPIs */
+    .progress-bar-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
+      transition: width 0.25s ease;
+    }
+
+    .mini-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .mini-kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      text-align: center;
+    }
+
+    .mini-kpi strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+
+    .mini-kpi span {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .quick-filters-bar {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+    }
+
+    .pill-filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .pill-btn.active {
+      background: var(--bg-header);
+      color: #ffffff;
+      border-color: var(--bg-header);
+    }
+
+    /* Spin animation for uploading */
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .spin-icon {
+      display: inline-block;
+      animation: spin 1s linear infinite;
+    }
+
+    /* Live Terminal Console */
+    .console-card {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius);
+      border: 1px solid #334155;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .console-header {
+      background: #1e293b;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #334155;
+    }
+
+    .console-body {
+      height: 170px;
+      overflow-y: auto;
+      padding: 10px 14px;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .log-line {
+      margin-bottom: 2px;
+      word-break: break-word;
+    }
+    .log-time { color: #64748b; margin-right: 6px; }
+    .log-info { color: #93c5fd; }
+    .log-ok { color: #4ade80; }
+    .log-warn { color: #fbbf24; }
+    .log-err { color: #f87171; }
+
+    /* Custom Floating Tooltip */
+    #floating-tooltip {
+      position: fixed;
+      z-index: 9999;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 9px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      line-height: 1.45;
+      max-width: 340px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid #334155;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.08s ease;
+    }
+
+    #floating-tooltip.visible {
+      opacity: 1;
+    }
+
+    #floating-tooltip .tt-title {
+      font-weight: 700;
+      color: #60a5fa;
+      margin-bottom: 4px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 3px;
+    }
+
+    #floating-tooltip .tt-meta {
+      color: #cbd5e1;
+      font-size: 11.5px;
+    }
+
+    #floating-tooltip .tt-warn {
+      color: #fbbf24;
+      margin-top: 4px;
+    }
+
+    #floating-tooltip .tt-err {
+      color: #f87171;
+      font-weight: 600;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 5000;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      max-height: 65vh;
+      overflow-y: auto;
+    }
+
+    .modal-textarea {
+      width: 100%;
+      min-height: 200px;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 12.5px;
+      padding: 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: #f8fafc;
+      resize: vertical;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .folder-file-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .folder-file-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .folder-file-item.unmapped {
+      background: var(--warning-soft);
+      border-color: #fde68a;
+    }
+
+    /* Toast notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 9500;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Free Tabs -->
+  <header class="app-shell-bar">
+    <div class="app-header-top">
+      <div class="brand">
+        <div class="brand-logo">AS</div>
+        <div class="brand-title">
+          <h1>Alto Sur — Sistema de Acreditación WebControl</h1>
+          <p>Prototipo Interactivo de Escritorio • Módulo 2 (Inventario y Carga Automatizada)</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="env-pill"><span class="env-dot"></span> Modo Demo Presentación</span>
+        <span class="env-pill" id="header-maint-code">Mantención: MANT-ANG-202611</span>
+      </div>
+    </div>
+
+    <nav class="tabs-bar" aria-label="Navegación principal">
+      <button class="tab-btn active" data-tab="inventory" id="tab-btn-inventory">
+        📋 Inventario Documental
+        <span class="tab-badge" id="badge-inv-count">8</span>
+      </button>
+      <button class="tab-btn" data-tab="upload" id="tab-btn-upload">
+        ☁️ Carga y Monitoreo WebControl
+        <span class="tab-badge" id="badge-upload-status">En espera</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="main-container">
+
+    <!-- =========================================================
+         PANTALLA 1: INVENTARIO DOCUMENTAL
+         ========================================================= -->
+    <section id="screen-inventory" class="screen active">
+
+      <!-- Folder Selector Card -->
+      <div class="card toolbar-card">
+        <div class="folder-picker-group">
+          <span class="field-label">Carpeta de Mantención:</span>
+          <input type="text" class="input-control input-path" id="root-folder-path"
+                 value="C:\Mantenciones\2026-11_Anglo_LosBronces" readonly />
+          <button class="btn btn-secondary" id="btn-browse-folder">Examinar...</button>
+          <button class="btn btn-primary" id="btn-rescan">🔄 Re-escanear</button>
+        </div>
+        <div style="font-size: 12px; color: var(--text-secondary);" id="last-scan-label">
+          Último escaneo: Hoy 17:20:00
+        </div>
+      </div>
+
+      <!-- 3 KPI Cards (Interactive Filters) + Search Box -->
+      <div class="kpi-grid">
+        <button class="kpi-card active" data-inv-filter="all" id="kpi-all">
+          <div class="kpi-top">
+            <span class="kpi-label">Trabajadores</span>
+            <span>👥</span>
+          </div>
+          <div class="kpi-value" id="kpi-val-all">0</div>
+          <div class="kpi-hint">Clic para ver nómina completa</div>
+        </button>
+
+        <button class="kpi-card kpi-complete" data-inv-filter="complete" id="kpi-complete">
+          <div class="kpi-top">
+            <span class="kpi-label">Completos</span>
+            <span>✅</span>
+          </div>
+          <div class="kpi-value" id="kpi-val-complete">0</div>
+          <div class="kpi-hint">100% docs + RUT válido</div>
+        </button>
+
+        <button class="kpi-card kpi-incomplete" data-inv-filter="incomplete" id="kpi-incomplete">
+          <div class="kpi-top">
+            <span class="kpi-label">Incompletos / Alertas</span>
+            <span>⚠️</span>
+          </div>
+          <div class="kpi-value" id="kpi-val-incomplete">0</div>
+          <div class="kpi-hint">Faltantes o DV inválido</div>
+        </button>
+
+        <div class="search-box-card">
+          <span class="field-label">Buscar Trabajador:</span>
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="input-control" id="inv-search"
+                   placeholder="RUT, nombre o rol (ej. Bodeguero)..." />
+          </div>
+          <span style="font-size: 11px; color: var(--text-muted);">
+            Patrón de carpeta: [RUT]_[NOMBRES]_[ROL]
+          </span>
+        </div>
+      </div>
+
+      <!-- Active Filter Bar -->
+      <div class="filter-status-bar">
+        <span id="inv-filter-summary">Mostrando: Todos los trabajadores (8)</span>
+        <button class="btn btn-secondary btn-sm" id="btn-clear-inv-filter" style="display:none;">
+          ✕ Limpiar filtro
+        </button>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="card table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>RUT</th>
+                <th>Nombre Completo</th>
+                <th>Rol / Cargo</th>
+                <th class="col-center">Archivos</th>
+                <th class="col-center">Cédula</th>
+                <th class="col-center">Contrato</th>
+                <th class="col-center">Ex. Preoc.</th>
+                <th class="col-center">Ex. Alt. Geo.</th>
+                <th class="col-center">IRL (ODI)</th>
+                <th class="col-center">Reglam. Int.</th>
+                <th>Estado</th>
+                <th class="col-center">Carpeta</th>
+              </tr>
+            </thead>
+            <tbody id="inv-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="actions-footer">
+          <div class="actions-group">
+            <button class="btn btn-warning" id="btn-export-missing">📋 Copiar / Exportar Faltantes</button>
+            <button class="btn btn-secondary" id="btn-export-inv-csv">📊 Exportar Inventario Excel (.csv)</button>
+          </div>
+          <div style="font-size: 12px; color: var(--text-secondary);">
+            💡 Pasa el cursor sobre cualquier <strong>✅</strong> o contador de <strong>Archivos</strong> para ver metadatos extraídos.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: CARGA Y MONITOREO WEBCONTROL
+         ========================================================= -->
+    <section id="screen-upload" class="screen">
+
+      <!-- Connection & Progress Row -->
+      <div class="connection-grid">
+        <!-- Connection & Version Panel -->
+        <div class="card panel-card">
+          <div class="panel-title">
+            <span>⚙️ Configuración de Portal WebControl</span>
+            <span style="font-size: 11px; color: var(--primary);" id="portal-url-label">webcontrol.anglochile.cl/Webcontrol42</span>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field" style="flex: 1.4;">
+              <label class="field-label" for="portal-version">Versión / Faena Objetivo</label>
+              <select class="select-control" id="portal-version">
+                <option value="anglo">Anglo American — WebControl 4.2 (Moderna)</option>
+                <option value="caserones">Minera Caserones — WebControl Clásica</option>
+              </select>
+            </div>
+            <div class="form-field" id="division-field-wrap">
+              <label class="field-label" for="portal-division">División / Operación</label>
+              <select class="select-control" id="portal-division">
+                <option value="LOS_BRONCES">LOS_BRONCES</option>
+                <option value="CHAGRES">CHAGRES</option>
+                <option value="EL_SOLDADO">EL_SOLDADO</option>
+                <option value="TORTOLAS">TORTOLAS</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label class="field-label" for="wc-user">Usuario WebControl</label>
+              <input type="text" class="input-control" id="wc-user" value="15.579.579-4 (ADMIN)" />
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="wc-pass">Contraseña</label>
+              <input type="password" class="input-control" id="wc-pass" value="••••••••••••" />
+            </div>
+          </div>
+
+          <div class="prereq-banner" id="banner-anglo-order">
+            <span>🔗</span>
+            <span><strong>Orden estricto Anglo:</strong> 1° Cédula y Exámenes ➔ 2° Contrato ➔ 3° IRL (ODI) y Reglamento Interno.</span>
+          </div>
+          <div class="imc-banner" id="banner-caserones-imc" style="display:none;">
+            <span>🩺</span>
+            <span><strong>Modo Caserones Clásico:</strong> Activa extracción e inyección de campo <strong>IMC</strong> desde Exámenes Médicos.</span>
+          </div>
+        </div>
+
+        <!-- Execution Progress Panel -->
+        <div class="card panel-card">
+          <div class="panel-title">
+            <span>📈 Progreso de Carga Masiva</span>
+            <strong id="progress-pct-label" style="color: var(--primary);">0% (0 / 0)</strong>
+          </div>
+
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="upload-progress-fill"></div>
+          </div>
+
+          <div class="mini-kpis">
+            <div class="mini-kpi">
+              <strong id="up-kpi-selected" style="color: var(--primary);">0</strong>
+              <span>Seleccionados</span>
+            </div>
+            <div class="mini-kpi">
+              <strong id="up-kpi-done" style="color: var(--success);">0</strong>
+              <span>Cargados ✅</span>
+            </div>
+            <div class="mini-kpi">
+              <strong id="up-kpi-err" style="color: var(--danger);">0</strong>
+              <span>Con Error ⚠️</span>
+            </div>
+            <div class="mini-kpi">
+              <strong id="up-kpi-queue" style="color: var(--text-secondary);">0</strong>
+              <span>En Cola ⏳</span>
+            </div>
+          </div>
+
+          <div class="actions-group" style="margin-top: auto;">
+            <button class="btn btn-success" id="btn-start-upload">▶ Iniciar Carga</button>
+            <button class="btn btn-warning" id="btn-pause-upload" disabled>⏸ Pausar</button>
+            <button class="btn btn-secondary" id="btn-reset-upload">↺ Reiniciar Demo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upload Table Card -->
+      <div class="card table-card">
+        <div class="quick-filters-bar">
+          <div class="pill-filter-group">
+            <button class="pill-btn active" data-up-filter="all">Todos</button>
+            <button class="pill-btn" data-up-filter="done">Cargados ✅</button>
+            <button class="pill-btn" data-up-filter="error">Con Error ⚠️</button>
+            <button class="pill-btn" data-up-filter="queue">En Cola ⏳</button>
+          </div>
+          <div class="actions-group">
+            <button class="btn btn-secondary btn-sm" id="btn-select-complete">☑ Seleccionar solo Completos</button>
+            <button class="btn btn-secondary btn-sm" id="btn-export-upload-csv">📊 Exportar Reporte Final (.csv)</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-center" style="width: 42px;">
+                  <input type="checkbox" id="master-checkbox" title="Seleccionar / deseleccionar todos los visibles" />
+                </th>
+                <th>RUT</th>
+                <th>Nombre Completo</th>
+                <th>Rol / Cargo</th>
+                <th class="col-center">Cédula</th>
+                <th class="col-center">Contrato</th>
+                <th class="col-center">Ex. Preoc.</th>
+                <th class="col-center">Ex. Alt. Geo.</th>
+                <th class="col-center">IRL (ODI)</th>
+                <th class="col-center">Reglam. Int.</th>
+                <th>Estado General</th>
+              </tr>
+            </thead>
+            <tbody id="upload-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Live Console -->
+      <div class="console-card">
+        <div class="console-header">
+          <span>🖥️ Consola de Eventos en Vivo (Bot RPA Playwright)</span>
+          <button class="btn btn-secondary btn-sm" id="btn-clear-console" style="padding: 2px 8px; font-size: 11px;">Limpiar consola</button>
+        </div>
+        <div class="console-body" id="console-body"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Custom Tooltip -->
+  <div id="floating-tooltip" role="tooltip"></div>
+
+  <!-- Modal: Missing Docs Summary -->
+  <div class="modal-backdrop" id="modal-missing">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📋 Resumen de Documentación Faltante / Alertas</h3>
+        <button class="modal-close" data-close-modal="modal-missing">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 10px;">
+          Mensaje listo para copiar y enviar por WhatsApp o correo electrónico al equipo de terreno:
+        </p>
+        <textarea class="modal-textarea" id="missing-summary-text" readonly></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal="modal-missing">Cerrar</button>
+        <button class="btn btn-primary" id="btn-copy-missing">📋 Copiar al portapapeles</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Simulated Windows Folder View -->
+  <div class="modal-backdrop" id="modal-folder">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📂 Explorador de Carpeta del Trabajador</h3>
+        <button class="modal-close" data-close-modal="modal-folder">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 4px;">Ruta local en Windows:</div>
+        <div class="input-control input-path" id="modal-folder-path" style="padding: 8px 10px; word-break: break-all;"></div>
+        <ul class="folder-file-list" id="modal-folder-files"></ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-close-modal="modal-folder">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // 1. DEFINICIÓN DE TIPOS DE DOCUMENTOS (ORDEN PRERREQUISITOS)
+      // ============================================================
+      const DOC_TYPES = [
+        { key: 'cedula',     label: 'Cédula',       level: 1, wcName: 'Cedula de Identidad' },
+        { key: 'exPreoc',    label: 'Ex. Preoc.',   level: 1, wcName: 'Examen Preocupacional' },
+        { key: 'exAltGeo',   label: 'Ex. Alt. Geo.',level: 1, wcName: 'Examen Alt Geografica.' },
+        { key: 'contrato',   label: 'Contrato',     level: 2, wcName: 'Cont Trabajo Laboral + Anexo' },
+        { key: 'irl',        label: 'IRL (ODI)',    level: 3, wcName: 'I.R.L.(ODI)' },
+        { key: 'reglamento', label: 'Reglam. Int.', level: 3, wcName: 'Firma Reglamento Interno Emp.' }
+      ];
+
+      // ============================================================
+      // 2. VALIDADOR RUT CHILENO (ALGORITMO MÓDULO 11) Y PARSER
+      // ============================================================
+      function validateRutDV(rawRut) {
+        const clean = String(rawRut || '').replace(/[^0-9kK]/g, '').toUpperCase();
+        if (clean.length < 2) return { valid: false, formatted: rawRut, expected: '?' };
+        const body = clean.slice(0, -1);
+        const dv = clean.slice(-1);
+        let sum = 0;
+        let mul = 2;
+        for (let i = body.length - 1; i >= 0; i--) {
+          sum += parseInt(body[i], 10) * mul;
+          mul = mul === 7 ? 2 : mul + 1;
+        }
+        const res = 11 - (sum % 11);
+        const expected = res === 11 ? '0' : res === 10 ? 'K' : String(res);
+        const formattedBody = body.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return {
+          valid: dv === expected,
+          formatted: formattedBody + '-' + dv,
+          rawClean: clean,
+          dv,
+          expected
+        };
+      }
+
+      function parseFolderName(folderName) {
+        const tokens = folderName.split('_').filter(Boolean);
+        const rawRut = tokens[0] || '';
+        const rol = tokens.length > 1 ? tokens[tokens.length - 1] : 'SIN ROL';
+        const nombre = tokens.length > 2 ? tokens.slice(1, -1).join(' ') : 'SIN NOMBRE';
+        const rutInfo = validateRutDV(rawRut);
+        return { folderName, rawRut, rol, nombre, rutInfo };
+      }
+
+      // ============================================================
+      // 3. DATOS DEMO REALISTAS (8 CARPETAS DE TRABAJADORES)
+      // ============================================================
+      const SAMPLE_FOLDERS = [
+        {
+          folder: '155795794_CRISTIAN_ARIEL_PEÑA_MUÑOZ_BODEGUERO',
+          extraFiles: [],
+          docs: {
+            cedula:     { file: 'MANT-ANG-202611_155795794_CEDULA.pdf', size: '640 KB', date: '2026-11-18 10:12', meta: { vencimiento: '2028-05-14' } },
+            contrato:   { file: 'MANT-ANG-202611_155795794_CONTRATO.pdf', size: '1.2 MB', date: '2026-11-19 16:40', meta: { tipo: 'PLAZO FIJO', cargo: 'BODEGUERO', base: '$1.050.000', bruto: '$1.380.000', inicio: '2026-11-22', termino: '2026-12-10', ost: 'OST-45012' } },
+            exPreoc:    { file: 'MANT-ANG-202611_155795794_EX_PREOC.pdf', size: '890 KB', date: '2026-11-17 09:30', meta: { entidad: 'ACHS', vencimiento: '2027-09-15', imc: '24.6' } },
+            exAltGeo:   { file: 'MANT-ANG-202611_155795794_EX_ALT_GEO.pdf', size: '780 KB', date: '2026-11-17 09:32', meta: { entidad: 'ACHS', vencimiento: '2027-09-15', imc: '24.6' } },
+            irl:        { file: 'MANT-ANG-202611_155795794_IRL.pdf', size: '510 KB', date: '2026-11-19 17:05', meta: { ost: 'OST-45012', terminoOst: '2026-12-10' } },
+            reglamento: { file: 'MANT-ANG-202611_155795794_REGLAMENTO.pdf', size: '420 KB', date: '2026-11-19 17:10', meta: {} }
+          }
+        },
+        {
+          folder: '16452129K_JUAN_CARLOS_PEREZ_SOTO_MECANICO',
+          extraFiles: [],
+          docs: {
+            cedula:     { file: 'MANT-ANG-202611_16452129K_CEDULA.jpg', size: '520 KB', date: '2026-11-18 11:05', meta: { vencimiento: '2027-11-20' } },
+            contrato:   { file: 'MANT-ANG-202611_16452129K_CONTRATO.pdf', size: '1.3 MB', date: '2026-11-19 15:20', meta: { tipo: 'POR OBRA o CONTRATO', cargo: 'MECANICO', base: '$1.350.000', bruto: '$1.790.000', inicio: '2026-11-22', termino: '2026-12-10', ost: 'OST-45012' }, ignoredOld: 'MANT-ANG-202611_16452129K_CONTRATO_v1.pdf (14/11)' },
+            exPreoc:    { file: 'MANT-ANG-202611_16452129K_EX_PREOC.pdf', size: '910 KB', date: '2026-11-16 14:15', meta: { entidad: 'IST', vencimiento: '2027-06-30', imc: '26.1' } },
+            exAltGeo:   { file: 'MANT-ANG-202611_16452129K_EX_ALT_GEO.pdf', size: '840 KB', date: '2026-11-16 14:18', meta: { entidad: 'IST', vencimiento: '2027-06-30', imc: '26.1' } },
+            irl:        { file: 'MANT-ANG-202611_16452129K_IRL.pdf', size: '490 KB', date: '2026-11-19 18:00', meta: { ost: 'OST-45012', terminoOst: '2026-12-10' } },
+            reglamento: { file: 'MANT-ANG-202611_16452129K_REGLAMENTO.pdf', size: '415 KB', date: '2026-11-19 18:04', meta: {} }
+          }
+        },
+        {
+          folder: '149813322_PEDRO_ANTONIO_CASTILLO_ROJAS_ELECTRICO',
+          extraFiles: ['anexo_herramientas_firmado.pdf', 'certificado_sec_extra.pdf'],
+          docs: {
+            cedula:     { file: 'MANT-ANG-202611_149813322_CEDULA.pdf', size: '605 KB', date: '2026-11-17 12:10', meta: { vencimiento: '2029-02-01' } },
+            contrato:   { file: 'MANT-ANG-202611_149813322_CONTRATO.pdf', size: '1.1 MB', date: '2026-11-19 14:00', meta: { tipo: 'PLAZO FIJO', cargo: 'ELECTRICO', base: '$1.280.000', bruto: '$1.690.000', inicio: '2026-11-22', termino: '2026-12-10', ost: 'OST-45012' } },
+            exPreoc:    { file: 'MANT-ANG-202611_149813322_EX_PREOC.pdf', size: '870 KB', date: '2026-11-15 10:00', meta: { entidad: 'MUTUAL', vencimiento: '2027-08-12', imc: '27.3' } },
+            exAltGeo:   { file: 'MANT-ANG-202611_149813322_EX_ALT_GEO.pdf', size: '810 KB', date: '2026-11-15 10:05', meta: { entidad: 'MUTUAL', vencimiento: '2027-08-12', imc: '27.3' } },
+            irl:        { file: 'MANT-ANG-202611_149813322_IRL.pdf', size: '530 KB', date: '2026-11-19 16:10', meta: { ost: 'OST-45012', terminoOst: '2026-12-10' } },
+            reglamento: { file: 'MANT-ANG-202611_149813322_REGLAMENTO.pdf', size: '430 KB', date: '2026-11-19 16:15', meta: {} }
+          }
+        },
+        {
+          folder: '198765430_DIEGO_ALEJANDRO_SILVA_VEGA_RIGGER',
+          extraFiles: [],
+          simulateErrorOnDoc: 'contrato',
+          simulatedErrorMsg: 'Prerrequisito bloqueado: Cédula aún pendiente de validación en WebControl o peso excede límite.',
+          docs: {
+            cedula:     { file: 'MANT-ANG-202611_198765430_CEDULA.pdf', size: '590 KB', date: '2026-11-18 08:45', meta: { vencimiento: '2027-04-18' } },
+            contrato:   { file: 'MANT-ANG-202611_198765430_CONTRATO.pdf', size: '5.4 MB', date: '2026-11-19 19:10', meta: { tipo: 'PLAZO FIJO', cargo: 'RIGGER', base: '$1.150.000', bruto: '$1.520.000', inicio: '2026-11-22', termino: '2026-12-10', ost: 'OST-45012' } },
+            exPreoc:    { file: 'MANT-ANG-202611_198765430_EX_PREOC.pdf', size: '940 KB', date: '2026-11-16 11:20', meta: { entidad: 'WORKMED', vencimiento: '2027-10-05', imc: '25.8' } },
+            exAltGeo:   { file: 'MANT-ANG-202611_198765430_EX_ALT_GEO.pdf', size: '905 KB', date: '2026-11-16 11:25', meta: { entidad: 'WORKMED', vencimiento: '2027-10-05', imc: '25.8' } },
+            irl:        { file: 'MANT-ANG-202611_198765430_IRL.pdf', size: '500 KB', date: '2026-11-19 19:15', meta: { ost: 'OST-45012', terminoOst: '2026-12-10' } },
+            reglamento: { file: 'MANT-ANG-202611_198765430_REGLAMENTO.pdf', size: '410 KB', date: '2026-11-19 19:20', meta: {} }
+          }
+        },
+        {
+          folder: '123456785_ROBERTO_LUIS_CONTRERAS_MORALES_SUPERVISOR',
+          extraFiles: [],
+          docs: {
+            cedula:     { file: 'MANT-ANG-202611_123456785_CEDULA.pdf', size: '615 KB', date: '2026-11-17 15:30', meta: { vencimiento: '2028-09-30' } },
+            contrato:   { file: 'MANT-ANG-202611_123456785_CONTRATO.pdf', size: '1.4 MB', date: '2026-11-19 11:00', meta: { tipo: 'PLAZO INDEFINIDO', cargo: 'SUPERVISOR', base: '$1.950.000', bruto: '$2.480.000', inicio: '2025-03-01', termino: 'INDEFINIDO', ost: 'OST-45012' } },
+            exPreoc:    { file: 'MANT-ANG-202611_123456785_EX_PREOC.pdf', size: '860 KB', date: '2026-11-14 09:00', meta: { entidad: 'PULSO SALUD', vencimiento: '2027-05-22', imc: '26.9' } },
+            exAltGeo:   { file: 'MANT-ANG-202611_123456785_EX_ALT_GEO.pdf', size: '820 KB', date: '2026-11-14 09:05', meta: { entidad: 'PULSO SALUD', vencimiento: '2027-05-22', imc: '26.9' } },
+            irl:        { file: 'MANT-ANG-202611_123456785_IRL.pdf', size: '540 KB', date: '2026-11-19 11:15', meta: { ost: 'OST-45012', terminoOst: '2026-12-10' } },
+            reglamento: { file: 'MANT-ANG-202611_123456785_REGLAMENTO.pdf', size: '445 KB', date: '2026-11-19 11:20', meta: {} }
+          }
+        },
+        {
+          folder: '182345679_CARLOS_ANDRES_MUÑOZ_DIAZ_SOLDADOR',
+          extraFiles: ['examen_altura_escaneado.pdf'],
+          docs: {
+            cedula:     { file: 'MANT-ANG-202611_182345679_CEDULA.pdf', size: '580 KB', date: '2026-11-18 14:20', meta: { vencimiento: '2027-12-01' } },
+            contrato:   { file: 'MANT-ANG-202611_182345679_CONTRATO.pdf', size: '1.2 MB', date: '2026-11-19 16:00', meta: { tipo: 'PLAZO FIJO', cargo: 'SOLDADOR', base: '$1.300.000', bruto: '$1.710.000', inicio: '2026-11-22', termino: '2026-12-10', ost: 'OST-45012' } },
+            exPreoc:    { file: 'MANT-ANG-202611_182345679_EX_PREOC.pdf', size: '910 KB', date: '2026-11-16 10:15', meta: { entidad: 'ACHS', vencimiento: '2027-07-11', imc: '28.0' } },
+            exAltGeo:   null,
+            irl:        { file: 'MANT-ANG-202611_182345679_IRL.pdf', size: '505 KB', date: '2026-11-19 16:05', meta: { ost: 'OST-45012', terminoOst: '2026-12-10' } },
+            reglamento: null
+          }
+        },
+        {
+          folder: '201112222_MATIAS_IGNACIO_TORRES_GOMEZ_AYUDANTE',
+          extraFiles: [],
+          docs: {
+            cedula:     { file: 'MANT-ANG-202611_201112222_CEDULA.jpg', size: '480 KB', date: '2026-11-19 09:10', meta: { vencimiento: '2028-03-15' } },
+            contrato:   { file: 'MANT-ANG-202611_201112222_CONTRATO.pdf', size: '1.1 MB', date: '2026-11-19 17:45', meta: { tipo: 'PLAZO FIJO', cargo: 'AYUDANTE', base: '$850.000', bruto: '$1.120.000', inicio: '2026-11-22', termino: '2026-12-10', ost: 'OST-45012' } },
+            exPreoc:    null,
+            exAltGeo:   null,
+            irl:        null,
+            reglamento: null
+          }
+        },
+        {
+          folder: '176543219_LUIS_FELIPE_VERGARA_RUIZ_OPERADOR',
+          extraFiles: [],
+          docs: {
+            cedula:     { file: 'MANT-ANG-202611_176543219_CEDULA.pdf', size: '610 KB', date: '2026-11-18 12:00', meta: { vencimiento: '2028-01-20' } },
+            contrato:   { file: 'MANT-ANG-202611_176543219_CONTRATO.pdf', size: '1.2 MB', date: '2026-11-19 15:00', meta: { tipo: 'PLAZO FIJO', cargo: 'OPERADOR', base: '$1.400.000', bruto: '$1.850.000', inicio: '2026-11-22', termino: '2026-12-10', ost: 'OST-45012' } },
+            exPreoc:    { file: 'MANT-ANG-202611_176543219_EX_PREOC.pdf', size: '870 KB', date: '2026-11-15 11:00', meta: { entidad: 'IST', vencimiento: '2027-08-08', imc: '25.2' } },
+            exAltGeo:   { file: 'MANT-ANG-202611_176543219_EX_ALT_GEO.pdf', size: '830 KB', date: '2026-11-15 11:05', meta: { entidad: 'IST', vencimiento: '2027-08-08', imc: '25.2' } },
+            irl:        { file: 'MANT-ANG-202611_176543219_IRL.pdf', size: '515 KB', date: '2026-11-19 15:10', meta: { ost: 'OST-45012', terminoOst: '2026-12-10' } },
+            reglamento: { file: 'MANT-ANG-202611_176543219_REGLAMENTO.pdf', size: '410 KB', date: '2026-11-19 15:15', meta: {} }
+          }
+        }
+      ];
+
+      // ============================================================
+      // 4. ESTADO DE LA APLICACIÓN
+      // ============================================================
+      let workers = [];
+      let invFilter = 'all';
+      let invSearch = '';
+      let upFilter = 'all';
+      let portalVersion = 'anglo';
+      let isUploading = false;
+      let isPaused = false;
+      let uploadRunId = 0;
+
+      function buildWorkerState() {
+        workers = SAMPLE_FOLDERS.map((item, idx) => {
+          const parsed = parseFolderName(item.folder);
+          const mappedCount = DOC_TYPES.filter(d => Boolean(item.docs[d.key])).length;
+          const totalFiles = mappedCount + item.extraFiles.length;
+          const allDocsPresent = mappedCount === DOC_TYPES.length;
+          const isComplete = allDocsPresent && parsed.rutInfo.valid;
+
+          const uploadStates = {};
+          const uploadErrors = {};
+          const uploadTimes = {};
+          DOC_TYPES.forEach(d => {
+            uploadStates[d.key] = item.docs[d.key] ? 'queue' : 'missing';
+          });
+
+          return {
+            id: idx + 1,
+            ...parsed,
+            docs: item.docs,
+            extraFiles: item.extraFiles,
+            mappedCount,
+            totalFiles,
+            allDocsPresent,
+            isComplete,
+            simulateErrorOnDoc: item.simulateErrorOnDoc || null,
+            simulatedErrorMsg: item.simulatedErrorMsg || null,
+            selected: isComplete,
+            overallUploadStatus: isComplete ? 'queue' : 'incomplete',
+            uploadStates,
+            uploadErrors,
+            uploadTimes
+          };
+        });
+      }
+
+      // ============================================================
+      // 5. UTILIDADES DE UI: TOAST, TOOLTIP Y CONSOLA
+      // ============================================================
+      const tooltipEl = document.getElementById('floating-tooltip');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function showTooltip(target, htmlContent) {
+        tooltipEl.innerHTML = htmlContent;
+        tooltipEl.classList.add('visible');
+        const rect = target.getBoundingClientRect();
+        const ttRect = tooltipEl.getBoundingClientRect();
+        let left = rect.left + rect.width / 2 - ttRect.width / 2;
+        let top = rect.top - ttRect.height - 8;
+
+        if (left < 10) left = 10;
+        if (left + ttRect.width > window.innerWidth - 10) {
+          left = window.innerWidth - ttRect.width - 10;
+        }
+        if (top < 10) {
+          top = rect.bottom + 8;
+        }
+        tooltipEl.style.left = left + 'px';
+        tooltipEl.style.top = top + 'px';
+      }
+
+      function hideTooltip() {
+        tooltipEl.classList.remove('visible');
+      }
+
+      document.addEventListener('mouseover', (e) => {
+        const target = e.target.closest('[data-tooltip]');
+        if (target) {
+          showTooltip(target, target.getAttribute('data-tooltip'));
+        }
+      });
+
+      document.addEventListener('mouseout', (e) => {
+        const target = e.target.closest('[data-tooltip]');
+        if (target) hideTooltip();
+      });
+
+      function nowTime() {
+        const d = new Date();
+        return d.toTimeString().slice(0, 8);
+      }
+
+      function addLog(level, message) {
+        const consoleEl = document.getElementById('console-body');
+        const line = document.createElement('div');
+        line.className = 'log-line';
+        const levelClass = level === 'ok' ? 'log-ok' : level === 'warn' ? 'log-warn' : level === 'err' ? 'log-err' : 'log-info';
+        line.innerHTML = `<span class="log-time">[${nowTime()}]</span><span class="${levelClass}">${escapeHtml(message)}</span>`;
+        consoleEl.appendChild(line);
+        consoleEl.scrollTop = consoleEl.scrollHeight;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function escapeAttr(str) {
+        return escapeHtml(str).replace(/'/g, '&#39;');
+      }
+
+      // ============================================================
+      // 6. NAVEGACIÓN POR PESTAÑAS LIBRES
+      // ============================================================
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+          document.getElementById('screen-' + targetTab).classList.add('active');
+          hideTooltip();
+        });
+      });
+
+      // ============================================================
+      // 7. RENDER PANTALLA 1: INVENTARIO DOCUMENTAL
+      // ============================================================
+      function buildInvDocTooltip(worker, docType) {
+        const doc = worker.docs[docType.key];
+        if (!doc) {
+          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">Documento no encontrado en la carpeta del trabajador.</div>`;
+        }
+        let metaLines = `<div><strong>Archivo:</strong> ${escapeHtml(doc.file)}</div><div><strong>Tamaño:</strong> ${doc.size} | <strong>Modif.:</strong> ${doc.date}</div>`;
+        if (docType.key === 'cedula') {
+          metaLines += `<div><strong>Vencimiento Cédula:</strong> ${doc.meta.vencimiento}</div>`;
+        } else if (docType.key === 'contrato') {
+          metaLines += `<div><strong>Tipo:</strong> ${doc.meta.tipo} | <strong>Cargo:</strong> ${doc.meta.cargo}</div>` +
+                       `<div><strong>Base:</strong> ${doc.meta.base} | <strong>Bruto:</strong> ${doc.meta.bruto}</div>` +
+                       `<div><strong>Vigencia:</strong> ${doc.meta.inicio} a ${doc.meta.termino}</div>`;
+        } else if (docType.key === 'exPreoc' || docType.key === 'exAltGeo') {
+          const imcInfo = portalVersion === 'caserones'
+            ? ` | <strong>IMC extraído:</strong> ${doc.meta.imc}`
+            : ` <span style="color:#94a3b8;">(IMC leído: ${doc.meta.imc} — solo Caserones)</span>`;
+          metaLines += `<div><strong>Entidad:</strong> ${doc.meta.entidad} | <strong>Vence:</strong> ${doc.meta.vencimiento}${imcInfo}</div>`;
+        } else if (docType.key === 'irl') {
+          metaLines += `<div><strong>OST:</strong> ${doc.meta.ost} | <strong>Término OST:</strong> ${doc.meta.terminoOst}</div>`;
+        }
+        if (doc.ignoredOld) {
+          metaLines += `<div class="tt-warn">ℹ️ Versión anterior ignorada: ${escapeHtml(doc.ignoredOld)}</div>`;
+        }
+        return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">${metaLines}</div>`;
+      }
+
+      function buildFilesTooltip(worker) {
+        let html = `<div class="tt-title">Contenido Carpeta (${worker.totalFiles} total / ${worker.mappedCount} mapeados)</div><div class="tt-meta">`;
+        html += `<div style="margin-bottom:3px;"><strong>Mapeados:</strong></div>`;
+        DOC_TYPES.forEach(d => {
+          if (worker.docs[d.key]) {
+            html += `<div>✅ ${escapeHtml(worker.docs[d.key].file)}</div>`;
+          }
+        });
+        if (worker.extraFiles.length > 0) {
+          html += `<div class="tt-warn"><strong>Sin mapear (${worker.extraFiles.length}):</strong></div>`;
+          worker.extraFiles.forEach(f => {
+            html += `<div class="tt-warn">⚠️ ${escapeHtml(f)}</div>`;
+          });
+        }
+        html += `</div>`;
+        return html;
+      }
+
+      function renderInventory() {
+        const total = workers.length;
+        const completeCount = workers.filter(w => w.isComplete).length;
+        const incompleteCount = total - completeCount;
+
+        document.getElementById('kpi-val-all').textContent = total;
+        document.getElementById('kpi-val-complete').textContent = completeCount;
+        document.getElementById('kpi-val-incomplete').textContent = incompleteCount;
+        document.getElementById('badge-inv-count').textContent = total;
+
+        const q = invSearch.trim().toLowerCase();
+        const filtered = workers.filter(w => {
+          if (invFilter === 'complete' && !w.isComplete) return false;
+          if (invFilter === 'incomplete' && w.isComplete) return false;
+          if (q) {
+            const haystack = `${w.rutInfo.formatted} ${w.rawRut} ${w.nombre} ${w.rol}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const filterLabels = {
+          all: 'Todos los trabajadores',
+          complete: 'Solo Completos (listos para carga)',
+          incomplete: 'Solo Incompletos o con Alerta DV'
+        };
+        document.getElementById('inv-filter-summary').textContent = `Mostrando: ${filterLabels[invFilter]} (${filtered.length})`;
+        document.getElementById('btn-clear-inv-filter').style.display = (invFilter !== 'all' || q) ? 'inline-flex' : 'none';
+
+        const tbody = document.getElementById('inv-table-body');
+        tbody.innerHTML = '';
+
+        filtered.forEach(w => {
+          const tr = document.createElement('tr');
+          if (!w.rutInfo.valid) tr.classList.add('row-error');
+
+          const dvTooltip = w.rutInfo.valid
+            ? `RUT válido (Módulo 11)`
+            : `<div class='tt-title'>Error de Dígito Verificador</div><div class='tt-err'>Carpeta: ${escapeHtml(w.rawRut)}<br>DV ingresado: ${w.rutInfo.dv} | DV esperado: ${w.rutInfo.expected}</div>`;
+
+          const rutHtml = `
+            <div class="rut-cell" data-tooltip="${escapeAttr(dvTooltip)}">
+              <span>${escapeHtml(w.rutInfo.formatted)}</span>
+              ${w.rutInfo.valid ? '' : '<span class="dv-alert-badge">DV Inválido</span>'}
+            </div>
+          `;
+
+          const filesClass = w.totalFiles > w.mappedCount ? 'has-unmapped' : (w.mappedCount === DOC_TYPES.length ? 'all-ok' : '');
+          const filesHtml = `
+            <span class="files-count ${filesClass}" data-tooltip="${escapeAttr(buildFilesTooltip(w))}">
+              ${w.totalFiles} / ${w.mappedCount}
+            </span>
+          `;
+
+          const docCellsHtml = DOC_TYPES.map(d => {
+            const exists = Boolean(w.docs[d.key]);
+            const tt = buildInvDocTooltip(w, d);
+            return `<td class="doc-cell" data-tooltip="${escapeAttr(tt)}">${exists ? '✅' : '<span class="doc-missing">-</span>'}</td>`;
+          }).join('');
+
+          let statusBadge = '';
+          if (!w.rutInfo.valid) {
+            statusBadge = `<span class="status-badge status-error">⚠️ RUT Inválido</span>`;
+          } else if (w.isComplete) {
+            statusBadge = `<span class="status-badge status-complete">✅ Completo</span>`;
+          } else {
+            const missingCount = DOC_TYPES.length - w.mappedCount;
+            statusBadge = `<span class="status-badge status-incomplete">⚠️ Incompleto (-${missingCount})</span>`;
+          }
+
+          tr.innerHTML = `
+            <td>${rutHtml}</td>
+            <td class="name-cell">${escapeHtml(w.nombre)}</td>
+            <td><span class="rol-pill">${escapeHtml(w.rol)}</span></td>
+            <td class="col-center">${filesHtml}</td>
+            ${docCellsHtml}
+            <td>${statusBadge}</td>
+            <td class="col-center">
+              <button class="btn-icon" data-open-folder="${w.id}" data-tooltip="Abrir carpeta: ${escapeAttr(w.folder)}">📂</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // KPI Filter Clicks
+      document.querySelectorAll('.kpi-card').forEach(card => {
+        card.addEventListener('click', () => {
+          invFilter = card.getAttribute('data-inv-filter');
+          document.querySelectorAll('.kpi-card').forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          renderInventory();
+        });
+      });
+
+      document.getElementById('inv-search').addEventListener('input', (e) => {
+        invSearch = e.target.value;
+        renderInventory();
+      });
+
+      document.getElementById('btn-clear-inv-filter').addEventListener('click', () => {
+        invFilter = 'all';
+        invSearch = '';
+        document.getElementById('inv-search').value = '';
+        document.querySelectorAll('.kpi-card').forEach(c => c.classList.remove('active'));
+        document.getElementById('kpi-all').classList.add('active');
+        renderInventory();
+      });
+
+      // Browse & Rescan Demo Buttons
+      const samplePaths = [
+        'C:\\Mantenciones\\2026-11_Anglo_LosBronces',
+        'C:\\Mantenciones\\2026-12_Caserones_ParadaPlanta',
+        'D:\\Altosur\\Acreditacion\\2026-11_Anglo_LosBronces'
+      ];
+      let pathIdx = 0;
+
+      document.getElementById('btn-browse-folder').addEventListener('click', () => {
+        pathIdx = (pathIdx + 1) % samplePaths.length;
+        document.getElementById('root-folder-path').value = samplePaths[pathIdx];
+        showToast('Carpeta seleccionada: ' + samplePaths[pathIdx]);
+      });
+
+      document.getElementById('btn-rescan').addEventListener('click', () => {
+        const btn = document.getElementById('btn-rescan');
+        btn.disabled = true;
+        btn.textContent = '🔄 Escaneando...';
+        setTimeout(() => {
+          btn.disabled = false;
+          btn.textContent = '🔄 Re-escanear';
+          document.getElementById('last-scan-label').textContent = 'Último escaneo: Hoy ' + nowTime();
+          renderInventory();
+          showToast('Escaneo completado: ' + workers.length + ' carpetas analizadas.');
+        }, 450);
+      });
+
+      // Open Folder Modal
+      document.getElementById('inv-table-body').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-open-folder]');
+        if (!btn) return;
+        const workerId = parseInt(btn.getAttribute('data-open-folder'), 10);
+        const w = workers.find(x => x.id === workerId);
+        if (!w) return;
+
+        const basePath = document.getElementById('root-folder-path').value;
+        document.getElementById('modal-folder-path').textContent = `${basePath}\\${w.folder}`;
+        const listEl = document.getElementById('modal-folder-files');
+        listEl.innerHTML = '';
+
+        DOC_TYPES.forEach(d => {
+          const doc = w.docs[d.key];
+          if (doc) {
+            const li = document.createElement('li');
+            li.className = 'folder-file-item';
+            li.innerHTML = `<span>📄 ${escapeHtml(doc.file)}</span><span style="color:var(--success); font-weight:700;">✅ ${escapeHtml(d.label)}</span>`;
+            listEl.appendChild(li);
+          }
+        });
+
+        w.extraFiles.forEach(f => {
+          const li = document.createElement('li');
+          li.className = 'folder-file-item unmapped';
+          li.innerHTML = `<span>📄 ${escapeHtml(f)}</span><span style="color:var(--warning); font-weight:700;">⚠️ Sin mapear</span>`;
+          listEl.appendChild(li);
+        });
+
+        document.getElementById('modal-folder').classList.add('open');
+      });
+
+      // Missing Summary Modal
+      document.getElementById('btn-export-missing').addEventListener('click', () => {
+        const problematic = workers.filter(w => !w.isComplete);
+        const lines = [
+          `📋 *REPORTE DOCUMENTACIÓN PENDIENTE - ${document.getElementById('header-maint-code').textContent}*`,
+          `Total revisados: ${workers.length} | Pendientes/Alertas: ${problematic.length}`,
+          ''
+        ];
+        problematic.forEach(w => {
+          if (!w.rutInfo.valid) {
+            lines.push(`• *${w.nombre}* (${w.rawRut} - ${w.rol}): ⚠️ RUT / Dígito Verificador inválido (esperado -${w.rutInfo.expected}).`);
+          } else {
+            const missing = DOC_TYPES.filter(d => !w.docs[d.key]).map(d => d.label);
+            lines.push(`• *${w.nombre}* (${w.rutInfo.formatted} - ${w.rol}): Falta ${missing.join(', ')}.`);
+          }
+        });
+        document.getElementById('missing-summary-text').value = lines.join('\n');
+        document.getElementById('modal-missing').classList.add('open');
+      });
+
+      document.getElementById('btn-copy-missing').addEventListener('click', () => {
+        const text = document.getElementById('missing-summary-text').value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('Resumen copiado al portapapeles ✅'));
+        } else {
+          document.getElementById('missing-summary-text').select();
+          document.execCommand('copy');
+          showToast('Resumen copiado al portapapeles ✅');
+        }
+      });
+
+      // Modal Close Handlers
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.getAttribute('data-close-modal')).classList.remove('open');
+        });
+      });
+
+      // ============================================================
+      // 8. RENDER PANTALLA 2: CARGA Y MONITOREO WEBCONTROL
+      // ============================================================
+      function buildUploadCellTooltip(worker, docType) {
+        const state = worker.uploadStates[docType.key];
+        const doc = worker.docs[docType.key];
+        if (state === 'missing' || !doc) {
+          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">Archivo ausente en carpeta local.</div>`;
+        }
+        if (state === 'queue') {
+          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">En cola para subir: ${escapeHtml(doc.file)}</div>`;
+        }
+        if (state === 'uploading') {
+          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">Subiendo a WebControl (${escapeHtml(doc.file)})...</div>`;
+        }
+        if (state === 'done') {
+          const imcNote = (portalVersion === 'caserones' && (docType.key === 'exPreoc' || docType.key === 'exAltGeo'))
+            ? `<br>IMC inyectado: <strong>${doc.meta.imc}</strong>` : '';
+          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">✅ Cargado exitosamente a las ${worker.uploadTimes[docType.key] || nowTime()}.${imcNote}</div>`;
+        }
+        if (state === 'error') {
+          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-err">⚠️ Error: ${escapeHtml(worker.uploadErrors[docType.key] || 'Rechazado por portal')}</div>`;
+        }
+        return '';
+      }
+
+      function renderDocProgressIcon(state) {
+        if (state === 'missing') return '<span class="doc-missing">-</span>';
+        if (state === 'queue') return '⏳';
+        if (state === 'uploading') return '<span class="spin-icon">🔄</span>';
+        if (state === 'done') return '✅';
+        if (state === 'error') return '⚠️';
+        return '-';
+      }
+
+      function updateUploadKPIs() {
+        const selectedWorkers = workers.filter(w => w.selected);
+        const doneCount = workers.filter(w => w.overallUploadStatus === 'done').length;
+        const errCount = workers.filter(w => w.overallUploadStatus === 'error').length;
+        const queueCount = selectedWorkers.filter(w => w.overallUploadStatus === 'queue' || w.overallUploadStatus === 'uploading').length;
+        const processed = doneCount + errCount;
+        const totalTarget = selectedWorkers.length || 1;
+        const pct = selectedWorkers.length === 0 ? 0 : Math.round((processed / totalTarget) * 100);
+
+        document.getElementById('up-kpi-selected').textContent = selectedWorkers.length;
+        document.getElementById('up-kpi-done').textContent = doneCount;
+        document.getElementById('up-kpi-err').textContent = errCount;
+        document.getElementById('up-kpi-queue').textContent = queueCount;
+        document.getElementById('upload-progress-fill').style.width = pct + '%';
+        document.getElementById('progress-pct-label').textContent = `${pct}% (${processed} / ${selectedWorkers.length})`;
+
+        const badge = document.getElementById('badge-upload-status');
+        if (isUploading && !isPaused) {
+          badge.textContent = `${pct}% Cargando`;
+        } else if (isPaused) {
+          badge.textContent = 'Pausado';
+        } else if (processed > 0 && queueCount === 0) {
+          badge.textContent = errCount > 0 ? `Listo (${errCount} err)` : 'Completado';
+        } else {
+          badge.textContent = 'En espera';
+        }
+      }
+
+      function renderUploadTable() {
+        updateUploadKPIs();
+        const filtered = workers.filter(w => {
+          if (upFilter === 'done') return w.overallUploadStatus === 'done';
+          if (upFilter === 'error') return w.overallUploadStatus === 'error';
+          if (upFilter === 'queue') return w.overallUploadStatus === 'queue' || w.overallUploadStatus === 'uploading';
+          return true;
+        });
+
+        const tbody = document.getElementById('upload-table-body');
+        tbody.innerHTML = '';
+
+        filtered.forEach(w => {
+          const tr = document.createElement('tr');
+          if (w.overallUploadStatus === 'error') tr.classList.add('row-error');
+          else if (w.selected) tr.classList.add('row-selected');
+
+          const docCells = DOC_TYPES.map(d => {
+            const st = w.uploadStates[d.key];
+            const tt = buildUploadCellTooltip(w, d);
+            return `<td class="doc-cell" data-tooltip="${escapeAttr(tt)}">${renderDocProgressIcon(st)}</td>`;
+          }).join('');
+
+          let overallBadge = '';
+          switch (w.overallUploadStatus) {
+            case 'done':
+              overallBadge = '<span class="status-badge status-complete">✅ Cargado (6/6)</span>';
+              break;
+            case 'error':
+              overallBadge = '<span class="status-badge status-error">⚠️ Error Parcial</span>';
+              break;
+            case 'uploading':
+              overallBadge = '<span class="status-badge status-uploading"><span class="spin-icon">🔄</span> Subiendo...</span>';
+              break;
+            case 'incomplete':
+              overallBadge = '<span class="status-badge status-incomplete">⚠️ Incompleto</span>';
+              break;
+            default:
+              overallBadge = '<span class="status-badge status-queue">⏳ En Cola</span>';
+          }
+
+          tr.innerHTML = `
+            <td class="col-center">
+              <input type="checkbox" class="row-checkbox" data-worker-id="${w.id}" ${w.selected ? 'checked' : ''} ${isUploading ? 'disabled' : ''} />
+            </td>
+            <td><span class="rut-cell">${escapeHtml(w.rutInfo.formatted)}</span></td>
+            <td class="name-cell">${escapeHtml(w.nombre)}</td>
+            <td><span class="rol-pill">${escapeHtml(w.rol)}</span></td>
+            ${docCells}
+            <td>${overallBadge}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        const visibleCheckboxes = filtered.length;
+        const checkedVisible = filtered.filter(w => w.selected).length;
+        const master = document.getElementById('master-checkbox');
+        master.checked = visibleCheckboxes > 0 && checkedVisible === visibleCheckboxes;
+        master.indeterminate = checkedVisible > 0 && checkedVisible < visibleCheckboxes;
+        master.disabled = isUploading;
+      }
+
+      // Row Checkbox & Master Checkbox Events
+      document.getElementById('upload-table-body').addEventListener('change', (e) => {
+        if (!e.target.classList.contains('row-checkbox')) return;
+        const id = parseInt(e.target.getAttribute('data-worker-id'), 10);
+        const w = workers.find(x => x.id === id);
+        if (w) {
+          if (!w.isComplete && e.target.checked) {
+            showToast('Atención: Este trabajador tiene documentos incompletos o DV inválido.');
+          }
+          w.selected = e.target.checked;
+          renderUploadTable();
+        }
+      });
+
+      document.getElementById('master-checkbox').addEventListener('change', (e) => {
+        const checked = e.target.checked;
+        workers.forEach(w => {
+          if (upFilter === 'all' ||
+              (upFilter === 'done' && w.overallUploadStatus === 'done') ||
+              (upFilter === 'error' && w.overallUploadStatus === 'error') ||
+              (upFilter === 'queue' && (w.overallUploadStatus === 'queue' || w.overallUploadStatus === 'uploading'))) {
+            w.selected = checked;
+          }
+        });
+        renderUploadTable();
+      });
+
+      document.getElementById('btn-select-complete').addEventListener('click', () => {
+        if (isUploading) return;
+        workers.forEach(w => { w.selected = w.isComplete; });
+        renderUploadTable();
+        showToast('Seleccionados solo trabajadores completos (' + workers.filter(w => w.isComplete).length + ').');
+      });
+
+      document.querySelectorAll('[data-up-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          upFilter = btn.getAttribute('data-up-filter');
+          document.querySelectorAll('[data-up-filter]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderUploadTable();
+        });
+      });
+
+      // Version Switcher (Anglo vs Caserones)
+      document.getElementById('portal-version').addEventListener('change', (e) => {
+        portalVersion = e.target.value;
+        const isAnglo = portalVersion === 'anglo';
+        document.getElementById('division-field-wrap').style.display = isAnglo ? 'flex' : 'none';
+        document.getElementById('banner-anglo-order').style.display = isAnglo ? 'flex' : 'none';
+        document.getElementById('banner-caserones-imc').style.display = isAnglo ? 'none' : 'flex';
+        document.getElementById('portal-url-label').textContent = isAnglo
+          ? 'webcontrol.anglochile.cl/Webcontrol42'
+          : 'webcontrol.caserones.cl (Clásica)';
+        document.getElementById('header-maint-code').textContent = isAnglo
+          ? 'Mantención: MANT-ANG-202611'
+          : 'Mantención: MANT-CAS-202611';
+        renderInventory();
+        renderUploadTable();
+        addLog('info', isAnglo
+          ? 'Cambiado a WebControl Anglo 4.2 (Moderna) — Orden de prerrequisitos activo.'
+          : 'Cambiado a WebControl Caserones (Clásica) — Extracción de IMC habilitada.');
+      });
+
+      // ============================================================
+      // 9. MOTOR DE SIMULACIÓN INTERACTIVA DE CARGA
+      // ============================================================
+      function sleep(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+      }
+
+      async function waitWhilePaused(runId) {
+        while (isPaused && uploadRunId === runId) {
+          await sleep(150);
+        }
+      }
+
+      async function startUploadSimulation() {
+        const targets = workers.filter(w => w.selected && w.overallUploadStatus !== 'done');
+        if (targets.length === 0) {
+          showToast('Selecciona al menos un trabajador en cola para iniciar.');
+          return;
+        }
+
+        isUploading = true;
+        isPaused = false;
+        uploadRunId++;
+        const currentRun = uploadRunId;
+
+        document.getElementById('btn-start-upload').disabled = true;
+        document.getElementById('btn-pause-upload').disabled = false;
+        document.getElementById('btn-pause-upload').textContent = '⏸ Pausar';
+        document.getElementById('portal-version').disabled = true;
+
+        const division = document.getElementById('portal-division').value;
+        addLog('info', `Iniciando sesión en ${portalVersion === 'anglo' ? 'WebControl Anglo (' + division + ')' : 'WebControl Caserones'}...`);
+        await sleep(350);
+
+        for (const w of targets) {
+          if (uploadRunId !== currentRun) return;
+          await waitWhilePaused(currentRun);
+          if (uploadRunId !== currentRun) return;
+
+          w.overallUploadStatus = 'uploading';
+          renderUploadTable();
+          addLog('info', `Procesando RUT ${w.rutInfo.formatted} (${w.nombre})...`);
+
+          let workerHasError = false;
+          // Respect prerequisite order: Level 1 -> Level 2 -> Level 3
+          for (const docType of DOC_TYPES) {
+            if (uploadRunId !== currentRun) return;
+            await waitWhilePaused(currentRun);
+            if (uploadRunId !== currentRun) return;
+
+            if (!w.docs[docType.key]) {
+              w.uploadStates[docType.key] = 'missing';
+              workerHasError = true;
+              w.uploadErrors[docType.key] = 'Archivo faltante en carpeta';
+              addLog('warn', `  ↳ ${docType.wcName}: omitido (no encontrado en carpeta).`);
+              continue;
+            }
+
+            w.uploadStates[docType.key] = 'uploading';
+            renderUploadTable();
+            await sleep(220);
+
+            if (w.simulateErrorOnDoc === docType.key) {
+              w.uploadStates[docType.key] = 'error';
+              w.uploadErrors[docType.key] = w.simulatedErrorMsg;
+              workerHasError = true;
+              addLog('err', `  ↳ ⚠️ ERROR en ${docType.wcName}: ${w.simulatedErrorMsg}`);
+              // Mark remaining dependent Level 3 docs as blocked if Level 2 failed
+              if (docType.level === 2) {
+                DOC_TYPES.filter(d => d.level > 2).forEach(dep => {
+                  if (w.docs[dep.key]) {
+                    w.uploadStates[dep.key] = 'error';
+                    w.uploadErrors[dep.key] = 'Bloqueado: requiere Contrato validado previamente.';
+                  }
+                });
+                addLog('warn', `  ↳ Documentos dependientes (IRL / Reglamento) marcados como bloqueados. Continuando con siguiente trabajador...`);
+                break;
+              }
+            } else {
+              w.uploadStates[docType.key] = 'done';
+              w.uploadTimes[docType.key] = nowTime();
+              const extraLog = docType.key === 'contrato'
+                ? ` [${w.docs.contrato.meta.tipo}, ${w.docs.contrato.meta.bruto}]`
+                : (portalVersion === 'caserones' && docType.key === 'exPreoc' ? ` [IMC: ${w.docs.exPreoc.meta.imc}]` : '');
+              addLog('ok', `  ↳ ✅ ${docType.wcName} cargado${extraLog}.`);
+            }
+          }
+
+          w.overallUploadStatus = workerHasError ? 'error' : 'done';
+          renderUploadTable();
+        }
+
+        if (uploadRunId === currentRun) {
+          isUploading = false;
+          isPaused = false;
+          document.getElementById('btn-start-upload').disabled = false;
+          document.getElementById('btn-pause-upload').disabled = true;
+          document.getElementById('portal-version').disabled = false;
+          renderUploadTable();
+          addLog('info', '🏁 Proceso de carga masiva finalizado. Revisa el reporte o los errores marcados con ⚠️.');
+          showToast('Carga masiva finalizada.');
+        }
+      }
+
+      document.getElementById('btn-start-upload').addEventListener('click', startUploadSimulation);
+
+      document.getElementById('btn-pause-upload').addEventListener('click', () => {
+        if (!isUploading) return;
+        isPaused = !isPaused;
+        const btn = document.getElementById('btn-pause-upload');
+        btn.textContent = isPaused ? '▶ Reanudar' : '⏸ Pausar';
+        addLog('warn', isPaused ? '⏸ Carga pausada por el operador.' : '▶ Carga reanudada por el operador.');
+        updateUploadKPIs();
+      });
+
+      document.getElementById('btn-reset-upload').addEventListener('click', () => {
+        uploadRunId++;
+        isUploading = false;
+        isPaused = false;
+        document.getElementById('btn-start-upload').disabled = false;
+        document.getElementById('btn-pause-upload').disabled = true;
+        document.getElementById('btn-pause-upload').textContent = '⏸ Pausar';
+        document.getElementById('portal-version').disabled = false;
+        buildWorkerState();
+        renderInventory();
+        renderUploadTable();
+        document.getElementById('console-body').innerHTML = '';
+        addLog('info', 'Demo reiniciada. Listo para iniciar carga a WebControl.');
+        showToast('Demo reiniciada.');
+      });
+
+      document.getElementById('btn-clear-console').addEventListener('click', () => {
+        document.getElementById('console-body').innerHTML = '';
+      });
+
+      // ============================================================
+      // 10. EXPORTACIÓN REAL A CSV (COMPATIBLE EXCEL UTF-8 BOM)
+      // ============================================================
+      function downloadCSV(filename, rows) {
+        const csvContent = '\uFEFF' + rows.map(r =>
+          r.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(';')
+        ).join('\r\n');
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('btn-export-inv-csv').addEventListener('click', () => {
+        const header = ['RUT', 'DV Valido', 'Nombre', 'Rol', 'Total Archivos', 'Mapeados', ...DOC_TYPES.map(d => d.label), 'Estado'];
+        const rows = [header];
+        workers.forEach(w => {
+          rows.push([
+            w.rutInfo.formatted,
+            w.rutInfo.valid ? 'SI' : 'NO',
+            w.nombre,
+            w.rol,
+            w.totalFiles,
+            w.mappedCount,
+            ...DOC_TYPES.map(d => w.docs[d.key] ? w.docs[d.key].file : 'FALTANTE'),
+            !w.rutInfo.valid ? 'RUT INVALIDO' : (w.isComplete ? 'COMPLETO' : 'INCOMPLETO')
+          ]);
+        });
+        downloadCSV('inventario_documental_altosur.csv', rows);
+        showToast('Inventario exportado a CSV (Excel) ✅');
+      });
+
+      document.getElementById('btn-export-upload-csv').addEventListener('click', () => {
+        const header = ['RUT', 'Nombre', 'Rol', 'Portal', ...DOC_TYPES.map(d => d.wcName), 'Estado Final'];
+        const rows = [header];
+        workers.forEach(w => {
+          rows.push([
+            w.rutInfo.formatted,
+            w.nombre,
+            w.rol,
+            portalVersion.toUpperCase(),
+            ...DOC_TYPES.map(d => {
+              const st = w.uploadStates[d.key];
+              if (st === 'done') return 'CARGADO (' + (w.uploadTimes[d.key] || '') + ')';
+              if (st === 'error') return 'ERROR: ' + (w.uploadErrors[d.key] || '');
+              if (st === 'missing') return 'FALTANTE';
+              return 'EN COLA';
+            }),
+            w.overallUploadStatus.toUpperCase()
+          ]);
+        });
+        downloadCSV('reporte_carga_webcontrol.csv', rows);
+        showToast('Reporte de carga exportado a CSV (Excel) ✅');
+      });
+
+      // ============================================================
+      // 11. INICIALIZACIÓN
+      // ============================================================
+      buildWorkerState();
+      renderInventory();
+      renderUploadTable();
+      addLog('info', 'Sistema inicializado. 8 carpetas detectadas en ' + document.getElementById('root-folder-path').value);
+      addLog('info', 'Listo para presentar: puedes probar filtros, tooltips y simular la carga en vivo.');
+    })();
+  </script>
+</body>
+</html>
