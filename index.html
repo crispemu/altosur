@@ -10,8 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Montserrat:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
-<body>
+<body class="home">
 
   <header class="site-header">
     <div class="hazard"></div>
@@ -36,132 +37,137 @@
 
   <main id="content">
 
-    <!-- Hero -->
-    <section class="hero">
-      <div class="hero__media">
-        <img src="images/Banner-1-V2-1.jpg" alt="Faena minera de Alto Sur">
-      </div>
-      <div class="hero__inner">
-        <span class="eyebrow">Mantenimiento industrial integral</span>
-        <h1>Continuidad operativa para la <span class="accent">gran minería</span></h1>
-        <p class="hero__sub">Ingeniería Alto Sur SPA mantiene plantas concentradoras, equipos y refinerías con respuesta inmediata ante emergencias y problemas operacionales críticos.</p>
-        <div class="hero__actions">
-          <a href="servicios.html" class="btn btn--gold">Ver servicios</a>
-          <a href="contacto.html" class="btn btn--ghost">Solicitar cotización</a>
+    <!-- Portada -->
+    <section class="plate">
+      <div class="plate__inner">
+        <div class="plate__type">
+          <h1 class="plate__title"><span>Continuidad</span><span class="plate__title--accent">operativa</span></h1>
+          <p class="plate__lead">Ingeniería Alto Sur SPA mantiene plantas concentradoras, equipos y refinerías con respuesta inmediata ante emergencias y problemas operacionales críticos.</p>
+          <div class="plate__actions">
+            <a href="contacto.html" class="btn btn--gold">Solicitar cotización</a>
+            <a href="servicios.html" class="btn btn--ghost">Ver servicios</a>
+          </div>
+          <p class="plate__data"><b>+10 años</b> de experiencia · <b>24/7</b> respuesta&nbsp;a&nbsp;emergencias</p>
         </div>
-      </div>
-    </section>
-
-    <!-- Spec strip -->
-    <section class="spec-strip" aria-label="Indicadores clave">
-      <div class="container">
-        <div class="spec">
-          <div class="spec__value">+10</div>
-          <div class="spec__label">Años de experiencia</div>
-        </div>
-        <div class="spec">
-          <div class="spec__value">3</div>
-          <div class="spec__label">Certificaciones ISO</div>
-        </div>
-        <div class="spec">
-          <div class="spec__value">24/7</div>
-          <div class="spec__label">Respuesta a emergencias</div>
-        </div>
-        <div class="spec">
-          <div class="spec__value">6</div>
-          <div class="spec__label">Clientes estratégicos</div>
-        </div>
+        <figure class="plate__media">
+          <img src="images/derived/faena-supervisor.jpg" alt="Supervisor de Alto Sur frente a un molino en una planta concentradora" width="486" height="516">
+          <figcaption>Cuadrilla Alto Sur · planta concentradora</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- Propuesta de valor -->
-    <section class="section">
+    <!-- Servicios -->
+    <section class="sec sec--paper" aria-labelledby="servicios-title">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Quiénes somos</span>
-          <h2>Un socio confiable en la excelencia operacional</h2>
-          <p class="lead">Empresa especializada en el mantenimiento industrial integral de plantas mineras, industriales y refinerías, formada y dirigida por profesionales de alta experiencia.</p>
+        <div class="sec__head">
+          <h2 id="servicios-title">Cuatro frentes de trabajo</h2>
+          <p>Empresa especializada en el mantenimiento industrial integral de plantas mineras, industriales y refinerías, formada y dirigida por profesionales de alta experiencia.</p>
         </div>
-        <div class="grid grid--3">
-          <article class="card reveal">
-            <span class="card__index">01</span>
-            <h3>Mantenimiento de plantas</h3>
-            <p>Mantenimiento mecánico integral de plantas concentradoras y mineras, garantizando la continuidad operativa.</p>
-          </article>
-          <article class="card reveal">
-            <span class="card__index">02</span>
-            <h3>Reparación de equipos</h3>
-            <p>Reparación de chutes, hidrociclones, válvulas, cilindros y sistemas hidráulicos con estándares de calidad.</p>
-          </article>
-          <article class="card reveal">
-            <span class="card__index">03</span>
-            <h3>Ingeniería y montaje</h3>
-            <p>Levantamiento, diseño, fabricación y montaje de estructuras metálicas, correas y sistemas de transporte.</p>
-          </article>
-        </div>
-        <div class="hero__actions" style="margin-top:2.5rem;">
-          <a href="nosotros.html" class="btn btn--dark">Conocer la empresa</a>
-        </div>
+        <ol class="svc">
+          <li class="svc__item">
+            <a href="servicios.html">
+              <span class="svc__code">A</span>
+              <span class="svc__name">Mantenimiento de planta concentradora</span>
+              <span class="svc__note">Mecánica integral de chutes de traspaso, harneros, hidrociclones, correas y líneas de pulpa.</span>
+              <svg class="svc__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg>
+            </a>
+          </li>
+          <li class="svc__item">
+            <a href="servicios.html">
+              <span class="svc__code">B</span>
+              <span class="svc__name">Reparación de equipos</span>
+              <span class="svc__note">Chutes, hidrociclones, válvulas, cilindros, sistemas hidráulicos y piezas especiales.</span>
+              <svg class="svc__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg>
+            </a>
+          </li>
+          <li class="svc__item">
+            <a href="servicios.html">
+              <span class="svc__code">C</span>
+              <span class="svc__name">Ingeniería, fabricación y montaje</span>
+              <span class="svc__note">Estructuras metálicas, correas transportadoras, soportes y protecciones para equipos móviles.</span>
+              <svg class="svc__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg>
+            </a>
+          </li>
+          <li class="svc__item">
+            <a href="servicios.html">
+              <span class="svc__code">D</span>
+              <span class="svc__name">Servicios logísticos</span>
+              <span class="svc__note">Flete y transporte industrial para la minería, manejo de coker y obras civiles.</span>
+              <svg class="svc__go" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg>
+            </a>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- Certificaciones -->
-    <section class="section section--dark">
+    <!-- Certificaciones y reconocimiento -->
+    <section class="sec sec--ink" aria-labelledby="cert-title">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Sello de calidad</span>
-          <h2>Certificaciones ISO</h2>
+        <div class="sec__head">
+          <h2 id="cert-title">Certificaciones y reconocimientos</h2>
           <p>Auditadas y certificadas por TÜV Rheinland — ID 9105070815.</p>
         </div>
-        <div class="iso-grid">
-          <div class="iso reveal" style="background:var(--steel);border-color:var(--steel-3);">
-            <span class="iso__code" style="color:var(--gold);">ISO 9001:2015</span>
-            <h3 style="color:var(--paper);">Calidad</h3>
-            <p style="color:var(--muted);">Sistema de Gestión de la Calidad.</p>
-          </div>
-          <div class="iso reveal" style="background:var(--steel);border-color:var(--steel-3);">
-            <span class="iso__code" style="color:var(--gold);">ISO 14001:2015</span>
-            <h3 style="color:var(--paper);">Medio Ambiente</h3>
-            <p style="color:var(--muted);">Sistema de Gestión del Medio Ambiente.</p>
-          </div>
-          <div class="iso reveal" style="background:var(--steel);border-color:var(--steel-3);">
-            <span class="iso__code" style="color:var(--gold);">ISO 45001:2018</span>
-            <h3 style="color:var(--paper);">Salud y Seguridad</h3>
-            <p style="color:var(--muted);">Sistema de Gestión de Salud y Seguridad Ocupacional.</p>
+        <div class="records">
+          <article class="record">
+            <span class="record__code">ISO 9001:2015</span>
+            <h3>Calidad</h3>
+            <p>Sistema de Gestión de la Calidad.</p>
+          </article>
+          <article class="record">
+            <span class="record__code">ISO 14001:2015</span>
+            <h3>Medio Ambiente</h3>
+            <p>Sistema de Gestión del Medio Ambiente.</p>
+          </article>
+          <article class="record">
+            <span class="record__code">ISO 45001:2018</span>
+            <h3>Salud y Seguridad</h3>
+            <p>Sistema de Gestión de Salud y Seguridad Ocupacional.</p>
+          </article>
+        </div>
+        <div class="award">
+          <span class="award__year">2022</span>
+          <div>
+            <h3>Mejor empresa contratista de la PDP</h3>
+            <p>Reconocidos por Sierra Gorda SCM en octubre de 2022 por el desempeño profesional y el compromiso durante la mantención masiva de planta.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Clientes -->
-    <section class="section">
+    <section class="sec sec--paper" aria-labelledby="clientes-title">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow">Quiénes han confiado en nosotros</span>
-          <h2>Clientes estratégicos</h2>
+        <div class="sec__head">
+          <h2 id="clientes-title">Quiénes han confiado en nosotros</h2>
+          <p>Empresas de la gran minería, la energía y la industria química respaldan nuestro trabajo.</p>
         </div>
-        <div class="logo-grid reveal">
-          <div class="logo-cell"><img src="images/01.jpg" alt="Cliente"></div>
-          <div class="logo-cell"><img src="images/02.jpg" alt="Cliente"></div>
-          <div class="logo-cell"><img src="images/03.jpg" alt="Cliente"></div>
-          <div class="logo-cell"><img src="images/04.jpg" alt="Cliente"></div>
-          <div class="logo-cell"><img src="images/05.jpg" alt="Cliente"></div>
-          <div class="logo-cell"><img src="images/06.jpg" alt="Cliente"></div>
-        </div>
-        <div class="hero__actions" style="margin-top:2.5rem;">
-          <a href="clientes.html" class="btn btn--dark">Ver clientes y reconocimientos</a>
-        </div>
+        <ul class="logos">
+          <li><img src="images/derived/logos/01.png" alt="Anglo American" width="110" height="88"></li>
+          <li><img src="images/derived/logos/06.png" alt="Sierra Gorda SCM" width="124" height="38"></li>
+          <li><img src="images/derived/logos/04.png" alt="Enel" width="124" height="48"></li>
+          <li><img src="images/derived/logos/05.png" alt="Molymet" width="123" height="32"></li>
+          <li><img src="images/derived/logos/03.png" alt="ENAP" width="80" height="104"></li>
+          <li><img src="images/derived/logos/07.png" alt="Solvay" width="108" height="108"></li>
+        </ul>
+        <p class="logos__more">
+          <a href="clientes.html">Ver clientes y reconocimientos
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg>
+          </a>
+        </p>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta-band">
-      <div class="container">
+    <!-- Cierre -->
+    <section class="cta">
+      <div class="container cta__inner">
         <div>
           <h2>¿Necesitas resolver una emergencia operacional?</h2>
           <p>Contamos con capacidad de respuesta inmediata para tus procesos productivos.</p>
         </div>
-        <a href="contacto.html" class="btn btn--dark">Contáctanos</a>
+        <div class="cta__actions">
+          <a href="contacto.html" class="btn btn--ink">Contáctanos</a>
+          <a href="mailto:contacto@altosur.cl" class="cta__mail">contacto@altosur.cl</a>
+        </div>
       </div>
     </section>
 

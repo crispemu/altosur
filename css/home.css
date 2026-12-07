@@ -1,0 +1,416 @@
+/* ==========================================================================
+   Portada — Ingeniería Alto Sur SPA
+   Lámina técnica: plancha de acero, hairlines, cortes diagonales del logo.
+   Solo la carga index.html.
+   ========================================================================== */
+
+/* --- Tokens de la portada ---------------------------------------------- */
+body.home {
+  --ink: #101315;          /* la portada hunde el campo a negro plancha */
+  --muted: #9aa1a6;        /* gris legible sobre negro */
+  --muted-dark: #5c6368;   /* gris legible sobre hormigón */
+  --rule-d: rgba(244, 241, 234, 0.16);
+  --rule-l: rgba(16, 19, 21, 0.16);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body.home ::selection { background: var(--gold); color: var(--ink); }
+
+body.home .site-header { border-bottom: 1px solid rgba(244, 241, 234, 0.1); }
+
+/* --- Botones ------------------------------------------------------------ */
+body.home .btn {
+  border-radius: 0;
+  padding: 0.95rem 1.6rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+body.home .btn--ghost { border-color: rgba(244, 241, 234, 0.28); color: var(--paper); }
+body.home .btn--ghost:hover { border-color: var(--gold); color: var(--gold); }
+body.home .btn--ink { background: var(--ink); color: var(--paper); }
+body.home .btn--ink:hover { background: var(--steel); }
+
+/* --- Placa de portada --------------------------------------------------- */
+.plate {
+  background: var(--ink);
+  color: var(--paper);
+}
+.plate__inner {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 6rem) var(--gutter) clamp(2.75rem, 5vw, 4.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.plate__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3rem, 7.4vw, 6rem);
+  line-height: 0.86;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.plate__title span { display: block; }
+.plate__title--accent { color: var(--gold); }
+
+.plate__lead {
+  margin-top: 1.75rem;
+  max-width: 44ch;
+  font-size: 1.03rem;
+  line-height: 1.65;
+  color: rgba(244, 241, 234, 0.78);
+}
+
+.plate__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.25rem;
+}
+
+.plate__data {
+  margin-top: 2.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-d);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.62);
+}
+.plate__data b {
+  color: var(--gold);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+.plate__media { position: relative; margin: 0; }
+.plate__media img {
+  width: 100%;
+  height: clamp(320px, 44vw, 500px);
+  object-fit: cover;
+  object-position: 55% 32%;
+  clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+}
+.plate__media figcaption {
+  margin-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.5);
+  text-align: right;
+}
+
+/* --- Secciones ---------------------------------------------------------- */
+.sec { padding-block: clamp(4rem, 9vw, 7.5rem); }
+.sec--paper { background: var(--paper); color: var(--ink); }
+.sec--ink { background: var(--ink); color: var(--paper); }
+
+.sec__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 4vw, 4.5rem);
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+.sec__head::before {
+  content: "";
+  grid-column: 1 / -1;
+  width: 46px;
+  height: 3px;
+  margin-bottom: 1.75rem;
+  background: var(--gold);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+.sec__head h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 0.94;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  max-width: 18ch;
+}
+.sec__head p {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--muted-dark);
+  max-width: 46ch;
+}
+.sec--ink .sec__head p { color: var(--muted); }
+
+/* --- Índice de servicios ------------------------------------------------ */
+.svc { border-top: 1px solid var(--rule-l); list-style: none; margin: 0; padding: 0; }
+.svc__item { border-bottom: 1px solid var(--rule-l); }
+.svc__item a {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1.05fr) minmax(0, 1fr) 1.25rem;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  align-items: baseline;
+  padding: clamp(1.35rem, 2.5vw, 1.9rem) 0;
+  transition: background 0.3s var(--ease-out);
+}
+.svc__item a:hover { background: rgba(16, 19, 21, 0.045); }
+.svc__code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--muted-dark);
+}
+.svc__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+}
+.svc__note {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--muted-dark);
+  max-width: 44ch;
+}
+.svc__go {
+  width: 18px;
+  height: 18px;
+  align-self: center;
+  stroke: var(--muted-dark);
+  stroke-width: 1.5;
+  fill: none;
+  transition: transform 0.3s var(--ease-out), stroke 0.3s var(--ease-out);
+}
+.svc__item a:hover .svc__go {
+  stroke: var(--gold);
+  transform: translate(3px, -3px);
+}
+
+/* --- Certificaciones y premio ------------------------------------------ */
+.records {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rule-d);
+}
+.record {
+  padding: 2rem 2.25rem 2.25rem;
+  border-left: 1px solid var(--rule-d);
+}
+.record:first-child { padding-left: 0; border-left: 0; }
+.record__code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+.record h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+  margin-top: 0.8rem;
+}
+.record p {
+  margin-top: 0.45rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.award {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding: clamp(2rem, 4vw, 2.75rem) 0 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--rule-d);
+  border-radius: 0;
+}
+.award__year {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(3.2rem, 7vw, 5.4rem);
+  line-height: 0.8;
+  color: var(--gold);
+}
+.award h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.award p {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+/* --- Muro de clientes --------------------------------------------------- */
+.logos {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--rule-l);
+  border: 1px solid var(--rule-l);
+}
+.logos li {
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  padding: 2rem 1rem;
+  min-height: 118px;
+}
+/* Logos de origen dorado sobre blanco: se estampan en tinta para que
+   todos pesen igual sobre el hormigón (los claros se perdían). */
+.logos img {
+  max-height: 44px;
+  max-width: 100%;
+  width: auto;
+  filter: grayscale(1) brightness(0.45);
+  opacity: 0.92;
+}
+
+.logos__more {
+  margin-top: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.logos__more a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--rule-l);
+}
+.logos__more a:hover { color: var(--ink); border-color: var(--ink); }
+.logos__more svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  fill: none;
+}
+
+/* --- Cierre ------------------------------------------------------------- */
+.cta { background: var(--gold); color: var(--ink); }
+.cta__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+}
+.cta h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 0.96;
+  text-transform: uppercase;
+  max-width: 24ch;
+}
+.cta p {
+  margin-top: 0.75rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.6;
+  max-width: 50ch;
+}
+.cta__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.cta__mail {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(16, 19, 21, 0.45);
+}
+.cta__mail:hover { border-color: var(--ink); }
+
+/* --- Momento de entrada ------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .plate__title span,
+  .plate__lead,
+  .plate__actions,
+  .plate__data {
+    animation: rise 0.85s var(--ease-out) both;
+  }
+  .plate__title span:nth-child(2) { animation-delay: 0.08s; }
+  .plate__lead { animation-delay: 0.16s; }
+  .plate__actions { animation-delay: 0.24s; }
+  .plate__data { animation-delay: 0.32s; }
+  .plate__media { animation: wipe 1s 0.1s var(--ease-out) both; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wipe {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+/* --- Adaptación --------------------------------------------------------- */
+@media (max-width: 900px) {
+  .plate__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-block: clamp(2.5rem, 8vw, 4rem);
+  }
+  .plate__media { margin-inline: calc(var(--gutter) * -1); }
+  .plate__media img {
+    height: clamp(240px, 52vw, 320px);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%);
+    filter: none;
+  }
+  .plate__media figcaption {
+    text-align: left;
+    padding-inline: var(--gutter);
+  }
+
+  .sec__head { grid-template-columns: 1fr; gap: 1.25rem; }
+
+  .records { grid-template-columns: 1fr; }
+  .record {
+    padding: 1.75rem 0;
+    border-left: 0;
+    border-top: 1px solid var(--rule-d);
+  }
+  .record:first-child { border-top: 0; }
+
+  .logos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cta__inner { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .svc__item a {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    row-gap: 0.5rem;
+  }
+  .svc__note { grid-column: 2; }
+  .svc__go { display: none; }
+}
+
+@media (max-width: 520px) {
+  .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logos li { min-height: 96px; padding: 1.5rem 1rem; }
+  .award { grid-template-columns: 1fr; gap: 1rem; }
+}
