@@ -24,6 +24,8 @@
       --warning-soft: #fffbeb;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
+      --info: #0284c7;
+      --info-soft: #f0f9ff;
       --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
       --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.18);
@@ -104,6 +106,7 @@
       gap: 10px;
       font-size: 12px;
       color: #cbd5e1;
+      flex-wrap: wrap;
     }
 
     .env-pill {
@@ -114,6 +117,32 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .header-select-wrap {
+      background: #1e293b;
+      border: 1px solid #475569;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-select-wrap select {
+      background: transparent;
+      color: #f8fafc;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .header-select-wrap select option {
+      background: #0f172a;
+      color: #f8fafc;
     }
 
     .env-dot {
@@ -175,7 +204,7 @@
     /* Main Content Container */
     .main-container {
       flex: 1;
-      max-width: 1460px;
+      max-width: 1520px;
       width: 100%;
       margin: 0 auto;
       padding: 20px 24px 28px 24px;
@@ -192,6 +221,56 @@
 
     .screen.active {
       display: flex;
+    }
+
+    /* Lock Banners */
+    .lock-banner {
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .lock-banner.visible {
+      display: flex;
+    }
+
+    .lock-banner-info {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e3a8a;
+    }
+
+    .lock-banner-active {
+      background: #fef2f2;
+      border: 2px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    .lock-banner-stale {
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+    }
+
+    .lock-banner-msg {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    .lock-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     /* Cards & Toolbars */
@@ -217,6 +296,7 @@
       gap: 10px;
       flex: 1;
       min-width: 320px;
+      flex-wrap: wrap;
     }
 
     .field-label {
@@ -245,6 +325,7 @@
 
     .input-path {
       flex: 1;
+      min-width: 240px;
       background: #f8fafc;
       font-family: 'Cascadia Code', Consolas, monospace;
       font-size: 12.5px;
@@ -269,7 +350,7 @@
     }
 
     .btn:disabled {
-      opacity: 0.5;
+      opacity: 0.48;
       cursor: not-allowed;
     }
 
@@ -305,6 +386,22 @@
     }
     .btn-warning:hover:not(:disabled) {
       background: #b45309;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .btn-info {
+      background: var(--info);
+      color: #ffffff;
+    }
+    .btn-info:hover:not(:disabled) {
+      background: #0369a1;
     }
 
     .btn-sm {
@@ -447,6 +544,8 @@
       border-radius: 6px;
       font-size: 12.5px;
       color: var(--text-main);
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     /* Table Styles */
@@ -467,17 +566,17 @@
     thead th {
       background: #f8fafc;
       color: var(--text-secondary);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
-      padding: 11px 12px;
+      letter-spacing: 0.35px;
+      padding: 10px 10px;
       border-bottom: 2px solid var(--border);
       white-space: nowrap;
     }
 
     tbody td {
-      padding: 10px 12px;
+      padding: 9px 10px;
       border-bottom: 1px solid var(--border);
       vertical-align: middle;
       font-size: 13px;
@@ -520,9 +619,26 @@
       cursor: help;
     }
 
+    .worker-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .tag-antiguo {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
     .name-cell {
       font-weight: 600;
       color: var(--text-main);
+      white-space: nowrap;
     }
 
     .rol-pill {
@@ -530,9 +646,9 @@
       background: #f1f5f9;
       border: 1px solid var(--border-strong);
       color: var(--text-secondary);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 4px;
       white-space: nowrap;
     }
@@ -543,12 +659,13 @@
       justify-content: center;
       font-family: 'Cascadia Code', Consolas, monospace;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       padding: 3px 8px;
       border-radius: 6px;
       background: #f8fafc;
       border: 1px solid var(--border);
       cursor: help;
+      white-space: nowrap;
     }
 
     .files-count.has-unmapped {
@@ -566,8 +683,9 @@
     .doc-cell {
       text-align: center;
       cursor: help;
-      font-size: 15px;
+      font-size: 14.5px;
       user-select: none;
+      white-space: nowrap;
     }
 
     .doc-missing {
@@ -580,7 +698,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 3px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
@@ -591,6 +709,12 @@
       background: var(--success-soft);
       color: var(--success);
       border: 1px solid #bbf7d0;
+    }
+
+    .status-partial {
+      background: var(--info-soft);
+      color: var(--info);
+      border: 1px solid #bae6fd;
     }
 
     .status-incomplete {
@@ -632,14 +756,14 @@
     .actions-group {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     /* Screen 2: Connection & Progress */
     .connection-grid {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.35fr 1fr;
       gap: 16px;
     }
 
@@ -653,7 +777,7 @@
       padding: 16px 18px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .panel-title {
@@ -666,6 +790,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .form-row {
@@ -784,6 +909,18 @@
       border-color: var(--bg-header);
     }
 
+    .legend-bar {
+      padding: 8px 16px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
     /* Spin animation for uploading */
     @keyframes spin {
       from { transform: rotate(0deg); }
@@ -818,7 +955,7 @@
     }
 
     .console-body {
-      height: 170px;
+      height: 185px;
       overflow-y: auto;
       padding: 10px 14px;
       font-family: 'Cascadia Code', Consolas, monospace;
@@ -835,6 +972,7 @@
     .log-ok { color: #4ade80; }
     .log-warn { color: #fbbf24; }
     .log-err { color: #f87171; }
+    .log-wc { color: #38bdf8; }
 
     /* Custom Floating Tooltip */
     #floating-tooltip {
@@ -846,7 +984,7 @@
       border-radius: 7px;
       font-size: 12px;
       line-height: 1.45;
-      max-width: 340px;
+      max-width: 360px;
       box-shadow: var(--shadow-lg);
       border: 1px solid #334155;
       pointer-events: none;
@@ -869,6 +1007,16 @@
     #floating-tooltip .tt-meta {
       color: #cbd5e1;
       font-size: 11.5px;
+    }
+
+    #floating-tooltip .tt-ok {
+      color: #4ade80;
+      margin-top: 3px;
+    }
+
+    #floating-tooltip .tt-wc {
+      color: #38bdf8;
+      margin-top: 3px;
     }
 
     #floating-tooltip .tt-warn {
@@ -901,7 +1049,7 @@
       background: #ffffff;
       border-radius: 10px;
       width: 100%;
-      max-width: 600px;
+      max-width: 650px;
       box-shadow: var(--shadow-lg);
       overflow: hidden;
       border: 1px solid var(--border);
@@ -937,7 +1085,7 @@
 
     .modal-textarea {
       width: 100%;
-      min-height: 200px;
+      min-height: 210px;
       font-family: 'Cascadia Code', Consolas, monospace;
       font-size: 12.5px;
       padding: 10px;
@@ -968,17 +1116,114 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       padding: 7px 10px;
       background: #f8fafc;
       border: 1px solid var(--border);
       border-radius: 6px;
       font-family: 'Cascadia Code', Consolas, monospace;
       font-size: 12px;
+      flex-wrap: wrap;
     }
 
     .folder-file-item.unmapped {
       background: var(--warning-soft);
       border-color: #fde68a;
+    }
+
+    /* Mantenedor de Faenas (Pestaña 3) */
+    .maint-grid {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1050px) {
+      .maint-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .faena-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .faena-list-item {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 7px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .faena-list-item:hover {
+      border-color: #93c5fd;
+      background: #f1f5f9;
+    }
+
+    .faena-list-item.active {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .faena-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .faena-item-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .tbl-input, .tbl-select {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      font-family: inherit;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .tbl-input:focus, .tbl-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14);
+    }
+
+    .tbl-input.mono {
+      font-family: 'Cascadia Code', Consolas, monospace;
+      font-size: 12px;
+    }
+
+    .dirty-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid #fde68a;
     }
 
     /* Toast notification */
@@ -1022,12 +1267,31 @@
         <div class="brand-logo">AS</div>
         <div class="brand-title">
           <h1>Alto Sur — Sistema de Acreditación WebControl</h1>
-          <p>Prototipo Interactivo de Escritorio • Módulo 2 (Inventario y Carga Automatizada)</p>
+          <p>Prototipo Interactivo • Módulo 2 (7 Reclutadores • Cargas Parciales • Trabajadores Antiguos)</p>
         </div>
       </div>
       <div class="header-meta">
-        <span class="env-pill"><span class="env-dot"></span> Modo Demo Presentación</span>
-        <span class="env-pill" id="header-maint-code">Mantención: MANT-ANG-202611</span>
+        <label class="header-select-wrap" title="Simula qué reclutador está usando esta sesión">
+          <span>👤 Operador:</span>
+          <select id="active-operator">
+            <option value="Ernesto Muñoz|PC-RECLUT-01">Ernesto Muñoz (PC-01)</option>
+            <option value="María González|PC-RECLUT-03">María González (PC-03)</option>
+            <option value="Camila Rojas|PC-RECLUT-04">Camila Rojas (PC-04)</option>
+            <option value="Felipe Soto|PC-RECLUT-05">Felipe Soto (PC-05)</option>
+            <option value="Andrea Morales|PC-RECLUT-06">Andrea Morales (PC-06)</option>
+            <option value="Javier Díaz|PC-RECLUT-07">Javier Díaz (PC-07)</option>
+            <option value="Paula Vega|PC-RECLUT-02">Paula Vega (PC-02)</option>
+          </select>
+        </label>
+        <label class="header-select-wrap" title="Faena activa compartida entre ambas pestañas">
+          <span>⛏️ Faena:</span>
+          <select id="global-faena-select">
+            <option value="anglo_los_bronces">Anglo — Los Bronces (8 oblig.)</option>
+            <option value="anglo_las_tortolas">Anglo — Las Tórtolas (7 oblig.)</option>
+            <option value="caserones">Caserones — Clásica (IMC)</option>
+          </select>
+        </label>
+        <span class="env-pill"><span class="env-dot"></span> <span id="header-maint-code">MANT-ANG-202611 • LOS_BRONCES</span></span>
       </div>
     </div>
 
@@ -1040,6 +1304,10 @@
         ☁️ Carga y Monitoreo WebControl
         <span class="tab-badge" id="badge-upload-status">En espera</span>
       </button>
+      <button class="tab-btn" data-tab="faenas" id="tab-btn-faenas">
+        ⚙️ Mantenedor de Faenas
+        <span class="tab-badge" id="badge-faenas-count">3</span>
+      </button>
     </nav>
   </header>
 
@@ -1050,17 +1318,20 @@
          ========================================================= -->
     <section id="screen-inventory" class="screen active">
 
+      <!-- Non-blocking Info Banner when colleague uploads -->
+      <div class="lock-banner lock-banner-info" id="inv-lock-banner"></div>
+
       <!-- Folder Selector Card -->
       <div class="card toolbar-card">
         <div class="folder-picker-group">
-          <span class="field-label">Carpeta de Mantención:</span>
+          <span class="field-label">Carpeta Sincronizada (OneDrive):</span>
           <input type="text" class="input-control input-path" id="root-folder-path"
-                 value="C:\Mantenciones\2026-11_Anglo_LosBronces" readonly />
+                 value="C:\OneDrive - Alto Sur\Mantenciones\2026-11_Anglo_LosBronces" readonly />
           <button class="btn btn-secondary" id="btn-browse-folder">Examinar...</button>
           <button class="btn btn-primary" id="btn-rescan">🔄 Re-escanear</button>
         </div>
         <div style="font-size: 12px; color: var(--text-secondary);" id="last-scan-label">
-          Último escaneo: Hoy 17:20:00
+          Último escaneo: Hoy 15:05:00
         </div>
       </div>
 
@@ -1081,7 +1352,7 @@
             <span>✅</span>
           </div>
           <div class="kpi-value" id="kpi-val-complete">0</div>
-          <div class="kpi-hint">100% docs + RUT válido</div>
+          <div class="kpi-hint">100% docs cubiertos + RUT válido</div>
         </button>
 
         <button class="kpi-card kpi-incomplete" data-inv-filter="incomplete" id="kpi-incomplete">
@@ -1090,7 +1361,7 @@
             <span>⚠️</span>
           </div>
           <div class="kpi-value" id="kpi-val-incomplete">0</div>
-          <div class="kpi-hint">Faltantes o DV inválido</div>
+          <div class="kpi-hint">Faltantes, parciales o DV inválido</div>
         </button>
 
         <div class="search-box-card">
@@ -1098,10 +1369,10 @@
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
             <input type="text" class="input-control" id="inv-search"
-                   placeholder="RUT, nombre o rol (ej. Bodeguero)..." />
+                   placeholder="RUT, nombre o rol (ej. Supervisor)..." />
           </div>
-          <span style="font-size: 11px; color: var(--text-muted);">
-            Patrón de carpeta: [RUT]_[NOMBRES]_[ROL]
+          <span style="font-size: 11px; color: var(--text-muted);" id="faena-matrix-hint">
+            Faena activa: Los Bronces (8 documentos obligatorios)
           </span>
         </div>
       </div>
@@ -1118,22 +1389,7 @@
       <div class="card table-card">
         <div class="table-scroll">
           <table>
-            <thead>
-              <tr>
-                <th>RUT</th>
-                <th>Nombre Completo</th>
-                <th>Rol / Cargo</th>
-                <th class="col-center">Archivos</th>
-                <th class="col-center">Cédula</th>
-                <th class="col-center">Contrato</th>
-                <th class="col-center">Ex. Preoc.</th>
-                <th class="col-center">Ex. Alt. Geo.</th>
-                <th class="col-center">IRL (ODI)</th>
-                <th class="col-center">Reglam. Int.</th>
-                <th>Estado</th>
-                <th class="col-center">Carpeta</th>
-              </tr>
-            </thead>
+            <thead id="inv-table-head"></thead>
             <tbody id="inv-table-body"></tbody>
           </table>
         </div>
@@ -1144,7 +1400,7 @@
             <button class="btn btn-secondary" id="btn-export-inv-csv">📊 Exportar Inventario Excel (.csv)</button>
           </div>
           <div style="font-size: 12px; color: var(--text-secondary);">
-            💡 Pasa el cursor sobre cualquier <strong>✅</strong> o contador de <strong>Archivos</strong> para ver metadatos extraídos.
+            💡 <strong>✅</strong> en carpeta | <strong>☁️✅</strong> detectado vigente en WebControl (Antiguos) | <strong>-</strong> ausente.
           </div>
         </div>
       </div>
@@ -1155,40 +1411,32 @@
          ========================================================= -->
     <section id="screen-upload" class="screen">
 
+      <!-- Active Multi-User Lock Banner -->
+      <div class="lock-banner" id="upload-lock-banner"></div>
+
       <!-- Connection & Progress Row -->
       <div class="connection-grid">
         <!-- Connection & Version Panel -->
         <div class="card panel-card">
           <div class="panel-title">
-            <span>⚙️ Configuración de Portal WebControl</span>
+            <span>⚙️ Configuración de Portal WebControl (Cuenta Individual)</span>
             <span style="font-size: 11px; color: var(--primary);" id="portal-url-label">webcontrol.anglochile.cl/Webcontrol42</span>
           </div>
 
           <div class="form-row">
-            <div class="form-field" style="flex: 1.4;">
-              <label class="field-label" for="portal-version">Versión / Faena Objetivo</label>
-              <select class="select-control" id="portal-version">
-                <option value="anglo">Anglo American — WebControl 4.2 (Moderna)</option>
-                <option value="caserones">Minera Caserones — WebControl Clásica</option>
+            <div class="form-field" style="flex: 1.5;">
+              <label class="field-label" for="portal-faena">Faena / Versión Objetivo</label>
+              <select class="select-control" id="portal-faena">
+                <option value="anglo_los_bronces">Anglo American 4.2 — Los Bronces (8 oblig.)</option>
+                <option value="anglo_las_tortolas">Anglo American 4.2 — Las Tórtolas (7 oblig.)</option>
+                <option value="caserones">Minera Caserones — WebControl Clásica (IMC)</option>
               </select>
             </div>
-            <div class="form-field" id="division-field-wrap">
-              <label class="field-label" for="portal-division">División / Operación</label>
-              <select class="select-control" id="portal-division">
-                <option value="LOS_BRONCES">LOS_BRONCES</option>
-                <option value="CHAGRES">CHAGRES</option>
-                <option value="EL_SOLDADO">EL_SOLDADO</option>
-                <option value="TORTOLAS">TORTOLAS</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row">
             <div class="form-field">
-              <label class="field-label" for="wc-user">Usuario WebControl</label>
-              <input type="text" class="input-control" id="wc-user" value="15.579.579-4 (ADMIN)" />
+              <label class="field-label" for="wc-user">Cuenta WebControl Operador</label>
+              <input type="text" class="input-control" id="wc-user" value="ernesto.munoz@altosur.cl" />
             </div>
-            <div class="form-field">
+            <div class="form-field" style="max-width: 150px;">
               <label class="field-label" for="wc-pass">Contraseña</label>
               <input type="password" class="input-control" id="wc-pass" value="••••••••••••" />
             </div>
@@ -1196,18 +1444,18 @@
 
           <div class="prereq-banner" id="banner-anglo-order">
             <span>🔗</span>
-            <span><strong>Orden estricto Anglo:</strong> 1° Cédula y Exámenes ➔ 2° Contrato ➔ 3° IRL (ODI) y Reglamento Interno.</span>
+            <span><strong>Orden Anglo y Antiguos:</strong> Nivel 1 (Cédula, Exámenes, Niv. Educ.) ➔ Nivel 2 (Contrato) ➔ Nivel 3 (IRL, Reglamento). Los documentos ya en <strong>Ver 🟢</strong> en WebControl se omiten siempre y cubren prerrequisitos.</span>
           </div>
           <div class="imc-banner" id="banner-caserones-imc" style="display:none;">
             <span>🩺</span>
-            <span><strong>Modo Caserones Clásico:</strong> Activa extracción e inyección de campo <strong>IMC</strong> desde Exámenes Médicos.</span>
+            <span><strong>Modo Caserones Clásico:</strong> Activa extracción e inyección automática de campo <strong>IMC</strong> desde Exámenes Médicos.</span>
           </div>
         </div>
 
         <!-- Execution Progress Panel -->
         <div class="card panel-card">
           <div class="panel-title">
-            <span>📈 Progreso de Carga Masiva</span>
+            <span>📈 Progreso Compartido (.altosur_state)</span>
             <strong id="progress-pct-label" style="color: var(--primary);">0% (0 / 0)</strong>
           </div>
 
@@ -1222,21 +1470,23 @@
             </div>
             <div class="mini-kpi">
               <strong id="up-kpi-done" style="color: var(--success);">0</strong>
-              <span>Cargados ✅</span>
+              <span>Completos ✅</span>
+            </div>
+            <div class="mini-kpi">
+              <strong id="up-kpi-partial" style="color: var(--info);">0</strong>
+              <span>Parciales 🟦</span>
             </div>
             <div class="mini-kpi">
               <strong id="up-kpi-err" style="color: var(--danger);">0</strong>
               <span>Con Error ⚠️</span>
-            </div>
-            <div class="mini-kpi">
-              <strong id="up-kpi-queue" style="color: var(--text-secondary);">0</strong>
-              <span>En Cola ⏳</span>
             </div>
           </div>
 
           <div class="actions-group" style="margin-top: auto;">
             <button class="btn btn-success" id="btn-start-upload">▶ Iniciar Carga</button>
             <button class="btn btn-warning" id="btn-pause-upload" disabled>⏸ Pausar</button>
+            <button class="btn btn-danger" id="btn-stop-upload" disabled>⏹ Detener y liberar</button>
+            <button class="btn btn-info" id="btn-sim-colleague" title="Simula a otro colega cargando para demostrar el bloqueo y el progreso compartido">👥 Simular colega cargando</button>
             <button class="btn btn-secondary" id="btn-reset-upload">↺ Reiniciar Demo</button>
           </div>
         </div>
@@ -1247,47 +1497,158 @@
         <div class="quick-filters-bar">
           <div class="pill-filter-group">
             <button class="pill-btn active" data-up-filter="all">Todos</button>
-            <button class="pill-btn" data-up-filter="done">Cargados ✅</button>
+            <button class="pill-btn" data-up-filter="done">Completos ✅</button>
+            <button class="pill-btn" data-up-filter="partial">Parciales 🟦</button>
             <button class="pill-btn" data-up-filter="error">Con Error ⚠️</button>
             <button class="pill-btn" data-up-filter="queue">En Cola ⏳</button>
           </div>
           <div class="actions-group">
-            <button class="btn btn-secondary btn-sm" id="btn-select-complete">☑ Seleccionar solo Completos</button>
+            <button class="btn btn-primary btn-sm" id="btn-select-pending">☑ Con Pendientes (incl. Parciales y Antiguos)</button>
+            <button class="btn btn-secondary btn-sm" id="btn-select-complete">☑ Solo Completos</button>
             <button class="btn btn-secondary btn-sm" id="btn-export-upload-csv">📊 Exportar Reporte Final (.csv)</button>
           </div>
         </div>
 
         <div class="table-scroll">
           <table>
-            <thead>
-              <tr>
-                <th class="col-center" style="width: 42px;">
-                  <input type="checkbox" id="master-checkbox" title="Seleccionar / deseleccionar todos los visibles" />
-                </th>
-                <th>RUT</th>
-                <th>Nombre Completo</th>
-                <th>Rol / Cargo</th>
-                <th class="col-center">Cédula</th>
-                <th class="col-center">Contrato</th>
-                <th class="col-center">Ex. Preoc.</th>
-                <th class="col-center">Ex. Alt. Geo.</th>
-                <th class="col-center">IRL (ODI)</th>
-                <th class="col-center">Reglam. Int.</th>
-                <th>Estado General</th>
-              </tr>
-            </thead>
+            <thead id="upload-table-head"></thead>
             <tbody id="upload-table-body"></tbody>
           </table>
+        </div>
+
+        <div class="legend-bar">
+          <span><strong>Leyenda estados:</strong></span>
+          <span>⏳ En cola / actualizado</span>
+          <span>🔄 Subiendo</span>
+          <span>✅ Cargado ahora</span>
+          <span>⏭️ Omitido (ya subido por equipo)</span>
+          <span>☁️✅ Vigente en WebControl (Ver 🟢)</span>
+          <span>🔒 Bloqueado por prerrequisito</span>
+          <span>⚠️ Error en portal</span>
+          <span>- Ausente</span>
         </div>
       </div>
 
       <!-- Live Console -->
       <div class="console-card">
         <div class="console-header">
-          <span>🖥️ Consola de Eventos en Vivo (Bot RPA Playwright)</span>
+          <span>🖥️ Consola de Eventos en Vivo (Bot RPA Playwright + Sincronización Compartida)</span>
           <button class="btn btn-secondary btn-sm" id="btn-clear-console" style="padding: 2px 8px; font-size: 11px;">Limpiar consola</button>
         </div>
         <div class="console-body" id="console-body"></div>
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: MANTENEDOR VISUAL DE FAENAS (config_faenas.json)
+         ========================================================= -->
+    <section id="screen-faenas" class="screen">
+
+      <div class="card toolbar-card">
+        <div style="display:flex; flex-direction:column; gap:2px; flex:1; min-width:280px;">
+          <strong style="font-size:13.5px;">⚙️ Administración de Reglas Documentales (<code>config_faenas.json</code> en OneDrive)</strong>
+          <span style="font-size:12px; color:var(--text-secondary);">
+            Edición libre para los 7 reclutadores (M1) • Solo se consideran <strong>documentos obligatorios</strong> por faena (M2) • Los cambios guardados actualizan Inventario y Carga al instante.
+          </span>
+        </div>
+        <div class="actions-group">
+          <button class="btn btn-secondary btn-sm" id="btn-mf-view-json">👁️ Ver JSON</button>
+          <button class="btn btn-secondary btn-sm" id="btn-mf-export-json">⬇️ Exportar JSON</button>
+          <button class="btn btn-secondary btn-sm" id="btn-mf-import-json">⬆️ Importar JSON</button>
+          <input type="file" id="input-import-json" accept=".json" style="display:none;" />
+          <button class="btn btn-warning btn-sm" id="btn-mf-restore">↺ Restaurar por defecto</button>
+        </div>
+      </div>
+
+      <div class="maint-grid">
+        <!-- Left Master List -->
+        <div class="card panel-card">
+          <div class="panel-title">
+            <span>⛏️ Faenas Configuradas</span>
+          </div>
+          <div class="actions-group">
+            <button class="btn btn-primary btn-sm" id="btn-mf-new">+ Nueva Faena</button>
+            <button class="btn btn-secondary btn-sm" id="btn-mf-dup">📋 Duplicar</button>
+            <button class="btn btn-danger btn-sm" id="btn-mf-del">🗑️ Eliminar</button>
+          </div>
+          <div class="faena-list" id="faena-list-container"></div>
+        </div>
+
+        <!-- Right Detail Editor -->
+        <div class="card panel-card">
+          <div class="panel-title">
+            <span id="mf-editor-title">✏️ Editar Faena</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="dirty-pill" id="mf-dirty-badge" style="display:none;">● Cambios sin guardar</span>
+              <button class="btn btn-success btn-sm" id="btn-mf-save">💾 Guardar y Aplicar Cambios</button>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field" style="flex:1.4;">
+              <label class="field-label" for="mf-label">Nombre Visible de Faena</label>
+              <input type="text" class="input-control" id="mf-label" placeholder="Ej. Anglo — Chagres" />
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="mf-division">División WebControl</label>
+              <input type="text" class="input-control mono" id="mf-division" placeholder="EJ. CHAGRES" />
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="mf-portal">Versión Portal</label>
+              <select class="select-control" id="mf-portal">
+                <option value="anglo_42">Anglo American — WebControl 4.2</option>
+                <option value="caserones_classic">Minera Caserones — Clásica</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field" style="flex:1.4;">
+              <label class="field-label" for="mf-url">URL Portal WebControl</label>
+              <input type="text" class="input-control mono" id="mf-url" />
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="mf-maint">Código Mantención</label>
+              <input type="text" class="input-control mono" id="mf-maint" />
+            </div>
+            <div class="form-field" style="justify-content:flex-end;">
+              <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:12.5px; font-weight:600; color:var(--text-secondary); padding:7px 0;">
+                <input type="checkbox" id="mf-imc" />
+                <span>Extraer e inyectar IMC</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label class="field-label" for="mf-path">Ruta Carpeta Sincronizada OneDrive (por defecto)</label>
+              <input type="text" class="input-control mono" id="mf-path" />
+            </div>
+          </div>
+
+          <div class="panel-title" style="margin-top:6px; border-top:1px solid var(--border); padding-top:12px;">
+            <span>📄 Documentos Obligatorios Exigidos (<span id="mf-included-count">0</span> activos)</span>
+            <button class="btn btn-primary btn-sm" id="btn-mf-add-doc">+ Agregar Documento</button>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th class="col-center" style="width:76px;">Oblig. (*)</th>
+                  <th>Nombre Corto</th>
+                  <th>Nombre Exacto en WebControl</th>
+                  <th>Patrón de Archivo</th>
+                  <th style="width:140px;">Nivel Prerrequisito</th>
+                  <th class="col-center" style="width:86px;" title="¿WebControl exige fecha de vencimiento obligatoria (*)?">Venc. (*)</th>
+                  <th class="col-center" style="width:60px;">Quitar</th>
+                </tr>
+              </thead>
+              <tbody id="mf-docs-body"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
 
     </section>
@@ -1321,16 +1682,38 @@
   <div class="modal-backdrop" id="modal-folder">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>📂 Explorador de Carpeta del Trabajador</h3>
+        <h3>📂 Explorador de Carpeta del Trabajador (OneDrive)</h3>
         <button class="modal-close" data-close-modal="modal-folder">✕</button>
       </div>
       <div class="modal-body">
-        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 4px;">Ruta local en Windows:</div>
+        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 4px;">Ruta local sincronizada en Windows:</div>
         <div class="input-control input-path" id="modal-folder-path" style="padding: 8px 10px; word-break: break-all;"></div>
         <ul class="folder-file-list" id="modal-folder-files"></ul>
+        <div style="margin-top: 10px; font-size: 11.5px; color: var(--text-secondary);" id="modal-folder-hint"></div>
       </div>
       <div class="modal-footer">
         <button class="btn btn-primary" data-close-modal="modal-folder">Aceptar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: JSON Preview (config_faenas.json) -->
+  <div class="modal-backdrop" id="modal-json">
+    <div class="modal-box" style="max-width:740px;">
+      <div class="modal-header">
+        <h3>📄 Vista Previa — <code>config_faenas.json</code></h3>
+        <button class="modal-close" data-close-modal="modal-json">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 12.5px; color: var(--text-secondary); margin-bottom: 10px;">
+          Archivo de configuración compartida administrado desde el Mantenedor (al guardar desde la app Python se respalda automáticamente como <code>.bak</code>):
+        </p>
+        <textarea class="modal-textarea" id="json-preview-text" style="min-height:310px;" readonly></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal="modal-json">Cerrar</button>
+        <button class="btn btn-secondary" id="btn-copy-json">📋 Copiar JSON</button>
+        <button class="btn btn-primary" id="btn-download-json-modal">⬇️ Descargar config_faenas.json</button>
       </div>
     </div>
   </div>
@@ -1343,19 +1726,78 @@
       'use strict';
 
       // ============================================================
-      // 1. DEFINICIÓN DE TIPOS DE DOCUMENTOS (ORDEN PRERREQUISITOS)
+      // 1. DEFINICIÓN DE DOCUMENTOS Y MATRICES EDITABLES (config_faenas.json)
       // ============================================================
-      const DOC_TYPES = [
-        { key: 'cedula',     label: 'Cédula',       level: 1, wcName: 'Cedula de Identidad' },
-        { key: 'exPreoc',    label: 'Ex. Preoc.',   level: 1, wcName: 'Examen Preocupacional' },
-        { key: 'exAltGeo',   label: 'Ex. Alt. Geo.',level: 1, wcName: 'Examen Alt Geografica.' },
-        { key: 'contrato',   label: 'Contrato',     level: 2, wcName: 'Cont Trabajo Laboral + Anexo' },
-        { key: 'irl',        label: 'IRL (ODI)',    level: 3, wcName: 'I.R.L.(ODI)' },
-        { key: 'reglamento', label: 'Reglam. Int.', level: 3, wcName: 'Firma Reglamento Interno Emp.' }
+      const DEFAULT_DOC_CATALOG = [
+        { key: 'cedula',      label: 'Cédula',        wcName: 'Cedula de Identidad',            filePattern: '*_CEDULA.*',        level: 1, vencObligatorio: true  },
+        { key: 'exPreoc',     label: 'Ex. Preoc.',    wcName: 'Examen Preocupacional',          filePattern: '*_EX_PREOC.*',      level: 1, vencObligatorio: true  },
+        { key: 'exAlcDrogas', label: 'Alc. y Drogas', wcName: 'Examen Alcohol y Drogas',        filePattern: '*_EX_ALC_DROGAS.*', level: 1, vencObligatorio: false },
+        { key: 'exAltGeo',    label: 'Ex. Alt. Geo.', wcName: 'Examen Alt Geografica.',         filePattern: '*_EX_ALT_GEO.*',    level: 1, vencObligatorio: true  },
+        { key: 'certEduc',    label: 'Nivel Educ.',   wcName: 'Cert. Nivel Educacional',        filePattern: '*_CERT_EDUC.*',     level: 1, vencObligatorio: false },
+        { key: 'contrato',    label: 'Contrato',      wcName: 'Cont Trabajo Laboral + Anexo',   filePattern: '*_CONTRATO.*',      level: 2, vencObligatorio: true  },
+        { key: 'irl',         label: 'IRL (ODI)',     wcName: 'I.R.L.(ODI)',                    filePattern: '*_IRL.*',           level: 3, vencObligatorio: true  },
+        { key: 'reglamento',  label: 'Reglam. Int.',  wcName: 'Firma Reglamento Interno Emp.',  filePattern: '*_REGLAMENTO.*',    level: 3, vencObligatorio: false }
       ];
 
+      function cloneCatalogWithIncluded(includedKeys, overrides) {
+        return DEFAULT_DOC_CATALOG.map(d => {
+          const ov = (overrides && overrides[d.key]) || {};
+          return {
+            ...d,
+            ...ov,
+            included: includedKeys.includes(d.key)
+          };
+        });
+      }
+
+      function buildDefaultFaenas() {
+        return [
+          {
+            key: 'anglo_los_bronces',
+            label: 'Anglo — Los Bronces',
+            shortName: 'LOS_BRONCES',
+            portalVersion: 'anglo_42',
+            maintCode: 'MANT-ANG-202611',
+            url: 'webcontrol.anglochile.cl/Webcontrol42',
+            defaultPath: 'C:\\OneDrive - Alto Sur\\Mantenciones\\2026-11_Anglo_LosBronces',
+            requiereImc: false,
+            docs: cloneCatalogWithIncluded(['cedula', 'exPreoc', 'exAlcDrogas', 'exAltGeo', 'certEduc', 'contrato', 'irl', 'reglamento'])
+          },
+          {
+            key: 'anglo_las_tortolas',
+            label: 'Anglo — Las Tórtolas',
+            shortName: 'TORTOLAS',
+            portalVersion: 'anglo_42',
+            maintCode: 'MANT-ANG-202611',
+            url: 'webcontrol.anglochile.cl/Webcontrol42',
+            defaultPath: 'C:\\OneDrive - Alto Sur\\Mantenciones\\2026-11_Anglo_LasTortolas',
+            requiereImc: false,
+            docs: cloneCatalogWithIncluded(['cedula', 'exPreoc', 'exAlcDrogas', 'certEduc', 'contrato', 'irl', 'reglamento'], {
+              exAlcDrogas: { vencObligatorio: true }
+            })
+          },
+          {
+            key: 'caserones',
+            label: 'Minera Caserones (Clásica)',
+            shortName: 'CASERONES',
+            portalVersion: 'caserones_classic',
+            maintCode: 'MANT-CAS-202611',
+            url: 'webcontrol.caserones.cl (Clásica)',
+            defaultPath: 'C:\\OneDrive - Alto Sur\\Mantenciones\\2026-12_Caserones_ParadaPlanta',
+            requiereImc: true,
+            docs: cloneCatalogWithIncluded(['cedula', 'exPreoc', 'exAltGeo', 'contrato', 'irl', 'reglamento'])
+          }
+        ];
+      }
+
+      const STORAGE_FAENAS_KEY = 'altosur_wc_config_faenas_v1';
+      const STORAGE_STATE_KEY = 'altosur_wc_shared_state_v2';
+      const STORAGE_LOCKS_KEY = 'altosur_wc_locks_v2';
+      const STALE_LOCK_MS = 90000;
+      const TAB_ID = 'TAB_' + Math.random().toString(36).slice(2, 10);
+
       // ============================================================
-      // 2. VALIDADOR RUT CHILENO (ALGORITMO MÓDULO 11) Y PARSER
+      // 2. VALIDADOR RUT CHILENO (MÓDULO 11) Y PARSER
       // ============================================================
       function validateRutDV(rawRut) {
         const clean = String(rawRut || '').replace(/[^0-9kK]/g, '').toUpperCase();
@@ -1390,158 +1832,495 @@
       }
 
       // ============================================================
-      // 3. DATOS DEMO REALISTAS (8 CARPETAS DE TRABAJADORES)
+      // 3. DATOS DEMO (8 TRABAJADORES CUBRIENDO TODOS LOS ESCENARIOS)
       // ============================================================
       const SAMPLE_FOLDERS = [
         {
           folder: '155795794_CRISTIAN_ARIEL_PEÑA_MUÑOZ_BODEGUERO',
+          workerType: 'Nuevo',
           extraFiles: [],
+          wcGreenDocs: [],
           docs: {
-            cedula:     { file: 'MANT-ANG-202611_155795794_CEDULA.pdf', size: '640 KB', date: '2026-11-18 10:12', meta: { vencimiento: '2028-05-14' } },
-            contrato:   { file: 'MANT-ANG-202611_155795794_CONTRATO.pdf', size: '1.2 MB', date: '2026-11-19 16:40', meta: { tipo: 'PLAZO FIJO', cargo: 'BODEGUERO', base: '$1.050.000', bruto: '$1.380.000', inicio: '2026-11-22', termino: '2026-12-10', ost: 'OST-45012' } },
-            exPreoc:    { file: 'MANT-ANG-202611_155795794_EX_PREOC.pdf', size: '890 KB', date: '2026-11-17 09:30', meta: { entidad: 'ACHS', vencimiento: '2027-09-15', imc: '24.6' } },
-            exAltGeo:   { file: 'MANT-ANG-202611_155795794_EX_ALT_GEO.pdf', size: '780 KB', date: '2026-11-17 09:32', meta: { entidad: 'ACHS', vencimiento: '2027-09-15', imc: '24.6' } },
-            irl:        { file: 'MANT-ANG-202611_155795794_IRL.pdf', size: '510 KB', date: '2026-11-19 17:05', meta: { ost: 'OST-45012', terminoOst: '2026-12-10' } },
-            reglamento: { file: 'MANT-ANG-202611_155795794_REGLAMENTO.pdf', size: '420 KB', date: '2026-11-19 17:10', meta: {} }
+            cedula:      { file: 'MANT_155795794_CEDULA.pdf', size: '640 KB', date: '2026-12-08 10:12', hash: 'sha256:1557-ced-v1', meta: { vencimiento: '2028-05-14' } },
+            exPreoc:     { file: 'MANT_155795794_EX_PREOC.pdf', size: '890 KB', date: '2026-12-07 09:30', hash: 'sha256:1557-pre-v1', meta: { entidad: 'ACHS', vencimiento: '2027-09-15', imc: '24.6' } },
+            exAlcDrogas: { file: 'MANT_155795794_EX_ALC_DROGAS.pdf', size: '620 KB', date: '2026-12-07 09:31', hash: 'sha256:1557-alc-v1', meta: { entidad: 'ACHS', vencimiento: '2027-09-15' } },
+            exAltGeo:    { file: 'MANT_155795794_EX_ALT_GEO.pdf', size: '780 KB', date: '2026-12-07 09:32', hash: 'sha256:1557-geo-v1', meta: { entidad: 'ACHS', vencimiento: '2027-09-15', imc: '24.6' } },
+            certEduc:    { file: 'MANT_155795794_CERT_EDUC.pdf', size: '350 KB', date: '2026-12-08 10:15', hash: 'sha256:1557-edu-v1', meta: {} },
+            contrato:    { file: 'MANT_155795794_CONTRATO.pdf', size: '1.2 MB', date: '2026-12-09 16:40', hash: 'sha256:1557-con-v1', meta: { tipo: 'PLAZO FIJO', cargo: 'BODEGUERO', base: '$1.050.000', bruto: '$1.380.000', inicio: '2026-12-12', termino: '2026-12-30', ost: 'OST-45012' } },
+            irl:         { file: 'MANT_155795794_IRL.pdf', size: '510 KB', date: '2026-12-09 17:05', hash: 'sha256:1557-irl-v1', meta: { ost: 'OST-45012', terminoOst: '2026-12-30' } },
+            reglamento:  { file: 'MANT_155795794_REGLAMENTO.pdf', size: '420 KB', date: '2026-12-09 17:10', hash: 'sha256:1557-reg-v1', meta: {} }
           }
         },
         {
           folder: '16452129K_JUAN_CARLOS_PEREZ_SOTO_MECANICO',
+          workerType: 'Nuevo',
           extraFiles: [],
+          wcGreenDocs: [],
           docs: {
-            cedula:     { file: 'MANT-ANG-202611_16452129K_CEDULA.jpg', size: '520 KB', date: '2026-11-18 11:05', meta: { vencimiento: '2027-11-20' } },
-            contrato:   { file: 'MANT-ANG-202611_16452129K_CONTRATO.pdf', size: '1.3 MB', date: '2026-11-19 15:20', meta: { tipo: 'POR OBRA o CONTRATO', cargo: 'MECANICO', base: '$1.350.000', bruto: '$1.790.000', inicio: '2026-11-22', termino: '2026-12-10', ost: 'OST-45012' }, ignoredOld: 'MANT-ANG-202611_16452129K_CONTRATO_v1.pdf (14/11)' },
-            exPreoc:    { file: 'MANT-ANG-202611_16452129K_EX_PREOC.pdf', size: '910 KB', date: '2026-11-16 14:15', meta: { entidad: 'IST', vencimiento: '2027-06-30', imc: '26.1' } },
-            exAltGeo:   { file: 'MANT-ANG-202611_16452129K_EX_ALT_GEO.pdf', size: '840 KB', date: '2026-11-16 14:18', meta: { entidad: 'IST', vencimiento: '2027-06-30', imc: '26.1' } },
-            irl:        { file: 'MANT-ANG-202611_16452129K_IRL.pdf', size: '490 KB', date: '2026-11-19 18:00', meta: { ost: 'OST-45012', terminoOst: '2026-12-10' } },
-            reglamento: { file: 'MANT-ANG-202611_16452129K_REGLAMENTO.pdf', size: '415 KB', date: '2026-11-19 18:04', meta: {} }
+            cedula:      { file: 'MANT_16452129K_CEDULA.jpg', size: '520 KB', date: '2026-12-08 11:05', hash: 'sha256:1645-ced-v1', meta: { vencimiento: '2027-11-20' } },
+            exPreoc:     { file: 'MANT_16452129K_EX_PREOC.pdf', size: '910 KB', date: '2026-12-06 14:15', hash: 'sha256:1645-pre-v1', meta: { entidad: 'IST', vencimiento: '2027-06-30', imc: '26.1' } },
+            exAlcDrogas: { file: 'MANT_16452129K_EX_ALC_DROGAS.pdf', size: '640 KB', date: '2026-12-06 14:16', hash: 'sha256:1645-alc-v1', meta: { entidad: 'IST', vencimiento: '2027-06-30' } },
+            exAltGeo:    { file: 'MANT_16452129K_EX_ALT_GEO.pdf', size: '840 KB', date: '2026-12-06 14:18', hash: 'sha256:1645-geo-v1', meta: { entidad: 'IST', vencimiento: '2027-06-30', imc: '26.1' } },
+            certEduc:    { file: 'MANT_16452129K_CERT_EDUC.pdf', size: '310 KB', date: '2026-12-08 11:09', hash: 'sha256:1645-edu-v1', meta: {} },
+            contrato:    { file: 'MANT_16452129K_CONTRATO.pdf', size: '1.3 MB', date: '2026-12-09 15:20', hash: 'sha256:1645-con-v2', meta: { tipo: 'POR OBRA o CONTRATO', cargo: 'MECANICO', base: '$1.350.000', bruto: '$1.790.000', inicio: '2026-12-12', termino: '2026-12-30', ost: 'OST-45012' }, ignoredOld: 'MANT_16452129K_CONTRATO_v1.pdf (04/12)' },
+            irl:         { file: 'MANT_16452129K_IRL.pdf', size: '490 KB', date: '2026-12-09 18:00', hash: 'sha256:1645-irl-v1', meta: { ost: 'OST-45012', terminoOst: '2026-12-30' } },
+            reglamento:  { file: 'MANT_16452129K_REGLAMENTO.pdf', size: '415 KB', date: '2026-12-09 18:04', hash: 'sha256:1645-reg-v1', meta: {} }
           }
         },
         {
           folder: '149813322_PEDRO_ANTONIO_CASTILLO_ROJAS_ELECTRICO',
+          workerType: 'Nuevo',
           extraFiles: ['anexo_herramientas_firmado.pdf', 'certificado_sec_extra.pdf'],
+          wcGreenDocs: [],
           docs: {
-            cedula:     { file: 'MANT-ANG-202611_149813322_CEDULA.pdf', size: '605 KB', date: '2026-11-17 12:10', meta: { vencimiento: '2029-02-01' } },
-            contrato:   { file: 'MANT-ANG-202611_149813322_CONTRATO.pdf', size: '1.1 MB', date: '2026-11-19 14:00', meta: { tipo: 'PLAZO FIJO', cargo: 'ELECTRICO', base: '$1.280.000', bruto: '$1.690.000', inicio: '2026-11-22', termino: '2026-12-10', ost: 'OST-45012' } },
-            exPreoc:    { file: 'MANT-ANG-202611_149813322_EX_PREOC.pdf', size: '870 KB', date: '2026-11-15 10:00', meta: { entidad: 'MUTUAL', vencimiento: '2027-08-12', imc: '27.3' } },
-            exAltGeo:   { file: 'MANT-ANG-202611_149813322_EX_ALT_GEO.pdf', size: '810 KB', date: '2026-11-15 10:05', meta: { entidad: 'MUTUAL', vencimiento: '2027-08-12', imc: '27.3' } },
-            irl:        { file: 'MANT-ANG-202611_149813322_IRL.pdf', size: '530 KB', date: '2026-11-19 16:10', meta: { ost: 'OST-45012', terminoOst: '2026-12-10' } },
-            reglamento: { file: 'MANT-ANG-202611_149813322_REGLAMENTO.pdf', size: '430 KB', date: '2026-11-19 16:15', meta: {} }
+            cedula:      { file: 'MANT_149813322_CEDULA.pdf', size: '605 KB', date: '2026-12-07 12:10', hash: 'sha256:1498-ced-v1', meta: { vencimiento: '2029-02-01' } },
+            exPreoc:     { file: 'MANT_149813322_EX_PREOC.pdf', size: '870 KB', date: '2026-12-05 10:00', hash: 'sha256:1498-pre-v1', meta: { entidad: 'MUTUAL', vencimiento: '2027-08-12', imc: '27.3' } },
+            exAlcDrogas: { file: 'MANT_149813322_EX_ALC_DROGAS.pdf', size: '590 KB', date: '2026-12-05 10:02', hash: 'sha256:1498-alc-v1', meta: { entidad: 'MUTUAL', vencimiento: '2027-08-12' } },
+            exAltGeo:    { file: 'MANT_149813322_EX_ALT_GEO.pdf', size: '810 KB', date: '2026-12-05 10:05', hash: 'sha256:1498-geo-v1', meta: { entidad: 'MUTUAL', vencimiento: '2027-08-12', imc: '27.3' } },
+            certEduc:    { file: 'MANT_149813322_CERT_EDUC.pdf', size: '330 KB', date: '2026-12-07 12:14', hash: 'sha256:1498-edu-v1', meta: {} },
+            contrato:    { file: 'MANT_149813322_CONTRATO.pdf', size: '1.1 MB', date: '2026-12-09 14:00', hash: 'sha256:1498-con-v1', meta: { tipo: 'PLAZO FIJO', cargo: 'ELECTRICO', base: '$1.280.000', bruto: '$1.690.000', inicio: '2026-12-12', termino: '2026-12-30', ost: 'OST-45012' } },
+            irl:         { file: 'MANT_149813322_IRL.pdf', size: '530 KB', date: '2026-12-09 16:10', hash: 'sha256:1498-irl-v1', meta: { ost: 'OST-45012', terminoOst: '2026-12-30' } },
+            reglamento:  { file: 'MANT_149813322_REGLAMENTO.pdf', size: '430 KB', date: '2026-12-09 16:15', hash: 'sha256:1498-reg-v1', meta: {} }
           }
         },
         {
           folder: '198765430_DIEGO_ALEJANDRO_SILVA_VEGA_RIGGER',
+          workerType: 'Nuevo',
           extraFiles: [],
+          wcGreenDocs: [],
           simulateErrorOnDoc: 'contrato',
-          simulatedErrorMsg: 'Prerrequisito bloqueado: Cédula aún pendiente de validación en WebControl o peso excede límite.',
+          simulatedErrorMsg: 'Archivo PDF excede tamaño máximo permitido (5.4 MB > 5.0 MB) o Cédula en revisión.',
           docs: {
-            cedula:     { file: 'MANT-ANG-202611_198765430_CEDULA.pdf', size: '590 KB', date: '2026-11-18 08:45', meta: { vencimiento: '2027-04-18' } },
-            contrato:   { file: 'MANT-ANG-202611_198765430_CONTRATO.pdf', size: '5.4 MB', date: '2026-11-19 19:10', meta: { tipo: 'PLAZO FIJO', cargo: 'RIGGER', base: '$1.150.000', bruto: '$1.520.000', inicio: '2026-11-22', termino: '2026-12-10', ost: 'OST-45012' } },
-            exPreoc:    { file: 'MANT-ANG-202611_198765430_EX_PREOC.pdf', size: '940 KB', date: '2026-11-16 11:20', meta: { entidad: 'WORKMED', vencimiento: '2027-10-05', imc: '25.8' } },
-            exAltGeo:   { file: 'MANT-ANG-202611_198765430_EX_ALT_GEO.pdf', size: '905 KB', date: '2026-11-16 11:25', meta: { entidad: 'WORKMED', vencimiento: '2027-10-05', imc: '25.8' } },
-            irl:        { file: 'MANT-ANG-202611_198765430_IRL.pdf', size: '500 KB', date: '2026-11-19 19:15', meta: { ost: 'OST-45012', terminoOst: '2026-12-10' } },
-            reglamento: { file: 'MANT-ANG-202611_198765430_REGLAMENTO.pdf', size: '410 KB', date: '2026-11-19 19:20', meta: {} }
+            cedula:      { file: 'MANT_198765430_CEDULA.pdf', size: '590 KB', date: '2026-12-08 08:45', hash: 'sha256:1987-ced-v1', meta: { vencimiento: '2027-04-18' } },
+            exPreoc:     { file: 'MANT_198765430_EX_PREOC.pdf', size: '940 KB', date: '2026-12-06 11:20', hash: 'sha256:1987-pre-v1', meta: { entidad: 'WORKMED', vencimiento: '2027-10-05', imc: '25.8' } },
+            exAlcDrogas: { file: 'MANT_198765430_EX_ALC_DROGAS.pdf', size: '610 KB', date: '2026-12-06 11:22', hash: 'sha256:1987-alc-v1', meta: { entidad: 'WORKMED', vencimiento: '2027-10-05' } },
+            exAltGeo:    { file: 'MANT_198765430_EX_ALT_GEO.pdf', size: '905 KB', date: '2026-12-06 11:25', hash: 'sha256:1987-geo-v1', meta: { entidad: 'WORKMED', vencimiento: '2027-10-05', imc: '25.8' } },
+            certEduc:    { file: 'MANT_198765430_CERT_EDUC.pdf', size: '345 KB', date: '2026-12-08 08:50', hash: 'sha256:1987-edu-v1', meta: {} },
+            contrato:    { file: 'MANT_198765430_CONTRATO.pdf', size: '5.4 MB', date: '2026-12-09 19:10', hash: 'sha256:1987-con-v1', meta: { tipo: 'PLAZO FIJO', cargo: 'RIGGER', base: '$1.150.000', bruto: '$1.520.000', inicio: '2026-12-12', termino: '2026-12-30', ost: 'OST-45012' } },
+            irl:         { file: 'MANT_198765430_IRL.pdf', size: '500 KB', date: '2026-12-09 19:15', hash: 'sha256:1987-irl-v1', meta: { ost: 'OST-45012', terminoOst: '2026-12-30' } },
+            reglamento:  { file: 'MANT_198765430_REGLAMENTO.pdf', size: '410 KB', date: '2026-12-09 19:20', hash: 'sha256:1987-reg-v1', meta: {} }
           }
         },
         {
           folder: '123456785_ROBERTO_LUIS_CONTRERAS_MORALES_SUPERVISOR',
+          workerType: 'Antiguo',
           extraFiles: [],
+          // Trabajador antiguo: NO tiene Cédula ni exámenes en carpeta local; ya están Ver 🟢 en WebControl
+          wcGreenDocs: ['cedula', 'exPreoc', 'exAlcDrogas', 'exAltGeo', 'certEduc'],
           docs: {
-            cedula:     { file: 'MANT-ANG-202611_123456785_CEDULA.pdf', size: '615 KB', date: '2026-11-17 15:30', meta: { vencimiento: '2028-09-30' } },
-            contrato:   { file: 'MANT-ANG-202611_123456785_CONTRATO.pdf', size: '1.4 MB', date: '2026-11-19 11:00', meta: { tipo: 'PLAZO INDEFINIDO', cargo: 'SUPERVISOR', base: '$1.950.000', bruto: '$2.480.000', inicio: '2025-03-01', termino: 'INDEFINIDO', ost: 'OST-45012' } },
-            exPreoc:    { file: 'MANT-ANG-202611_123456785_EX_PREOC.pdf', size: '860 KB', date: '2026-11-14 09:00', meta: { entidad: 'PULSO SALUD', vencimiento: '2027-05-22', imc: '26.9' } },
-            exAltGeo:   { file: 'MANT-ANG-202611_123456785_EX_ALT_GEO.pdf', size: '820 KB', date: '2026-11-14 09:05', meta: { entidad: 'PULSO SALUD', vencimiento: '2027-05-22', imc: '26.9' } },
-            irl:        { file: 'MANT-ANG-202611_123456785_IRL.pdf', size: '540 KB', date: '2026-11-19 11:15', meta: { ost: 'OST-45012', terminoOst: '2026-12-10' } },
-            reglamento: { file: 'MANT-ANG-202611_123456785_REGLAMENTO.pdf', size: '445 KB', date: '2026-11-19 11:20', meta: {} }
+            cedula:      null,
+            exPreoc:     null,
+            exAlcDrogas: null,
+            exAltGeo:    null,
+            certEduc:    null,
+            contrato:    { file: 'MANT_123456785_CONTRATO.pdf', size: '1.4 MB', date: '2026-12-10 09:00', hash: 'sha256:1234-con-v1', meta: { tipo: 'PLAZO INDEFINIDO', cargo: 'SUPERVISOR', base: '$1.950.000', bruto: '$2.480.000', inicio: '2025-03-01', termino: 'INDEFINIDO', ost: 'OST-45012' } },
+            irl:         { file: 'MANT_123456785_IRL.pdf', size: '540 KB', date: '2026-12-10 09:15', hash: 'sha256:1234-irl-v1', meta: { ost: 'OST-45012', terminoOst: '2026-12-30' } },
+            reglamento:  { file: 'MANT_123456785_REGLAMENTO.pdf', size: '445 KB', date: '2026-12-10 09:20', hash: 'sha256:1234-reg-v1', meta: {} }
           }
         },
         {
           folder: '182345679_CARLOS_ANDRES_MUÑOZ_DIAZ_SOLDADOR',
+          workerType: 'Antiguo',
           extraFiles: ['examen_altura_escaneado.pdf'],
+          // Regla A4: certEduc tiene archivo local Y además WebControl ya lo tiene Ver 🟢 -> el bot lo omitirá sin sobrescribir
+          wcGreenDocs: ['certEduc'],
           docs: {
-            cedula:     { file: 'MANT-ANG-202611_182345679_CEDULA.pdf', size: '580 KB', date: '2026-11-18 14:20', meta: { vencimiento: '2027-12-01' } },
-            contrato:   { file: 'MANT-ANG-202611_182345679_CONTRATO.pdf', size: '1.2 MB', date: '2026-11-19 16:00', meta: { tipo: 'PLAZO FIJO', cargo: 'SOLDADOR', base: '$1.300.000', bruto: '$1.710.000', inicio: '2026-11-22', termino: '2026-12-10', ost: 'OST-45012' } },
-            exPreoc:    { file: 'MANT-ANG-202611_182345679_EX_PREOC.pdf', size: '910 KB', date: '2026-11-16 10:15', meta: { entidad: 'ACHS', vencimiento: '2027-07-11', imc: '28.0' } },
-            exAltGeo:   null,
-            irl:        { file: 'MANT-ANG-202611_182345679_IRL.pdf', size: '505 KB', date: '2026-11-19 16:05', meta: { ost: 'OST-45012', terminoOst: '2026-12-10' } },
-            reglamento: null
+            cedula:      { file: 'MANT_182345679_CEDULA.pdf', size: '580 KB', date: '2026-12-08 14:20', hash: 'sha256:1823-ced-v1', meta: { vencimiento: '2027-12-01' } },
+            exPreoc:     { file: 'MANT_182345679_EX_PREOC.pdf', size: '910 KB', date: '2026-12-06 10:15', hash: 'sha256:1823-pre-v1', meta: { entidad: 'ACHS', vencimiento: '2027-07-11', imc: '28.0' } },
+            exAlcDrogas: { file: 'MANT_182345679_EX_ALC_DROGAS.pdf', size: '615 KB', date: '2026-12-06 10:18', hash: 'sha256:1823-alc-v1', meta: { entidad: 'ACHS', vencimiento: '2027-07-11' } },
+            exAltGeo:    null, // Falta solo este: Incompleto (-1) en Los Bronces, Completo en Las Tórtolas
+            certEduc:    { file: 'MANT_182345679_CERT_EDUC.pdf', size: '315 KB', date: '2026-12-08 14:25', hash: 'sha256:1823-edu-v1', meta: {} },
+            contrato:    { file: 'MANT_182345679_CONTRATO.pdf', size: '1.2 MB', date: '2026-12-09 16:00', hash: 'sha256:1823-con-v1', meta: { tipo: 'PLAZO FIJO', cargo: 'SOLDADOR', base: '$1.300.000', bruto: '$1.710.000', inicio: '2026-12-12', termino: '2026-12-30', ost: 'OST-45012' } },
+            irl:         { file: 'MANT_182345679_IRL.pdf', size: '505 KB', date: '2026-12-09 16:05', hash: 'sha256:1823-irl-v1', meta: { ost: 'OST-45012', terminoOst: '2026-12-30' } },
+            reglamento:  { file: 'MANT_182345679_REGLAMENTO.pdf', size: '410 KB', date: '2026-12-09 16:12', hash: 'sha256:1823-reg-v1', meta: {} }
           }
         },
         {
           folder: '201112222_MATIAS_IGNACIO_TORRES_GOMEZ_AYUDANTE',
+          workerType: 'Nuevo',
           extraFiles: [],
+          // Parcial: tiene Cédula, Ex. Preoc., Alc. Drogas e IRL (ODI), pero NO Contrato ni en local ni en WebControl
+          wcGreenDocs: [],
           docs: {
-            cedula:     { file: 'MANT-ANG-202611_201112222_CEDULA.jpg', size: '480 KB', date: '2026-11-19 09:10', meta: { vencimiento: '2028-03-15' } },
-            contrato:   { file: 'MANT-ANG-202611_201112222_CONTRATO.pdf', size: '1.1 MB', date: '2026-11-19 17:45', meta: { tipo: 'PLAZO FIJO', cargo: 'AYUDANTE', base: '$850.000', bruto: '$1.120.000', inicio: '2026-11-22', termino: '2026-12-10', ost: 'OST-45012' } },
-            exPreoc:    null,
-            exAltGeo:   null,
-            irl:        null,
-            reglamento: null
+            cedula:      { file: 'MANT_201112222_CEDULA.jpg', size: '480 KB', date: '2026-12-09 09:10', hash: 'sha256:2011-ced-v1', meta: { vencimiento: '2028-03-15' } },
+            exPreoc:     { file: 'MANT_201112222_EX_PREOC.pdf', size: '845 KB', date: '2026-12-09 09:40', hash: 'sha256:2011-pre-v1', meta: { entidad: 'IST', vencimiento: '2027-11-10', imc: '23.9' } },
+            exAlcDrogas: { file: 'MANT_201112222_EX_ALC_DROGAS.pdf', size: '570 KB', date: '2026-12-09 09:42', hash: 'sha256:2011-alc-v1', meta: { entidad: 'IST', vencimiento: '2027-11-10' } },
+            exAltGeo:    null,
+            certEduc:    null,
+            contrato:    null,
+            irl:         { file: 'MANT_201112222_IRL.pdf', size: '495 KB', date: '2026-12-09 18:10', hash: 'sha256:2011-irl-v1', meta: { ost: 'OST-45012', terminoOst: '2026-12-30' } },
+            reglamento:  null
           }
         },
         {
           folder: '176543219_LUIS_FELIPE_VERGARA_RUIZ_OPERADOR',
+          workerType: 'Nuevo',
           extraFiles: [],
+          wcGreenDocs: [],
           docs: {
-            cedula:     { file: 'MANT-ANG-202611_176543219_CEDULA.pdf', size: '610 KB', date: '2026-11-18 12:00', meta: { vencimiento: '2028-01-20' } },
-            contrato:   { file: 'MANT-ANG-202611_176543219_CONTRATO.pdf', size: '1.2 MB', date: '2026-11-19 15:00', meta: { tipo: 'PLAZO FIJO', cargo: 'OPERADOR', base: '$1.400.000', bruto: '$1.850.000', inicio: '2026-11-22', termino: '2026-12-10', ost: 'OST-45012' } },
-            exPreoc:    { file: 'MANT-ANG-202611_176543219_EX_PREOC.pdf', size: '870 KB', date: '2026-11-15 11:00', meta: { entidad: 'IST', vencimiento: '2027-08-08', imc: '25.2' } },
-            exAltGeo:   { file: 'MANT-ANG-202611_176543219_EX_ALT_GEO.pdf', size: '830 KB', date: '2026-11-15 11:05', meta: { entidad: 'IST', vencimiento: '2027-08-08', imc: '25.2' } },
-            irl:        { file: 'MANT-ANG-202611_176543219_IRL.pdf', size: '515 KB', date: '2026-11-19 15:10', meta: { ost: 'OST-45012', terminoOst: '2026-12-10' } },
-            reglamento: { file: 'MANT-ANG-202611_176543219_REGLAMENTO.pdf', size: '410 KB', date: '2026-11-19 15:15', meta: {} }
+            cedula:      { file: 'MANT_176543219_CEDULA.pdf', size: '610 KB', date: '2026-12-08 12:00', hash: 'sha256:1765-ced-v1', meta: { vencimiento: '2028-01-20' } },
+            exPreoc:     { file: 'MANT_176543219_EX_PREOC.pdf', size: '870 KB', date: '2026-12-05 11:00', hash: 'sha256:1765-pre-v1', meta: { entidad: 'IST', vencimiento: '2027-08-08', imc: '25.2' } },
+            exAlcDrogas: { file: 'MANT_176543219_EX_ALC_DROGAS.pdf', size: '600 KB', date: '2026-12-05 11:02', hash: 'sha256:1765-alc-v1', meta: { entidad: 'IST', vencimiento: '2027-08-08' } },
+            exAltGeo:    { file: 'MANT_176543219_EX_ALT_GEO.pdf', size: '830 KB', date: '2026-12-05 11:05', hash: 'sha256:1765-geo-v1', meta: { entidad: 'IST', vencimiento: '2027-08-08', imc: '25.2' } },
+            certEduc:    { file: 'MANT_176543219_CERT_EDUC.pdf', size: '310 KB', date: '2026-12-08 12:04', hash: 'sha256:1765-edu-v1', meta: {} },
+            contrato:    { file: 'MANT_176543219_CONTRATO.pdf', size: '1.2 MB', date: '2026-12-09 15:00', hash: 'sha256:1765-con-v1', meta: { tipo: 'PLAZO FIJO', cargo: 'OPERADOR', base: '$1.400.000', bruto: '$1.850.000', inicio: '2026-12-12', termino: '2026-12-30', ost: 'OST-45012' } },
+            irl:         { file: 'MANT_176543219_IRL.pdf', size: '515 KB', date: '2026-12-09 15:10', hash: 'sha256:1765-irl-v1', meta: { ost: 'OST-45012', terminoOst: '2026-12-30' } },
+            reglamento:  { file: 'MANT_176543219_REGLAMENTO.pdf', size: '410 KB', date: '2026-12-09 15:15', hash: 'sha256:1765-reg-v1', meta: {} }
           }
         }
       ];
 
+      function buildSeedSharedState() {
+        const seedRecords = {};
+        const seededDocs = [
+          { docKey: 'cedula',   fileName: 'MANT_182345679_CEDULA.pdf',   fileHash: 'sha256:1823-ced-v1', recordedAt: '09/12 16:40' },
+          { docKey: 'exPreoc',  fileName: 'MANT_182345679_EX_PREOC.pdf', fileHash: 'sha256:1823-pre-v1', recordedAt: '09/12 16:41' },
+          { docKey: 'contrato', fileName: 'MANT_182345679_CONTRATO.pdf', fileHash: 'sha256:1823-con-v1', recordedAt: '09/12 16:42' }
+        ];
+        ['anglo_los_bronces', 'anglo_las_tortolas', 'caserones'].forEach(fKey => {
+          seededDocs.forEach(item => {
+            seedRecords[`${fKey}::182345679::${item.docKey}`] = {
+              source: 'local_upload',
+              fileName: item.fileName,
+              fileHash: item.fileHash,
+              recordedAt: item.recordedAt,
+              recordedByUser: 'María González',
+              recordedByHost: 'PC-RECLUT-03'
+            };
+          });
+        });
+        return { records: seedRecords, hashOverrides: {} };
+      }
+
       // ============================================================
-      // 4. ESTADO DE LA APLICACIÓN
+      // 4. ESTADO PERSISTENTE COMPARTIDO, FAENAS Y BLOQUEOS (localStorage)
       // ============================================================
+      let memFallbackFaenas = buildDefaultFaenas();
+      let memFallbackState = buildSeedSharedState();
+      let memFallbackLocks = {};
+
+      function normalizeFaena(f) {
+        const portalVersion = f.portalVersion || (f.isAnglo === false ? 'caserones_classic' : 'anglo_42');
+        return {
+          key: f.key,
+          label: f.label || 'Faena sin nombre',
+          shortName: f.shortName || 'FAENA',
+          portalVersion,
+          maintCode: f.maintCode || 'MANT-202611',
+          url: f.url || 'webcontrol.anglochile.cl/Webcontrol42',
+          defaultPath: f.defaultPath || 'C:\\OneDrive - Alto Sur\\Mantenciones\\Nueva_Faena',
+          requiereImc: Boolean(f.requiereImc),
+          docs: Array.isArray(f.docs) ? f.docs.map(d => ({
+            key: d.key,
+            label: d.label || d.key,
+            wcName: d.wcName || d.label || d.key,
+            filePattern: d.filePattern || `*_${String(d.key || 'DOC').toUpperCase()}.*`,
+            level: parseInt(d.level, 10) || 1,
+            vencObligatorio: Boolean(d.vencObligatorio),
+            included: d.included !== false
+          })) : []
+        };
+      }
+
+      function readFaenasConfig() {
+        try {
+          const raw = localStorage.getItem(STORAGE_FAENAS_KEY);
+          if (!raw) {
+            const def = buildDefaultFaenas();
+            localStorage.setItem(STORAGE_FAENAS_KEY, JSON.stringify(def));
+            return def;
+          }
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed.map(normalizeFaena);
+          }
+          return buildDefaultFaenas();
+        } catch (e) {
+          return memFallbackFaenas.map(normalizeFaena);
+        }
+      }
+
+      function writeFaenasConfig(list) {
+        const clean = list.map(normalizeFaena);
+        memFallbackFaenas = clean;
+        try {
+          localStorage.setItem(STORAGE_FAENAS_KEY, JSON.stringify(clean));
+        } catch (e) { /* ignore */ }
+      }
+
+      function getFaenas() {
+        return readFaenasConfig();
+      }
+
+      function getFaenaByKey(key) {
+        const list = getFaenas();
+        return list.find(f => f.key === key) || list[0];
+      }
+
+      function readSharedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_STATE_KEY);
+          if (!raw) {
+            const seed = buildSeedSharedState();
+            localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(seed));
+            return seed;
+          }
+          const parsed = JSON.parse(raw);
+          return { records: parsed.records || {}, hashOverrides: parsed.hashOverrides || {} };
+        } catch (e) {
+          return memFallbackState;
+        }
+      }
+
+      function writeSharedState(nextState) {
+        memFallbackState = nextState;
+        try {
+          localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(nextState));
+        } catch (e) { /* ignore quota/private mode */ }
+      }
+
+      function readLocks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_LOCKS_KEY);
+          return raw ? (JSON.parse(raw) || {}) : {};
+        } catch (e) {
+          return memFallbackLocks;
+        }
+      }
+
+      function writeLocks(nextLocks) {
+        memFallbackLocks = nextLocks;
+        try {
+          localStorage.setItem(STORAGE_LOCKS_KEY, JSON.stringify(nextLocks));
+        } catch (e) { /* ignore */ }
+      }
+
+      function getActiveFaenaConfig() {
+        const cfg = getFaenaByKey(activeFaenaKey);
+        if (cfg.key !== activeFaenaKey) activeFaenaKey = cfg.key;
+        return cfg;
+      }
+
+      function getActiveDocs() {
+        const cfg = getActiveFaenaConfig();
+        return cfg.docs
+          .filter(d => d.included)
+          .slice()
+          .sort((a, b) => a.level - b.level);
+      }
+
+      function getLockScope(faenaKey) {
+        const cfg = getFaenaByKey(faenaKey || activeFaenaKey);
+        return `${cfg.maintCode}::${cfg.key}`;
+      }
+
+      function getScopeLock(faenaKey) {
+        const locks = readLocks();
+        return locks[getLockScope(faenaKey)] || null;
+      }
+
+      function acquireScopeLock(faenaKey, lockObj) {
+        const locks = readLocks();
+        const scope = getLockScope(faenaKey);
+        const existing = locks[scope];
+        if (existing && (Date.now() - existing.heartbeatAt <= STALE_LOCK_MS) && existing.ownerTabId !== lockObj.ownerTabId) {
+          return false;
+        }
+        locks[scope] = lockObj;
+        writeLocks(locks);
+        return true;
+      }
+
+      function updateScopeLock(faenaKey, patch) {
+        const locks = readLocks();
+        const scope = getLockScope(faenaKey);
+        if (!locks[scope]) return;
+        locks[scope] = { ...locks[scope], ...patch };
+        writeLocks(locks);
+      }
+
+      function releaseScopeLock(faenaKey, onlyIfOwnerId) {
+        const locks = readLocks();
+        const scope = getLockScope(faenaKey);
+        if (!locks[scope]) return;
+        if (onlyIfOwnerId && locks[scope].ownerTabId !== onlyIfOwnerId) return;
+        delete locks[scope];
+        writeLocks(locks);
+      }
+
+      function getOperatorInfo() {
+        const val = document.getElementById('active-operator').value;
+        const parts = val.split('|');
+        return { name: parts[0], host: parts[1] || 'PC-RECLUT' };
+      }
+
+      // ============================================================
+      // 5. ESTADO EN MEMORIA DE LA APLICACIÓN
+      // ============================================================
+      let activeFaenaKey = 'anglo_los_bronces';
       let workers = [];
       let invFilter = 'all';
       let invSearch = '';
       let upFilter = 'all';
-      let portalVersion = 'anglo';
       let isUploading = false;
       let isPaused = false;
       let uploadRunId = 0;
+      let simColleagueTimer = null;
+      let simColleagueRun = null;
 
-      function buildWorkerState() {
+      function getDocHashWithOverrides(rawRut, docKey, baseDoc, state) {
+        if (!baseDoc) return null;
+        const ovKey = `${rawRut}::${docKey}`;
+        return (state.hashOverrides && state.hashOverrides[ovKey]) ? state.hashOverrides[ovKey] : baseDoc.hash;
+      }
+
+      function buildWorkerState(preserveSelections) {
+        const prevSelected = {};
+        if (preserveSelections) {
+          workers.forEach(w => { prevSelected[w.rawRut] = w.selected; });
+        }
+
+        const activeDocs = getActiveDocs();
+        const shared = readSharedState();
+
         workers = SAMPLE_FOLDERS.map((item, idx) => {
           const parsed = parseFolderName(item.folder);
-          const mappedCount = DOC_TYPES.filter(d => Boolean(item.docs[d.key])).length;
-          const totalFiles = mappedCount + item.extraFiles.length;
-          const allDocsPresent = mappedCount === DOC_TYPES.length;
-          const isComplete = allDocsPresent && parsed.rutInfo.valid;
+          const localDocs = {};
+          activeDocs.forEach(d => {
+            const baseDoc = item.docs[d.key] || null;
+            if (baseDoc) {
+              localDocs[d.key] = {
+                ...baseDoc,
+                hash: getDocHashWithOverrides(parsed.rawRut, d.key, baseDoc, shared)
+              };
+            } else {
+              localDocs[d.key] = null;
+            }
+          });
+
+          const localMappedCount = activeDocs.filter(d => Boolean(localDocs[d.key])).length;
+          // Count unmapped files (plus files present in folder but not needed by this faena? Keep explicit extraFiles only so Los Bronces vs Las Tórtolas stays intuitive)
+          const totalFiles = localMappedCount + item.extraFiles.length;
 
           const uploadStates = {};
           const uploadErrors = {};
-          const uploadTimes = {};
-          DOC_TYPES.forEach(d => {
-            uploadStates[d.key] = item.docs[d.key] ? 'queue' : 'missing';
+          const uploadAudit = {};
+          let coveredCount = 0;
+
+          activeDocs.forEach(d => {
+            const recKey = `${activeFaenaKey}::${parsed.rawRut}::${d.key}`;
+            const rec = shared.records[recKey];
+            const localDoc = localDocs[d.key];
+
+            if (rec && rec.source === 'webcontrol_existing') {
+              uploadStates[d.key] = 'wc_green';
+              uploadAudit[d.key] = rec;
+              coveredCount++;
+            } else if (localDoc && rec && rec.source === 'local_upload' && rec.fileHash === localDoc.hash) {
+              uploadStates[d.key] = 'skipped';
+              uploadAudit[d.key] = rec;
+              coveredCount++;
+            } else if (localDoc) {
+              uploadStates[d.key] = 'queue';
+              if (rec && rec.source === 'local_upload' && rec.fileHash !== localDoc.hash) {
+                uploadAudit[d.key] = { ...rec, superseded: true };
+              }
+            } else {
+              uploadStates[d.key] = 'missing';
+            }
           });
+
+          const allCovered = (coveredCount === activeDocs.length || localMappedCount === activeDocs.length) && parsed.rutInfo.valid;
+          const isComplete = parsed.rutInfo.valid && activeDocs.every(d => Boolean(localDocs[d.key]) || uploadStates[d.key] === 'wc_green');
+          const hasAnyPendingWork = parsed.rutInfo.valid && activeDocs.some(d => uploadStates[d.key] === 'queue' || (item.wcGreenDocs.includes(d.key) && uploadStates[d.key] !== 'wc_green'));
+
+          let overall = 'queue';
+          if (!parsed.rutInfo.valid) {
+            overall = 'invalid_rut';
+          } else if (activeDocs.every(d => uploadStates[d.key] === 'skipped' || uploadStates[d.key] === 'wc_green')) {
+            overall = 'done';
+          } else if (coveredCount > 0 && activeDocs.every(d => uploadStates[d.key] !== 'queue')) {
+            overall = 'partial';
+          } else if (!hasAnyPendingWork && coveredCount === 0) {
+            overall = 'incomplete';
+          }
 
           return {
             id: idx + 1,
             ...parsed,
-            docs: item.docs,
+            workerType: item.workerType,
+            wcGreenDocs: item.wcGreenDocs || [],
+            docs: localDocs,
             extraFiles: item.extraFiles,
-            mappedCount,
+            mappedCount: localMappedCount,
             totalFiles,
-            allDocsPresent,
+            coveredCount: activeDocs.filter(d => Boolean(localDocs[d.key]) || uploadStates[d.key] === 'wc_green').length,
             isComplete,
             simulateErrorOnDoc: item.simulateErrorOnDoc || null,
             simulatedErrorMsg: item.simulatedErrorMsg || null,
-            selected: isComplete,
-            overallUploadStatus: isComplete ? 'queue' : 'incomplete',
+            selected: preserveSelections && (parsed.rawRut in prevSelected)
+              ? (parsed.rutInfo.valid ? prevSelected[parsed.rawRut] : false)
+              : isComplete,
+            overallUploadStatus: overall,
             uploadStates,
             uploadErrors,
-            uploadTimes
+            uploadAudit
           };
         });
       }
 
+      // Sync worker cells from sharedState (preserves transient 'uploading', 'error', 'locked', and current-run 'done' states when relevant)
+      function syncWorkersFromSharedState(keepRunStates) {
+        const activeDocs = getActiveDocs();
+        const shared = readSharedState();
+
+        workers.forEach(w => {
+          if (!w.rutInfo.valid) return;
+          activeDocs.forEach(d => {
+            const curState = w.uploadStates[d.key];
+            if (keepRunStates && (curState === 'uploading' || curState === 'error' || curState === 'locked')) {
+              return;
+            }
+            const recKey = `${activeFaenaKey}::${w.rawRut}::${d.key}`;
+            const rec = shared.records[recKey];
+            const localDoc = w.docs[d.key];
+
+            if (rec && rec.source === 'webcontrol_existing') {
+              w.uploadStates[d.key] = 'wc_green';
+              w.uploadAudit[d.key] = rec;
+            } else if (localDoc && rec && rec.source === 'local_upload' && rec.fileHash === localDoc.hash) {
+              if (!keepRunStates || curState !== 'done') {
+                w.uploadStates[d.key] = curState === 'done' ? 'done' : 'skipped';
+              }
+              w.uploadAudit[d.key] = rec;
+            } else if (localDoc) {
+              if (!keepRunStates || curState === 'missing') {
+                w.uploadStates[d.key] = 'queue';
+              }
+            } else {
+              w.uploadStates[d.key] = 'missing';
+            }
+          });
+
+          w.coveredCount = activeDocs.filter(d => Boolean(w.docs[d.key]) || w.uploadStates[d.key] === 'wc_green').length;
+          w.isComplete = w.coveredCount === activeDocs.length;
+
+          if (!keepRunStates) {
+            const hasErr = activeDocs.some(d => w.uploadStates[d.key] === 'error');
+            const allDone = activeDocs.every(d => ['done', 'skipped', 'wc_green'].includes(w.uploadStates[d.key]));
+            const someCovered = activeDocs.some(d => ['done', 'skipped', 'wc_green'].includes(w.uploadStates[d.key]));
+            const anyQueue = activeDocs.some(d => w.uploadStates[d.key] === 'queue');
+
+            if (hasErr) w.overallUploadStatus = 'error';
+            else if (allDone) w.overallUploadStatus = 'done';
+            else if (someCovered && !anyQueue) w.overallUploadStatus = 'partial';
+            else w.overallUploadStatus = 'queue';
+          }
+        });
+      }
+
       // ============================================================
-      // 5. UTILIDADES DE UI: TOAST, TOOLTIP Y CONSOLA
+      // 6. UTILIDADES DE UI: TOAST, TOOLTIP Y CONSOLA
       // ============================================================
       const tooltipEl = document.getElementById('floating-tooltip');
       let toastTimer = null;
@@ -1551,7 +2330,7 @@
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
       }
 
       function showTooltip(target, htmlContent) {
@@ -1590,15 +2369,27 @@
       });
 
       function nowTime() {
+        return new Date().toTimeString().slice(0, 8);
+      }
+
+      function nowShortStamp() {
         const d = new Date();
-        return d.toTimeString().slice(0, 8);
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mi = String(d.getMinutes()).padStart(2, '0');
+        return `${dd}/${mm} ${hh}:${mi}`;
       }
 
       function addLog(level, message) {
         const consoleEl = document.getElementById('console-body');
         const line = document.createElement('div');
         line.className = 'log-line';
-        const levelClass = level === 'ok' ? 'log-ok' : level === 'warn' ? 'log-warn' : level === 'err' ? 'log-err' : 'log-info';
+        const levelClass = level === 'ok' ? 'log-ok'
+          : level === 'warn' ? 'log-warn'
+          : level === 'err' ? 'log-err'
+          : level === 'wc' ? 'log-wc'
+          : 'log-info';
         line.innerHTML = `<span class="log-time">[${nowTime()}]</span><span class="${levelClass}">${escapeHtml(message)}</span>`;
         consoleEl.appendChild(line);
         consoleEl.scrollTop = consoleEl.scrollHeight;
@@ -1617,7 +2408,115 @@
       }
 
       // ============================================================
-      // 6. NAVEGACIÓN POR PESTAÑAS LIBRES
+      // 7. BANNERS Y CONTROL DE BLOQUEO MULTIUSUARIO
+      // ============================================================
+      function isLockOwnedByAnother(lock) {
+        if (!lock) return false;
+        if (lock.isSimulated) return true;
+        return lock.ownerTabId !== TAB_ID;
+      }
+
+      function renderLockBannersAndControls() {
+        const lock = getScopeLock(activeFaenaKey);
+        const cfg = getActiveFaenaConfig();
+        const invBanner = document.getElementById('inv-lock-banner');
+        const upBanner = document.getElementById('upload-lock-banner');
+
+        const foreignLock = isLockOwnedByAnother(lock);
+        const isStale = lock ? ((Date.now() - lock.heartbeatAt) > STALE_LOCK_MS) : false;
+
+        if (!lock) {
+          invBanner.className = 'lock-banner lock-banner-info';
+          invBanner.innerHTML = '';
+          upBanner.className = 'lock-banner';
+          upBanner.innerHTML = '';
+        } else if (foreignLock) {
+          const secsAgo = Math.max(0, Math.round((Date.now() - lock.heartbeatAt) / 1000));
+          const prog = lock.progress || { processedWorkers: 0, totalWorkers: 0, uploadedDocs: 0, currentWorker: '' };
+
+          invBanner.className = 'lock-banner lock-banner-info visible';
+          invBanner.innerHTML = `
+            <div class="lock-banner-msg">
+              <span>ℹ️</span>
+              <span><strong>Carga compartida en curso (${escapeHtml(cfg.label)}):</strong> <strong>${escapeHtml(lock.lockedByUser)}</strong> (${escapeHtml(lock.lockedByHost)}) está subiendo documentos (${prog.processedWorkers}/${prog.totalWorkers} trabajadores). Puedes seguir auditando carpetas sin interrumpirla.</span>
+            </div>
+          `;
+
+          if (isStale) {
+            upBanner.className = 'lock-banner lock-banner-stale visible';
+            upBanner.innerHTML = `
+              <div class="lock-banner-msg">
+                <span>⚠️</span>
+                <span><strong>Bloqueo sin respuesta (&gt;90s):</strong> La sesión de <strong>${escapeHtml(lock.lockedByUser)}</strong> (${escapeHtml(lock.lockedByHost)}) en <strong>${escapeHtml(cfg.label)}</strong> dejó de responder hace <strong>${secsAgo}s</strong>. Si el colega sufrió un corte de red o cierre inesperado, puedes liberar manualmente el bloqueo.</span>
+              </div>
+              <div class="lock-banner-actions">
+                <button class="btn btn-danger btn-sm" id="btn-force-unlock">🔓 Forzar liberación de bloqueo</button>
+              </div>
+            `;
+          } else {
+            upBanner.className = 'lock-banner lock-banner-active visible';
+            upBanner.innerHTML = `
+              <div class="lock-banner-msg">
+                <span>🔒</span>
+                <span><strong>Carga bloqueada en ${escapeHtml(cfg.label)}:</strong> <strong>${escapeHtml(lock.lockedByUser)}</strong> (${escapeHtml(lock.lockedByHost)}) inició carga a las ${escapeHtml(lock.startedAt)} — Avance: <strong>${prog.processedWorkers}/${prog.totalWorkers} trabajadores</strong> (${prog.uploadedDocs} docs) • <em>Latido hace ${secsAgo}s</em>. (Puedes cambiar a otra faena para trabajar en paralelo).</span>
+              </div>
+              <div class="lock-banner-actions">
+                ${lock.isSimulated ? '<button class="btn btn-warning btn-sm" id="btn-sim-drop">⚡ Simular caída (&gt;90s)</button><button class="btn btn-secondary btn-sm" id="btn-sim-stop">⏹ Terminar simulación</button>' : ''}
+              </div>
+            `;
+          }
+        } else {
+          // Own active lock in this tab
+          invBanner.className = 'lock-banner lock-banner-info visible';
+          invBanner.innerHTML = `
+            <div class="lock-banner-msg">
+              <span>🔄</span>
+              <span><strong>Tu carga está activa en ${escapeHtml(cfg.label)}:</strong> Los otros 6 reclutadores ven este progreso en tiempo real y tienen bloqueado el inicio duplicado sobre esta faena.</span>
+            </div>
+          `;
+          upBanner.className = 'lock-banner lock-banner-info visible';
+          upBanner.innerHTML = `
+            <div class="lock-banner-msg">
+              <span>📡</span>
+              <span><strong>Bloqueo exclusivo adquirido para ${escapeHtml(cfg.label)}:</strong> Operando como <strong>${escapeHtml(lock.lockedByUser)}</strong> (${escapeHtml(lock.lockedByHost)}). Renovando heartbeat cada 15s en .altosur_state/locks/.</span>
+            </div>
+          `;
+        }
+
+        const blockedByOther = foreignLock;
+        document.getElementById('btn-start-upload').disabled = isUploading || blockedByOther;
+        document.getElementById('btn-sim-colleague').disabled = isUploading || Boolean(lock);
+        document.getElementById('btn-select-pending').disabled = isUploading || blockedByOther;
+        document.getElementById('btn-select-complete').disabled = isUploading || blockedByOther;
+      }
+
+      // Event delegation for lock banner buttons
+      document.getElementById('upload-lock-banner').addEventListener('click', (e) => {
+        if (e.target.id === 'btn-force-unlock') {
+          stopSimulatedColleague(true);
+          releaseScopeLock(activeFaenaKey);
+          addLog('warn', `🔓 Bloqueo huérfano liberado manualmente en ${getActiveFaenaConfig().label}.`);
+          showToast('Bloqueo liberado manualmente 🔓');
+          renderLockBannersAndControls();
+          renderUploadTable();
+        } else if (e.target.id === 'btn-sim-drop') {
+          if (simColleagueTimer) {
+            clearInterval(simColleagueTimer);
+            simColleagueTimer = null;
+          }
+          updateScopeLock(activeFaenaKey, { heartbeatAt: Date.now() - 95000 });
+          addLog('warn', '⚡ Simulación de caída de red: heartbeat de María González expiró (>90s).');
+          renderLockBannersAndControls();
+        } else if (e.target.id === 'btn-sim-stop') {
+          stopSimulatedColleague(true);
+          addLog('info', 'Simulación de colega finalizada y bloqueo liberado.');
+          renderLockBannersAndControls();
+          renderUploadTable();
+        }
+      });
+
+      // ============================================================
+      // 8. NAVEGACIÓN POR PESTAÑAS LIBRES Y CAMBIO DE FAENA/OPERADOR
       // ============================================================
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1630,43 +2529,125 @@
         });
       });
 
+      function renderFaenaSelectors() {
+        const faenas = getFaenas();
+        if (!faenas.some(f => f.key === activeFaenaKey)) {
+          activeFaenaKey = faenas[0].key;
+        }
+        const gSel = document.getElementById('global-faena-select');
+        const pSel = document.getElementById('portal-faena');
+        const optionsHtml = faenas.map(f => {
+          const count = f.docs.filter(d => d.included).length;
+          const imcTag = f.requiereImc ? ' • IMC' : '';
+          return `<option value="${escapeAttr(f.key)}">${escapeHtml(f.label)} (${count} oblig.${imcTag})</option>`;
+        }).join('');
+        gSel.innerHTML = optionsHtml;
+        pSel.innerHTML = optionsHtml;
+        gSel.value = activeFaenaKey;
+        pSel.value = activeFaenaKey;
+        document.getElementById('badge-faenas-count').textContent = faenas.length;
+      }
+
+      function applyFaenaChange(newKey) {
+        if (isUploading) {
+          showToast('Detén o pausa la carga actual antes de cambiar de faena.');
+          document.getElementById('global-faena-select').value = activeFaenaKey;
+          document.getElementById('portal-faena').value = activeFaenaKey;
+          return;
+        }
+        activeFaenaKey = getFaenaByKey(newKey).key;
+        renderFaenaSelectors();
+
+        const cfg = getActiveFaenaConfig();
+        const activeDocs = getActiveDocs();
+        const isAnglo = cfg.portalVersion !== 'caserones_classic';
+        document.getElementById('header-maint-code').textContent = `${cfg.maintCode} • ${cfg.shortName}`;
+        document.getElementById('root-folder-path').value = cfg.defaultPath;
+        document.getElementById('faena-matrix-hint').textContent =
+          `${cfg.label}: ${activeDocs.length} documentos obligatorios${cfg.requiereImc ? ' (con extracción IMC)' : ''}`;
+        document.getElementById('portal-url-label').textContent = cfg.url;
+        document.getElementById('banner-anglo-order').style.display = isAnglo ? 'flex' : 'none';
+        document.getElementById('banner-caserones-imc').style.display = cfg.requiereImc ? 'flex' : 'none';
+
+        buildWorkerState(false);
+        renderInventory();
+        renderUploadTable();
+        renderLockBannersAndControls();
+        addLog('info', `Faena activa: ${cfg.label} (${activeDocs.length} documentos obligatorios).`);
+      }
+
+      document.getElementById('global-faena-select').addEventListener('change', (e) => applyFaenaChange(e.target.value));
+      document.getElementById('portal-faena').addEventListener('change', (e) => applyFaenaChange(e.target.value));
+
+      document.getElementById('active-operator').addEventListener('change', () => {
+        const op = getOperatorInfo();
+        const emailSlug = op.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '.');
+        document.getElementById('wc-user').value = `${emailSlug}@altosur.cl`;
+        showToast(`Operador activo: ${op.name} (${op.host})`);
+      });
+
       // ============================================================
-      // 7. RENDER PANTALLA 1: INVENTARIO DOCUMENTAL
+      // 9. RENDER PANTALLA 1: INVENTARIO DOCUMENTAL
       // ============================================================
       function buildInvDocTooltip(worker, docType) {
         const doc = worker.docs[docType.key];
-        if (!doc) {
-          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">Documento no encontrado en la carpeta del trabajador.</div>`;
+        const st = worker.uploadStates[docType.key];
+        const audit = worker.uploadAudit[docType.key];
+        const cfg = getActiveFaenaConfig();
+
+        if (!doc && st === 'wc_green') {
+          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div>` +
+                 `<div class="tt-wc">☁️✅ Detectado vigente (<strong>Ver 🟢</strong>) en WebControl.<br>Trabajador antiguo: no requiere archivo local.</div>` +
+                 `<div class="tt-meta">Verificado por ${escapeHtml(audit.recordedByUser)} el ${escapeHtml(audit.recordedAt)}.</div>`;
         }
+        if (!doc) {
+          const patternHint = docType.filePattern ? `<br>Patrón esperado: <code>${escapeHtml(docType.filePattern)}</code>` : '';
+          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">Documento obligatorio no encontrado en carpeta local.${patternHint}${worker.wcGreenDocs.includes(docType.key) ? '<br><em>(Al ejecutar la carga se verificará si existe en WebControl)</em>' : ''}</div>`;
+        }
+
         let metaLines = `<div><strong>Archivo:</strong> ${escapeHtml(doc.file)}</div><div><strong>Tamaño:</strong> ${doc.size} | <strong>Modif.:</strong> ${doc.date}</div>`;
         if (docType.key === 'cedula') {
-          metaLines += `<div><strong>Vencimiento Cédula:</strong> ${doc.meta.vencimiento}</div>`;
+          metaLines += `<div><strong>Vencimiento Cédula:</strong> ${doc.meta.vencimiento}${docType.vencObligatorio ? ' <strong>(*)</strong>' : ''}</div>`;
         } else if (docType.key === 'contrato') {
           metaLines += `<div><strong>Tipo:</strong> ${doc.meta.tipo} | <strong>Cargo:</strong> ${doc.meta.cargo}</div>` +
                        `<div><strong>Base:</strong> ${doc.meta.base} | <strong>Bruto:</strong> ${doc.meta.bruto}</div>` +
                        `<div><strong>Vigencia:</strong> ${doc.meta.inicio} a ${doc.meta.termino}</div>`;
         } else if (docType.key === 'exPreoc' || docType.key === 'exAltGeo') {
-          const imcInfo = portalVersion === 'caserones'
-            ? ` | <strong>IMC extraído:</strong> ${doc.meta.imc}`
-            : ` <span style="color:#94a3b8;">(IMC leído: ${doc.meta.imc} — solo Caserones)</span>`;
-          metaLines += `<div><strong>Entidad:</strong> ${doc.meta.entidad} | <strong>Vence:</strong> ${doc.meta.vencimiento}${imcInfo}</div>`;
+          const imcInfo = !cfg.requiereImc
+            ? ` <span style="color:#94a3b8;">(IMC ${doc.meta.imc} — solo si requiere IMC)</span>`
+            : ` | <strong>IMC:</strong> ${doc.meta.imc}`;
+          metaLines += `<div><strong>Entidad:</strong> ${doc.meta.entidad} | <strong>Vence:</strong> ${doc.meta.vencimiento}${docType.vencObligatorio ? ' <strong>(*)</strong>' : ''}${imcInfo}</div>`;
+        } else if (docType.key === 'exAlcDrogas') {
+          metaLines += `<div><strong>Entidad:</strong> ${doc.meta.entidad} | <strong>Vence:</strong> ${doc.meta.vencimiento}${docType.vencObligatorio ? ' <strong>(Obligatorio *)</strong>' : ''}</div>`;
         } else if (docType.key === 'irl') {
           metaLines += `<div><strong>OST:</strong> ${doc.meta.ost} | <strong>Término OST:</strong> ${doc.meta.terminoOst}</div>`;
         }
+
         if (doc.ignoredOld) {
           metaLines += `<div class="tt-warn">ℹ️ Versión anterior ignorada: ${escapeHtml(doc.ignoredOld)}</div>`;
+        }
+        if (st === 'skipped' || st === 'done') {
+          metaLines += `<div class="tt-ok">✅ Ya subido (.altosur_state) por ${escapeHtml(audit.recordedByUser)} (${escapeHtml(audit.recordedAt)}).</div>`;
+        } else if (st === 'wc_green') {
+          metaLines += `<div class="tt-wc">☁️✅ Ya vigente (Ver 🟢) en WebControl — omitido por Regla A4.</div>`;
+        } else if (audit && audit.superseded) {
+          metaLines += `<div class="tt-warn">🔄 Archivo actualizado en carpeta (nuevo SHA-256) respecto al subido por ${escapeHtml(audit.recordedByUser)}.</div>`;
         }
         return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">${metaLines}</div>`;
       }
 
       function buildFilesTooltip(worker) {
-        let html = `<div class="tt-title">Contenido Carpeta (${worker.totalFiles} total / ${worker.mappedCount} mapeados)</div><div class="tt-meta">`;
-        html += `<div style="margin-bottom:3px;"><strong>Mapeados:</strong></div>`;
-        DOC_TYPES.forEach(d => {
+        const activeDocs = getActiveDocs();
+        let html = `<div class="tt-title">Contenido Carpeta (${worker.totalFiles} total / ${worker.mappedCount} mapeados para ${escapeHtml(getActiveFaenaConfig().shortName)})</div><div class="tt-meta">`;
+        html += `<div style="margin-bottom:3px;"><strong>Mapeados locales:</strong></div>`;
+        let anyLocal = false;
+        activeDocs.forEach(d => {
           if (worker.docs[d.key]) {
+            anyLocal = true;
             html += `<div>✅ ${escapeHtml(worker.docs[d.key].file)}</div>`;
           }
         });
+        if (!anyLocal) html += `<div style="color:#94a3b8;">(Sin archivos locales mapeados)</div>`;
         if (worker.extraFiles.length > 0) {
           html += `<div class="tt-warn"><strong>Sin mapear (${worker.extraFiles.length}):</strong></div>`;
           worker.extraFiles.forEach(f => {
@@ -1678,6 +2659,20 @@
       }
 
       function renderInventory() {
+        const activeDocs = getActiveDocs();
+        const thead = document.getElementById('inv-table-head');
+        thead.innerHTML = `
+          <tr>
+            <th>RUT</th>
+            <th>Nombre Completo</th>
+            <th>Rol / Cargo</th>
+            <th class="col-center">Archivos</th>
+            ${activeDocs.map(d => `<th class="col-center" title="Nivel ${d.level}: ${escapeAttr(d.wcName)}">${escapeHtml(d.label)}</th>`).join('')}
+            <th>Estado</th>
+            <th class="col-center">Carpeta</th>
+          </tr>
+        `;
+
         const total = workers.length;
         const completeCount = workers.filter(w => w.isComplete).length;
         const incompleteCount = total - completeCount;
@@ -1692,7 +2687,7 @@
           if (invFilter === 'complete' && !w.isComplete) return false;
           if (invFilter === 'incomplete' && w.isComplete) return false;
           if (q) {
-            const haystack = `${w.rutInfo.formatted} ${w.rawRut} ${w.nombre} ${w.rol}`.toLowerCase();
+            const haystack = `${w.rutInfo.formatted} ${w.rawRut} ${w.nombre} ${w.rol} ${w.workerType}`.toLowerCase();
             if (!haystack.includes(q)) return false;
           }
           return true;
@@ -1700,8 +2695,8 @@
 
         const filterLabels = {
           all: 'Todos los trabajadores',
-          complete: 'Solo Completos (listos para carga)',
-          incomplete: 'Solo Incompletos o con Alerta DV'
+          complete: 'Solo Completos (100% cubiertos)',
+          incomplete: 'Solo Incompletos, Parciales o con Alerta DV'
         };
         document.getElementById('inv-filter-summary').textContent = `Mostrando: ${filterLabels[invFilter]} (${filtered.length})`;
         document.getElementById('btn-clear-inv-filter').style.display = (invFilter !== 'all' || q) ? 'inline-flex' : 'none';
@@ -1724,32 +2719,43 @@
             </div>
           `;
 
-          const filesClass = w.totalFiles > w.mappedCount ? 'has-unmapped' : (w.mappedCount === DOC_TYPES.length ? 'all-ok' : '');
+          const filesClass = w.totalFiles > w.mappedCount ? 'has-unmapped' : (w.mappedCount === activeDocs.length ? 'all-ok' : '');
           const filesHtml = `
             <span class="files-count ${filesClass}" data-tooltip="${escapeAttr(buildFilesTooltip(w))}">
               ${w.totalFiles} / ${w.mappedCount}
             </span>
           `;
 
-          const docCellsHtml = DOC_TYPES.map(d => {
+          const docCellsHtml = activeDocs.map(d => {
             const exists = Boolean(w.docs[d.key]);
+            const st = w.uploadStates[d.key];
             const tt = buildInvDocTooltip(w, d);
-            return `<td class="doc-cell" data-tooltip="${escapeAttr(tt)}">${exists ? '✅' : '<span class="doc-missing">-</span>'}</td>`;
+            let icon = '<span class="doc-missing">-</span>';
+            if (st === 'wc_green') icon = '☁️✅';
+            else if (exists) icon = '✅';
+            return `<td class="doc-cell" data-tooltip="${escapeAttr(tt)}">${icon}</td>`;
           }).join('');
 
+          const wcDetectedCount = activeDocs.filter(d => w.uploadStates[d.key] === 'wc_green' && !w.docs[d.key]).length;
           let statusBadge = '';
           if (!w.rutInfo.valid) {
             statusBadge = `<span class="status-badge status-error">⚠️ RUT Inválido</span>`;
           } else if (w.isComplete) {
-            statusBadge = `<span class="status-badge status-complete">✅ Completo</span>`;
+            statusBadge = wcDetectedCount > 0
+              ? `<span class="status-badge status-complete">✅ Completo (${w.mappedCount}+${wcDetectedCount} WC)</span>`
+              : `<span class="status-badge status-complete">✅ Completo</span>`;
           } else {
-            const missingCount = DOC_TYPES.length - w.mappedCount;
-            statusBadge = `<span class="status-badge status-incomplete">⚠️ Incompleto (-${missingCount})</span>`;
+            const missingCount = activeDocs.length - w.coveredCount;
+            statusBadge = w.workerType === 'Antiguo'
+              ? `<span class="status-badge status-incomplete">⚠️ Faltan ${missingCount} local</span>`
+              : `<span class="status-badge status-incomplete">⚠️ Incompleto (-${missingCount})</span>`;
           }
+
+          const typeBadge = w.workerType === 'Antiguo' ? '<span class="worker-tag tag-antiguo">Antiguo</span>' : '';
 
           tr.innerHTML = `
             <td>${rutHtml}</td>
-            <td class="name-cell">${escapeHtml(w.nombre)}</td>
+            <td class="name-cell">${escapeHtml(w.nombre)}${typeBadge}</td>
             <td><span class="rol-pill">${escapeHtml(w.rol)}</span></td>
             <td class="col-center">${filesHtml}</td>
             ${docCellsHtml}
@@ -1762,7 +2768,6 @@
         });
       }
 
-      // KPI Filter Clicks
       document.querySelectorAll('.kpi-card').forEach(card => {
         card.addEventListener('click', () => {
           invFilter = card.getAttribute('data-inv-filter');
@@ -1786,11 +2791,10 @@
         renderInventory();
       });
 
-      // Browse & Rescan Demo Buttons
       const samplePaths = [
-        'C:\\Mantenciones\\2026-11_Anglo_LosBronces',
-        'C:\\Mantenciones\\2026-12_Caserones_ParadaPlanta',
-        'D:\\Altosur\\Acreditacion\\2026-11_Anglo_LosBronces'
+        'C:\\OneDrive - Alto Sur\\Mantenciones\\2026-11_Anglo_LosBronces',
+        'C:\\OneDrive - Alto Sur\\Mantenciones\\2026-11_Anglo_LasTortolas',
+        'C:\\OneDrive - Alto Sur\\Mantenciones\\2026-12_Caserones_ParadaPlanta'
       ];
       let pathIdx = 0;
 
@@ -1808,49 +2812,89 @@
           btn.disabled = false;
           btn.textContent = '🔄 Re-escanear';
           document.getElementById('last-scan-label').textContent = 'Último escaneo: Hoy ' + nowTime();
+          buildWorkerState(true);
           renderInventory();
+          renderUploadTable();
           showToast('Escaneo completado: ' + workers.length + ' carpetas analizadas.');
-        }, 450);
+        }, 400);
       });
 
-      // Open Folder Modal
-      document.getElementById('inv-table-body').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-open-folder]');
-        if (!btn) return;
-        const workerId = parseInt(btn.getAttribute('data-open-folder'), 10);
+      // Open Folder Modal (includes optional A3 file-replacement simulator!)
+      let modalWorkerId = null;
+      function renderFolderModal(workerId) {
+        modalWorkerId = workerId;
         const w = workers.find(x => x.id === workerId);
         if (!w) return;
-
+        const activeDocs = getActiveDocs();
         const basePath = document.getElementById('root-folder-path').value;
         document.getElementById('modal-folder-path').textContent = `${basePath}\\${w.folder}`;
         const listEl = document.getElementById('modal-folder-files');
         listEl.innerHTML = '';
 
-        DOC_TYPES.forEach(d => {
+        let hasAny = false;
+        activeDocs.forEach(d => {
           const doc = w.docs[d.key];
           if (doc) {
+            hasAny = true;
+            const st = w.uploadStates[d.key];
             const li = document.createElement('li');
             li.className = 'folder-file-item';
-            li.innerHTML = `<span>📄 ${escapeHtml(doc.file)}</span><span style="color:var(--success); font-weight:700;">✅ ${escapeHtml(d.label)}</span>`;
+            const canSimulateReplace = (st === 'skipped' || st === 'done');
+            const replaceBtn = canSimulateReplace
+              ? `<button class="btn btn-secondary btn-sm" data-replace-hash="${w.rawRut}::${d.key}" title="Simular reemplazo por una versión más reciente en la carpeta (Regla A3)">🔄 Simular nueva versión</button>`
+              : '';
+            li.innerHTML = `<span>📄 ${escapeHtml(doc.file)} <small style="color:#64748b;">(${doc.hash.slice(0, 14)})</small></span><span style="display:flex;align-items:center;gap:8px;">${replaceBtn}<span style="color:var(--success); font-weight:700;">✅ ${escapeHtml(d.label)}</span></span>`;
             listEl.appendChild(li);
           }
         });
 
         w.extraFiles.forEach(f => {
+          hasAny = true;
           const li = document.createElement('li');
           li.className = 'folder-file-item unmapped';
           li.innerHTML = `<span>📄 ${escapeHtml(f)}</span><span style="color:var(--warning); font-weight:700;">⚠️ Sin mapear</span>`;
           listEl.appendChild(li);
         });
 
+        if (!hasAny) {
+          listEl.innerHTML = '<li class="folder-file-item"><span>Carpeta sin archivos locales mapeados.</span></li>';
+        }
+
+        document.getElementById('modal-folder-hint').textContent = w.workerType === 'Antiguo'
+          ? 'Trabajador antiguo: los documentos no presentes en disco se detectarán automáticamente en WebControl al momento de la carga.'
+          : 'Si reemplazas un archivo ya subido por una versión corregida (botón Simular nueva versión), su hash SHA-256 cambia y se re-encola automáticamente (Regla A3).';
+      }
+
+      document.getElementById('inv-table-body').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-open-folder]');
+        if (!btn) return;
+        const workerId = parseInt(btn.getAttribute('data-open-folder'), 10);
+        renderFolderModal(workerId);
         document.getElementById('modal-folder').classList.add('open');
+      });
+
+      document.getElementById('modal-folder-files').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-replace-hash]');
+        if (!btn) return;
+        const ovKey = btn.getAttribute('data-replace-hash');
+        const shared = readSharedState();
+        shared.hashOverrides = shared.hashOverrides || {};
+        shared.hashOverrides[ovKey] = 'sha256:updated-' + Math.random().toString(36).slice(2, 8);
+        writeSharedState(shared);
+        buildWorkerState(true);
+        renderInventory();
+        renderUploadTable();
+        renderFolderModal(modalWorkerId);
+        addLog('info', `🔄 Archivo actualizado detectado (${ovKey}) — re-encolado automáticamente por cambio de SHA-256.`);
+        showToast('Archivo actualizado: se re-encolará en la próxima carga ⏳');
       });
 
       // Missing Summary Modal
       document.getElementById('btn-export-missing').addEventListener('click', () => {
+        const activeDocs = getActiveDocs();
         const problematic = workers.filter(w => !w.isComplete);
         const lines = [
-          `📋 *REPORTE DOCUMENTACIÓN PENDIENTE - ${document.getElementById('header-maint-code').textContent}*`,
+          `📋 *REPORTE DOCUMENTACIÓN PENDIENTE - ${getActiveFaenaConfig().label} (${getActiveFaenaConfig().maintCode})*`,
           `Total revisados: ${workers.length} | Pendientes/Alertas: ${problematic.length}`,
           ''
         ];
@@ -1858,8 +2902,9 @@
           if (!w.rutInfo.valid) {
             lines.push(`• *${w.nombre}* (${w.rawRut} - ${w.rol}): ⚠️ RUT / Dígito Verificador inválido (esperado -${w.rutInfo.expected}).`);
           } else {
-            const missing = DOC_TYPES.filter(d => !w.docs[d.key]).map(d => d.label);
-            lines.push(`• *${w.nombre}* (${w.rutInfo.formatted} - ${w.rol}): Falta ${missing.join(', ')}.`);
+            const missing = activeDocs.filter(d => !w.docs[d.key] && w.uploadStates[d.key] !== 'wc_green').map(d => d.label);
+            const suffix = w.workerType === 'Antiguo' ? ' *(Antiguo: verificar vigentes en WC)*' : '';
+            lines.push(`• *${w.nombre}* (${w.rutInfo.formatted} - ${w.rol}): Faltan en carpeta ${missing.join(', ')}${suffix}.`);
           }
         });
         document.getElementById('missing-summary-text').value = lines.join('\n');
@@ -1877,7 +2922,6 @@
         }
       });
 
-      // Modal Close Handlers
       document.querySelectorAll('[data-close-modal]').forEach(btn => {
         btn.addEventListener('click', () => {
           document.getElementById(btn.getAttribute('data-close-modal')).classList.remove('open');
@@ -1885,24 +2929,47 @@
       });
 
       // ============================================================
-      // 8. RENDER PANTALLA 2: CARGA Y MONITOREO WEBCONTROL
+      // 10. RENDER PANTALLA 2: CARGA Y MONITOREO WEBCONTROL
       // ============================================================
       function buildUploadCellTooltip(worker, docType) {
         const state = worker.uploadStates[docType.key];
         const doc = worker.docs[docType.key];
+        const audit = worker.uploadAudit[docType.key];
+        const cfg = getActiveFaenaConfig();
+
+        if (state === 'wc_green') {
+          const extra = doc
+            ? `<br><em>Archivo local (${escapeHtml(doc.file)}) omitido sin sobrescribir (Regla A4).</em>`
+            : `<br><em>Trabajador antiguo: no necesitó archivo local.</em>`;
+          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div>` +
+                 `<div class="tt-wc">☁️✅ Ya vigente en WebControl (<strong>Ver 🟢</strong>).${extra}</div>` +
+                 `<div class="tt-meta">Verificado por ${escapeHtml(audit.recordedByUser)} el ${escapeHtml(audit.recordedAt)}.</div>`;
+        }
+        if (state === 'skipped') {
+          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div>` +
+                 `<div class="tt-ok">⏭️ Omitido automáticamente (idempotencia).</div>` +
+                 `<div class="tt-meta">Subido previamente por <strong>${escapeHtml(audit.recordedByUser)}</strong> (${escapeHtml(audit.recordedByHost)}) el ${escapeHtml(audit.recordedAt)}.</div>`;
+        }
+        if (state === 'locked') {
+          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div>` +
+                 `<div class="tt-warn">🔒 Bloqueado por prerrequisito: ${escapeHtml(worker.uploadErrors[docType.key] || 'Falta documento previo validado.')}</div>`;
+        }
         if (state === 'missing' || !doc) {
           return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">Archivo ausente en carpeta local.</div>`;
         }
         if (state === 'queue') {
-          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">En cola para subir: ${escapeHtml(doc.file)}</div>`;
+          const updatedNote = (audit && audit.superseded)
+            ? `<div class="tt-warn">🔄 Versión actualizada (SHA-256 distinto al subido por ${escapeHtml(audit.recordedByUser)}).</div>` : '';
+          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">⏳ En cola para subir: ${escapeHtml(doc.file)}</div>${updatedNote}`;
         }
         if (state === 'uploading') {
-          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">Subiendo a WebControl (${escapeHtml(doc.file)})...</div>`;
+          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">🔄 Subiendo a WebControl (${escapeHtml(doc.file)})...</div>`;
         }
         if (state === 'done') {
-          const imcNote = (portalVersion === 'caserones' && (docType.key === 'exPreoc' || docType.key === 'exAltGeo'))
+          const imcNote = (cfg.requiereImc && (docType.key === 'exPreoc' || docType.key === 'exAltGeo'))
             ? `<br>IMC inyectado: <strong>${doc.meta.imc}</strong>` : '';
-          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-meta">✅ Cargado exitosamente a las ${worker.uploadTimes[docType.key] || nowTime()}.${imcNote}</div>`;
+          return `<div class="tt-title">${escapeHtml(docType.wcName)}</div>` +
+                 `<div class="tt-ok">✅ Cargado por ${escapeHtml(audit.recordedByUser)} el ${escapeHtml(audit.recordedAt)}.${imcNote}</div>`;
         }
         if (state === 'error') {
           return `<div class="tt-title">${escapeHtml(docType.wcName)}</div><div class="tt-err">⚠️ Error: ${escapeHtml(worker.uploadErrors[docType.key] || 'Rechazado por portal')}</div>`;
@@ -1915,6 +2982,9 @@
         if (state === 'queue') return '⏳';
         if (state === 'uploading') return '<span class="spin-icon">🔄</span>';
         if (state === 'done') return '✅';
+        if (state === 'skipped') return '⏭️';
+        if (state === 'wc_green') return '☁️✅';
+        if (state === 'locked') return '🔒';
         if (state === 'error') return '⚠️';
         return '-';
       }
@@ -1922,25 +2992,28 @@
       function updateUploadKPIs() {
         const selectedWorkers = workers.filter(w => w.selected);
         const doneCount = workers.filter(w => w.overallUploadStatus === 'done').length;
+        const partialCount = workers.filter(w => w.overallUploadStatus === 'partial').length;
         const errCount = workers.filter(w => w.overallUploadStatus === 'error').length;
         const queueCount = selectedWorkers.filter(w => w.overallUploadStatus === 'queue' || w.overallUploadStatus === 'uploading').length;
-        const processed = doneCount + errCount;
-        const totalTarget = selectedWorkers.length || 1;
-        const pct = selectedWorkers.length === 0 ? 0 : Math.round((processed / totalTarget) * 100);
+        const finishedSelected = selectedWorkers.filter(w => ['done', 'partial', 'error'].includes(w.overallUploadStatus)).length;
+        const pct = selectedWorkers.length === 0 ? 0 : Math.round((finishedSelected / selectedWorkers.length) * 100);
 
         document.getElementById('up-kpi-selected').textContent = selectedWorkers.length;
         document.getElementById('up-kpi-done').textContent = doneCount;
+        document.getElementById('up-kpi-partial').textContent = partialCount;
         document.getElementById('up-kpi-err').textContent = errCount;
-        document.getElementById('up-kpi-queue').textContent = queueCount;
         document.getElementById('upload-progress-fill').style.width = pct + '%';
-        document.getElementById('progress-pct-label').textContent = `${pct}% (${processed} / ${selectedWorkers.length})`;
+        document.getElementById('progress-pct-label').textContent = `${pct}% (${finishedSelected} / ${selectedWorkers.length})`;
 
+        const lock = getScopeLock(activeFaenaKey);
         const badge = document.getElementById('badge-upload-status');
         if (isUploading && !isPaused) {
           badge.textContent = `${pct}% Cargando`;
         } else if (isPaused) {
           badge.textContent = 'Pausado';
-        } else if (processed > 0 && queueCount === 0) {
+        } else if (isLockOwnedByAnother(lock)) {
+          badge.textContent = `🔒 ${lock.lockedByUser.split(' ')[0]}`;
+        } else if (finishedSelected > 0 && queueCount === 0) {
           badge.textContent = errCount > 0 ? `Listo (${errCount} err)` : 'Completado';
         } else {
           badge.textContent = 'En espera';
@@ -1948,9 +3021,28 @@
       }
 
       function renderUploadTable() {
+        const activeDocs = getActiveDocs();
+        const thead = document.getElementById('upload-table-head');
+        thead.innerHTML = `
+          <tr>
+            <th class="col-center" style="width: 42px;">
+              <input type="checkbox" id="master-checkbox" title="Seleccionar / deseleccionar todos los visibles válidos" />
+            </th>
+            <th>RUT</th>
+            <th>Nombre Completo</th>
+            <th>Rol / Cargo</th>
+            ${activeDocs.map(d => `<th class="col-center" title="Nivel ${d.level}: ${escapeAttr(d.wcName)}">${escapeHtml(d.label)}</th>`).join('')}
+            <th>Estado General</th>
+          </tr>
+        `;
+
         updateUploadKPIs();
+        const lock = getScopeLock(activeFaenaKey);
+        const lockInputs = isUploading || isLockOwnedByAnother(lock);
+
         const filtered = workers.filter(w => {
           if (upFilter === 'done') return w.overallUploadStatus === 'done';
+          if (upFilter === 'partial') return w.overallUploadStatus === 'partial';
           if (upFilter === 'error') return w.overallUploadStatus === 'error';
           if (upFilter === 'queue') return w.overallUploadStatus === 'queue' || w.overallUploadStatus === 'uploading';
           return true;
@@ -1961,39 +3053,49 @@
 
         filtered.forEach(w => {
           const tr = document.createElement('tr');
-          if (w.overallUploadStatus === 'error') tr.classList.add('row-error');
+          if (w.overallUploadStatus === 'error' || !w.rutInfo.valid) tr.classList.add('row-error');
           else if (w.selected) tr.classList.add('row-selected');
 
-          const docCells = DOC_TYPES.map(d => {
+          const docCells = activeDocs.map(d => {
             const st = w.uploadStates[d.key];
             const tt = buildUploadCellTooltip(w, d);
             return `<td class="doc-cell" data-tooltip="${escapeAttr(tt)}">${renderDocProgressIcon(st)}</td>`;
           }).join('');
 
+          const coveredTotal = activeDocs.filter(d => ['done', 'skipped', 'wc_green'].includes(w.uploadStates[d.key])).length;
           let overallBadge = '';
-          switch (w.overallUploadStatus) {
-            case 'done':
-              overallBadge = '<span class="status-badge status-complete">✅ Cargado (6/6)</span>';
-              break;
-            case 'error':
-              overallBadge = '<span class="status-badge status-error">⚠️ Error Parcial</span>';
-              break;
-            case 'uploading':
-              overallBadge = '<span class="status-badge status-uploading"><span class="spin-icon">🔄</span> Subiendo...</span>';
-              break;
-            case 'incomplete':
-              overallBadge = '<span class="status-badge status-incomplete">⚠️ Incompleto</span>';
-              break;
-            default:
-              overallBadge = '<span class="status-badge status-queue">⏳ En Cola</span>';
+          if (!w.rutInfo.valid) {
+            overallBadge = '<span class="status-badge status-error">⚠️ RUT Inválido</span>';
+          } else {
+            switch (w.overallUploadStatus) {
+              case 'done':
+                overallBadge = `<span class="status-badge status-complete">✅ Completo (${coveredTotal}/${activeDocs.length})</span>`;
+                break;
+              case 'partial':
+                overallBadge = `<span class="status-badge status-partial">🟦 Parcial (${coveredTotal}/${activeDocs.length})</span>`;
+                break;
+              case 'error':
+                overallBadge = '<span class="status-badge status-error">⚠️ Error Parcial</span>';
+                break;
+              case 'uploading':
+                overallBadge = '<span class="status-badge status-uploading"><span class="spin-icon">🔄</span> Subiendo...</span>';
+                break;
+              case 'incomplete':
+                overallBadge = `<span class="status-badge status-incomplete">⚠️ Sin pendientes</span>`;
+                break;
+              default:
+                overallBadge = '<span class="status-badge status-queue">⏳ En Cola</span>';
+            }
           }
+
+          const typeBadge = w.workerType === 'Antiguo' ? '<span class="worker-tag tag-antiguo">Antiguo</span>' : '';
 
           tr.innerHTML = `
             <td class="col-center">
-              <input type="checkbox" class="row-checkbox" data-worker-id="${w.id}" ${w.selected ? 'checked' : ''} ${isUploading ? 'disabled' : ''} />
+              <input type="checkbox" class="row-checkbox" data-worker-id="${w.id}" ${w.selected ? 'checked' : ''} ${(!w.rutInfo.valid || lockInputs) ? 'disabled' : ''} />
             </td>
             <td><span class="rut-cell">${escapeHtml(w.rutInfo.formatted)}</span></td>
-            <td class="name-cell">${escapeHtml(w.nombre)}</td>
+            <td class="name-cell">${escapeHtml(w.nombre)}${typeBadge}</td>
             <td><span class="rol-pill">${escapeHtml(w.rol)}</span></td>
             ${docCells}
             <td>${overallBadge}</td>
@@ -2001,33 +3103,39 @@
           tbody.appendChild(tr);
         });
 
-        const visibleCheckboxes = filtered.length;
-        const checkedVisible = filtered.filter(w => w.selected).length;
+        const selectableVisible = filtered.filter(w => w.rutInfo.valid);
+        const checkedVisible = selectableVisible.filter(w => w.selected).length;
         const master = document.getElementById('master-checkbox');
-        master.checked = visibleCheckboxes > 0 && checkedVisible === visibleCheckboxes;
-        master.indeterminate = checkedVisible > 0 && checkedVisible < visibleCheckboxes;
-        master.disabled = isUploading;
+        if (master) {
+          master.checked = selectableVisible.length > 0 && checkedVisible === selectableVisible.length;
+          master.indeterminate = checkedVisible > 0 && checkedVisible < selectableVisible.length;
+          master.disabled = lockInputs;
+        }
       }
 
-      // Row Checkbox & Master Checkbox Events
       document.getElementById('upload-table-body').addEventListener('change', (e) => {
         if (!e.target.classList.contains('row-checkbox')) return;
         const id = parseInt(e.target.getAttribute('data-worker-id'), 10);
         const w = workers.find(x => x.id === id);
-        if (w) {
+        if (w && w.rutInfo.valid) {
           if (!w.isComplete && e.target.checked) {
-            showToast('Atención: Este trabajador tiene documentos incompletos o DV inválido.');
+            showToast(w.workerType === 'Antiguo'
+              ? 'Trabajador antiguo: al cargar se detectarán sus docs vigentes en WebControl.'
+              : 'Carga parcial activada: solo se subirán docs con prerrequisitos cumplidos.');
           }
           w.selected = e.target.checked;
           renderUploadTable();
         }
       });
 
-      document.getElementById('master-checkbox').addEventListener('change', (e) => {
+      document.getElementById('upload-table-head').addEventListener('change', (e) => {
+        if (e.target.id !== 'master-checkbox') return;
         const checked = e.target.checked;
         workers.forEach(w => {
+          if (!w.rutInfo.valid) return;
           if (upFilter === 'all' ||
               (upFilter === 'done' && w.overallUploadStatus === 'done') ||
+              (upFilter === 'partial' && w.overallUploadStatus === 'partial') ||
               (upFilter === 'error' && w.overallUploadStatus === 'error') ||
               (upFilter === 'queue' && (w.overallUploadStatus === 'queue' || w.overallUploadStatus === 'uploading'))) {
             w.selected = checked;
@@ -2038,9 +3146,21 @@
 
       document.getElementById('btn-select-complete').addEventListener('click', () => {
         if (isUploading) return;
-        workers.forEach(w => { w.selected = w.isComplete; });
+        workers.forEach(w => { w.selected = w.rutInfo.valid && w.isComplete; });
         renderUploadTable();
-        showToast('Seleccionados solo trabajadores completos (' + workers.filter(w => w.isComplete).length + ').');
+        showToast('Seleccionados solo completos (' + workers.filter(w => w.selected).length + ').');
+      });
+
+      document.getElementById('btn-select-pending').addEventListener('click', () => {
+        if (isUploading) return;
+        const activeDocs = getActiveDocs();
+        workers.forEach(w => {
+          if (!w.rutInfo.valid) { w.selected = false; return; }
+          const hasPending = activeDocs.some(d => w.uploadStates[d.key] === 'queue' || (w.wcGreenDocs.includes(d.key) && w.uploadStates[d.key] !== 'wc_green'));
+          w.selected = hasPending || !w.isComplete;
+        });
+        renderUploadTable();
+        showToast('Seleccionados con pendientes, parciales y antiguos (' + workers.filter(w => w.selected).length + ').');
       });
 
       document.querySelectorAll('[data-up-filter]').forEach(btn => {
@@ -2052,28 +3172,8 @@
         });
       });
 
-      // Version Switcher (Anglo vs Caserones)
-      document.getElementById('portal-version').addEventListener('change', (e) => {
-        portalVersion = e.target.value;
-        const isAnglo = portalVersion === 'anglo';
-        document.getElementById('division-field-wrap').style.display = isAnglo ? 'flex' : 'none';
-        document.getElementById('banner-anglo-order').style.display = isAnglo ? 'flex' : 'none';
-        document.getElementById('banner-caserones-imc').style.display = isAnglo ? 'none' : 'flex';
-        document.getElementById('portal-url-label').textContent = isAnglo
-          ? 'webcontrol.anglochile.cl/Webcontrol42'
-          : 'webcontrol.caserones.cl (Clásica)';
-        document.getElementById('header-maint-code').textContent = isAnglo
-          ? 'Mantención: MANT-ANG-202611'
-          : 'Mantención: MANT-CAS-202611';
-        renderInventory();
-        renderUploadTable();
-        addLog('info', isAnglo
-          ? 'Cambiado a WebControl Anglo 4.2 (Moderna) — Orden de prerrequisitos activo.'
-          : 'Cambiado a WebControl Caserones (Clásica) — Extracción de IMC habilitada.');
-      });
-
       // ============================================================
-      // 9. MOTOR DE SIMULACIÓN INTERACTIVA DE CARGA
+      // 11. MOTOR DE CARGA (ANTIGUOS + PARCIALES + IDEMPOTENCIA + LOCKS)
       // ============================================================
       function sleep(ms) {
         return new Promise(resolve => setTimeout(resolve, ms));
@@ -2081,14 +3181,76 @@
 
       async function waitWhilePaused(runId) {
         while (isPaused && uploadRunId === runId) {
+          updateScopeLock(activeFaenaKey, { heartbeatAt: Date.now() });
           await sleep(150);
         }
       }
 
+      function recordSharedEntry(faenaKey, rawRut, docKey, entry) {
+        const shared = readSharedState();
+        shared.records[`${faenaKey}::${rawRut}::${docKey}`] = entry;
+        writeSharedState(shared);
+      }
+
+      function checkPrereqMet(worker, docType) {
+        const isCovered = (k) => ['wc_green', 'done', 'skipped'].includes(worker.uploadStates[k]);
+        if (docType.level === 1) return { ok: true };
+        if (docType.level === 2) {
+          if (!isCovered('cedula')) {
+            return { ok: false, reason: 'Requiere Cédula de Identidad validada (en carpeta o Ver 🟢 en WebControl).' };
+          }
+          return { ok: true };
+        }
+        if (docType.level === 3) {
+          const missingReqs = [];
+          if (!isCovered('cedula')) missingReqs.push('Cédula');
+          if (!isCovered('contrato')) missingReqs.push('Contrato de Trabajo');
+          if (missingReqs.length > 0) {
+            return { ok: false, reason: `Requiere ${missingReqs.join(' y ')} validados previamente.` };
+          }
+          return { ok: true };
+        }
+        return { ok: true };
+      }
+
       async function startUploadSimulation() {
-        const targets = workers.filter(w => w.selected && w.overallUploadStatus !== 'done');
+        const existingLock = getScopeLock(activeFaenaKey);
+        if (isLockOwnedByAnother(existingLock) && (Date.now() - existingLock.heartbeatAt <= STALE_LOCK_MS)) {
+          showToast(`🔒 Bloqueado: ${existingLock.lockedByUser} está cargando en esta faena.`);
+          renderLockBannersAndControls();
+          return;
+        }
+
+        const targets = workers.filter(w => w.selected && w.rutInfo.valid && w.overallUploadStatus !== 'done');
         if (targets.length === 0) {
-          showToast('Selecciona al menos un trabajador en cola para iniciar.');
+          showToast('Selecciona al menos un trabajador con documentos pendientes o antiguos.');
+          return;
+        }
+
+        const cfg = getActiveFaenaConfig();
+        const activeDocs = getActiveDocs();
+        const op = getOperatorInfo();
+        const faenaSnapshot = activeFaenaKey;
+
+        const acquired = acquireScopeLock(faenaSnapshot, {
+          lockId: 'LOCK_' + Date.now(),
+          scope: getLockScope(faenaSnapshot),
+          maintCode: cfg.maintCode,
+          faenaKey: faenaSnapshot,
+          faenaLabel: cfg.label,
+          lockedByUser: op.name,
+          lockedByHost: op.host,
+          ownerTabId: TAB_ID,
+          isSimulated: false,
+          startedAt: nowTime(),
+          heartbeatAt: Date.now(),
+          status: 'running',
+          progress: { currentWorker: '', processedWorkers: 0, totalWorkers: targets.length, uploadedDocs: 0 }
+        });
+
+        if (!acquired) {
+          showToast('Otro usuario acaba de adquirir el bloqueo para esta faena.');
+          renderLockBannersAndControls();
           return;
         }
 
@@ -2096,85 +3258,307 @@
         isPaused = false;
         uploadRunId++;
         const currentRun = uploadRunId;
+        let uploadedDocsCount = 0;
 
-        document.getElementById('btn-start-upload').disabled = true;
         document.getElementById('btn-pause-upload').disabled = false;
         document.getElementById('btn-pause-upload').textContent = '⏸ Pausar';
-        document.getElementById('portal-version').disabled = true;
+        document.getElementById('btn-stop-upload').disabled = false;
+        renderLockBannersAndControls();
 
-        const division = document.getElementById('portal-division').value;
-        addLog('info', `Iniciando sesión en ${portalVersion === 'anglo' ? 'WebControl Anglo (' + division + ')' : 'WebControl Caserones'}...`);
-        await sleep(350);
+        addLog('info', `🔒 Bloqueo adquirido para ${cfg.label} por ${op.name} (${op.host}).`);
+        addLog('info', `Iniciando sesión en ${cfg.url} con cuenta ${document.getElementById('wc-user').value}...`);
+        await sleep(300);
 
-        for (const w of targets) {
-          if (uploadRunId !== currentRun) return;
-          await waitWhilePaused(currentRun);
-          if (uploadRunId !== currentRun) return;
-
-          w.overallUploadStatus = 'uploading';
-          renderUploadTable();
-          addLog('info', `Procesando RUT ${w.rutInfo.formatted} (${w.nombre})...`);
-
-          let workerHasError = false;
-          // Respect prerequisite order: Level 1 -> Level 2 -> Level 3
-          for (const docType of DOC_TYPES) {
+        try {
+          for (let wIdx = 0; wIdx < targets.length; wIdx++) {
+            const w = targets[wIdx];
             if (uploadRunId !== currentRun) return;
             await waitWhilePaused(currentRun);
             if (uploadRunId !== currentRun) return;
 
-            if (!w.docs[docType.key]) {
-              w.uploadStates[docType.key] = 'missing';
-              workerHasError = true;
-              w.uploadErrors[docType.key] = 'Archivo faltante en carpeta';
-              addLog('warn', `  ↳ ${docType.wcName}: omitido (no encontrado en carpeta).`);
-              continue;
-            }
-
-            w.uploadStates[docType.key] = 'uploading';
-            renderUploadTable();
-            await sleep(220);
-
-            if (w.simulateErrorOnDoc === docType.key) {
-              w.uploadStates[docType.key] = 'error';
-              w.uploadErrors[docType.key] = w.simulatedErrorMsg;
-              workerHasError = true;
-              addLog('err', `  ↳ ⚠️ ERROR en ${docType.wcName}: ${w.simulatedErrorMsg}`);
-              // Mark remaining dependent Level 3 docs as blocked if Level 2 failed
-              if (docType.level === 2) {
-                DOC_TYPES.filter(d => d.level > 2).forEach(dep => {
-                  if (w.docs[dep.key]) {
-                    w.uploadStates[dep.key] = 'error';
-                    w.uploadErrors[dep.key] = 'Bloqueado: requiere Contrato validado previamente.';
-                  }
-                });
-                addLog('warn', `  ↳ Documentos dependientes (IRL / Reglamento) marcados como bloqueados. Continuando con siguiente trabajador...`);
-                break;
+            w.overallUploadStatus = 'uploading';
+            updateScopeLock(faenaSnapshot, {
+              heartbeatAt: Date.now(),
+              progress: {
+                currentWorker: `${w.rutInfo.formatted} (${w.nombre})`,
+                processedWorkers: wIdx,
+                totalWorkers: targets.length,
+                uploadedDocs: uploadedDocsCount
               }
-            } else {
-              w.uploadStates[docType.key] = 'done';
-              w.uploadTimes[docType.key] = nowTime();
-              const extraLog = docType.key === 'contrato'
-                ? ` [${w.docs.contrato.meta.tipo}, ${w.docs.contrato.meta.bruto}]`
-                : (portalVersion === 'caserones' && docType.key === 'exPreoc' ? ` [IMC: ${w.docs.exPreoc.meta.imc}]` : '');
-              addLog('ok', `  ↳ ✅ ${docType.wcName} cargado${extraLog}.`);
+            });
+            renderLockBannersAndControls();
+            renderUploadTable();
+            addLog('info', `Procesando RUT ${w.rutInfo.formatted} (${w.nombre} — ${w.workerType})...`);
+
+            // Paso A: Inspección en vivo de #table_documentacion en WebControl
+            if (w.wcGreenDocs.length > 0) {
+              addLog('wc', `  ↳ 🔍 Inspeccionando #table_documentacion en WebControl (${cfg.shortName})...`);
+              await sleep(180);
+              for (const docType of activeDocs) {
+                if (w.wcGreenDocs.includes(docType.key)) {
+                  const stamp = nowShortStamp();
+                  const rec = {
+                    source: 'webcontrol_existing',
+                    fileName: null,
+                    fileHash: null,
+                    wcStatus: 'Ver 🟢 (Vigente)',
+                    recordedAt: stamp,
+                    recordedByUser: op.name,
+                    recordedByHost: op.host
+                  };
+                  recordSharedEntry(faenaSnapshot, w.rawRut, docType.key, rec);
+                  w.uploadStates[docType.key] = 'wc_green';
+                  w.uploadAudit[docType.key] = rec;
+                  const localSkipNote = w.docs[docType.key] ? ' — archivo local omitido (Regla A4)' : ' — sin archivo local';
+                  addLog('wc', `  ↳ ☁️✅ ${docType.wcName}: ya está Ver 🟢 en WebControl${localSkipNote}.`);
+                }
+              }
+              syncWorkersFromSharedState(true);
+              renderInventory();
+              renderUploadTable();
             }
+
+            let workerHasError = false;
+
+            // Paso B: Recorrer nivel 1 -> 2 -> 3
+            for (const docType of activeDocs) {
+              if (uploadRunId !== currentRun) return;
+              await waitWhilePaused(currentRun);
+              if (uploadRunId !== currentRun) return;
+
+              const st = w.uploadStates[docType.key];
+              if (st === 'wc_green') {
+                continue; // Regla A4: nunca sobrescribir Ver 🟢
+              }
+
+              const localDoc = w.docs[docType.key];
+              if (!localDoc) {
+                w.uploadStates[docType.key] = 'missing';
+                addLog('warn', `  ↳ ${docType.wcName}: ausente en carpeta local y pendiente en WC (-).`);
+                continue;
+              }
+
+              if (st === 'skipped') {
+                const aud = w.uploadAudit[docType.key];
+                addLog('info', `  ↳ ⏭️ ${docType.wcName}: omitido (ya subido el ${aud.recordedAt} por ${aud.recordedByUser}).`);
+                continue;
+              }
+
+              // Validar prerrequisitos antes de intentar subir Nivel 2/3
+              const prereq = checkPrereqMet(w, docType);
+              if (!prereq.ok) {
+                w.uploadStates[docType.key] = 'locked';
+                w.uploadErrors[docType.key] = prereq.reason;
+                addLog('warn', `  ↳ 🔒 ${docType.wcName}: bloqueado (${prereq.reason})`);
+                continue;
+              }
+
+              w.uploadStates[docType.key] = 'uploading';
+              renderUploadTable();
+              await sleep(220);
+
+              if (w.simulateErrorOnDoc === docType.key) {
+                w.uploadStates[docType.key] = 'error';
+                w.uploadErrors[docType.key] = w.simulatedErrorMsg;
+                workerHasError = true;
+                addLog('err', `  ↳ ⚠️ ERROR en ${docType.wcName}: ${w.simulatedErrorMsg}`);
+              } else {
+                const stamp = nowShortStamp();
+                const rec = {
+                  source: 'local_upload',
+                  fileName: localDoc.file,
+                  fileHash: localDoc.hash,
+                  recordedAt: stamp,
+                  recordedByUser: op.name,
+                  recordedByHost: op.host
+                };
+                recordSharedEntry(faenaSnapshot, w.rawRut, docType.key, rec);
+                w.uploadStates[docType.key] = 'done';
+                w.uploadAudit[docType.key] = rec;
+                uploadedDocsCount++;
+
+                const extraLog = docType.key === 'contrato'
+                  ? ` [${localDoc.meta.tipo}, ${localDoc.meta.bruto}]`
+                  : (cfg.requiereImc && docType.key === 'exPreoc' ? ` [IMC: ${localDoc.meta.imc}]` : '');
+                addLog('ok', `  ↳ ✅ ${docType.wcName} cargado${extraLog}.`);
+              }
+
+              updateScopeLock(faenaSnapshot, {
+                heartbeatAt: Date.now(),
+                progress: {
+                  currentWorker: `${w.rutInfo.formatted} (${w.nombre})`,
+                  processedWorkers: wIdx,
+                  totalWorkers: targets.length,
+                  uploadedDocs: uploadedDocsCount
+                }
+              });
+            }
+
+            const covered = activeDocs.filter(d => ['done', 'skipped', 'wc_green'].includes(w.uploadStates[d.key])).length;
+            if (workerHasError) {
+              w.overallUploadStatus = 'error';
+            } else if (covered === activeDocs.length) {
+              w.overallUploadStatus = 'done';
+            } else if (covered > 0) {
+              w.overallUploadStatus = 'partial';
+            } else {
+              w.overallUploadStatus = 'incomplete';
+            }
+
+            syncWorkersFromSharedState(true);
+            renderInventory();
+            renderUploadTable();
           }
 
-          w.overallUploadStatus = workerHasError ? 'error' : 'done';
-          renderUploadTable();
-        }
-
-        if (uploadRunId === currentRun) {
-          isUploading = false;
-          isPaused = false;
-          document.getElementById('btn-start-upload').disabled = false;
-          document.getElementById('btn-pause-upload').disabled = true;
-          document.getElementById('portal-version').disabled = false;
-          renderUploadTable();
-          addLog('info', '🏁 Proceso de carga masiva finalizado. Revisa el reporte o los errores marcados con ⚠️.');
-          showToast('Carga masiva finalizada.');
+          if (uploadRunId === currentRun) {
+            updateScopeLock(faenaSnapshot, {
+              heartbeatAt: Date.now(),
+              progress: {
+                currentWorker: 'Finalizado',
+                processedWorkers: targets.length,
+                totalWorkers: targets.length,
+                uploadedDocs: uploadedDocsCount
+              }
+            });
+            addLog('info', `🏁 Carga finalizada (${uploadedDocsCount} documentos subidos en esta corrida). Bloqueo liberado en .altosur_state/locks/.`);
+            showToast('Carga finalizada y bloqueo liberado ✅');
+          }
+        } finally {
+          if (uploadRunId === currentRun) {
+            releaseScopeLock(faenaSnapshot, TAB_ID);
+            isUploading = false;
+            isPaused = false;
+            document.getElementById('btn-pause-upload').disabled = true;
+            document.getElementById('btn-pause-upload').textContent = '⏸ Pausar';
+            document.getElementById('btn-stop-upload').disabled = true;
+            renderLockBannersAndControls();
+            renderInventory();
+            renderUploadTable();
+          }
         }
       }
+
+      // Single-window colleague simulation
+      function stopSimulatedColleague(releaseLock) {
+        if (simColleagueTimer) {
+          clearInterval(simColleagueTimer);
+          simColleagueTimer = null;
+        }
+        if (releaseLock && simColleagueRun) {
+          releaseScopeLock(simColleagueRun.faenaKey, simColleagueRun.ownerTabId);
+        }
+        simColleagueRun = null;
+      }
+
+      document.getElementById('btn-sim-colleague').addEventListener('click', () => {
+        const existingLock = getScopeLock(activeFaenaKey);
+        if (existingLock || isUploading) {
+          showToast('Ya hay una carga o bloqueo activo en esta faena.');
+          return;
+        }
+        const cfg = getActiveFaenaConfig();
+        const activeDocs = getActiveDocs();
+        const op = getOperatorInfo();
+        const simUser = op.name === 'María González' ? 'Camila Rojas' : 'María González';
+        const simHost = op.name === 'María González' ? 'PC-RECLUT-04' : 'PC-RECLUT-03';
+        const ownerId = 'SIM_' + Date.now();
+        const simTargets = workers.filter(w => w.rutInfo.valid && w.overallUploadStatus !== 'done').slice(0, 4);
+        if (simTargets.length === 0) {
+          showToast('No hay trabajadores pendientes para simular; reinicia la demo primero.');
+          return;
+        }
+
+        simColleagueRun = {
+          faenaKey: activeFaenaKey,
+          ownerTabId: ownerId,
+          targets: simTargets,
+          idx: 0,
+          uploadedDocs: 0
+        };
+
+        acquireScopeLock(activeFaenaKey, {
+          lockId: ownerId,
+          scope: getLockScope(activeFaenaKey),
+          maintCode: cfg.maintCode,
+          faenaKey: activeFaenaKey,
+          faenaLabel: cfg.label,
+          lockedByUser: simUser,
+          lockedByHost: simHost,
+          ownerTabId: ownerId,
+          isSimulated: true,
+          startedAt: nowTime(),
+          heartbeatAt: Date.now(),
+          status: 'running',
+          progress: { currentWorker: simTargets[0].nombre, processedWorkers: 0, totalWorkers: simTargets.length, uploadedDocs: 0 }
+        });
+
+        addLog('warn', `👥 ${simUser} (${simHost}) inició carga en ${cfg.label} desde su equipo. Inicio de carga bloqueado aquí.`);
+        renderLockBannersAndControls();
+        renderUploadTable();
+
+        simColleagueTimer = setInterval(() => {
+          if (!simColleagueRun) return;
+          const run = simColleagueRun;
+          if (run.idx >= run.targets.length) {
+            stopSimulatedColleague(true);
+            syncWorkersFromSharedState(false);
+            renderInventory();
+            renderUploadTable();
+            renderLockBannersAndControls();
+            addLog('ok', `🔓 ${simUser} finalizó su carga en ${cfg.label} y liberó el bloqueo.`);
+            showToast(`${simUser} finalizó y liberó el bloqueo 🔓`);
+            return;
+          }
+
+          const w = run.targets[run.idx];
+          activeDocs.forEach(d => {
+            if (w.wcGreenDocs.includes(d.key)) {
+              recordSharedEntry(run.faenaKey, w.rawRut, d.key, {
+                source: 'webcontrol_existing',
+                fileName: null,
+                fileHash: null,
+                wcStatus: 'Ver 🟢 (Vigente)',
+                recordedAt: nowShortStamp(),
+                recordedByUser: simUser,
+                recordedByHost: simHost
+              });
+            } else if (w.docs[d.key] && d.key !== w.simulateErrorOnDoc) {
+              const prereq = (d.level === 1) ||
+                (d.level === 2 && (w.docs.cedula || w.wcGreenDocs.includes('cedula'))) ||
+                (d.level === 3 && (w.docs.cedula || w.wcGreenDocs.includes('cedula')) && (w.docs.contrato || w.wcGreenDocs.includes('contrato')));
+              if (prereq) {
+                recordSharedEntry(run.faenaKey, w.rawRut, d.key, {
+                  source: 'local_upload',
+                  fileName: w.docs[d.key].file,
+                  fileHash: w.docs[d.key].hash,
+                  recordedAt: nowShortStamp(),
+                  recordedByUser: simUser,
+                  recordedByHost: simHost
+                });
+                run.uploadedDocs++;
+              }
+            }
+          });
+
+          run.idx++;
+          updateScopeLock(run.faenaKey, {
+            heartbeatAt: Date.now(),
+            progress: {
+              currentWorker: w.nombre,
+              processedWorkers: run.idx,
+              totalWorkers: run.targets.length,
+              uploadedDocs: run.uploadedDocs
+            }
+          });
+
+          if (run.faenaKey === activeFaenaKey) {
+            syncWorkersFromSharedState(false);
+            renderInventory();
+            renderUploadTable();
+          }
+          renderLockBannersAndControls();
+        }, 950);
+      });
 
       document.getElementById('btn-start-upload').addEventListener('click', startUploadSimulation);
 
@@ -2183,23 +3567,43 @@
         isPaused = !isPaused;
         const btn = document.getElementById('btn-pause-upload');
         btn.textContent = isPaused ? '▶ Reanudar' : '⏸ Pausar';
-        addLog('warn', isPaused ? '⏸ Carga pausada por el operador.' : '▶ Carga reanudada por el operador.');
+        addLog('warn', isPaused ? '⏸ Carga pausada (bloqueo y heartbeat continúan activos).' : '▶ Carga reanudada por el operador.');
         updateUploadKPIs();
+      });
+
+      document.getElementById('btn-stop-upload').addEventListener('click', () => {
+        if (!isUploading) return;
+        uploadRunId++;
+        isUploading = false;
+        isPaused = false;
+        releaseScopeLock(activeFaenaKey, TAB_ID);
+        document.getElementById('btn-pause-upload').disabled = true;
+        document.getElementById('btn-pause-upload').textContent = '⏸ Pausar';
+        document.getElementById('btn-stop-upload').disabled = true;
+        syncWorkersFromSharedState(false);
+        renderLockBannersAndControls();
+        renderInventory();
+        renderUploadTable();
+        addLog('warn', '⏹ Carga detenida manualmente. Bloqueo liberado; los documentos ya subidos quedan guardados.');
+        showToast('Carga detenida y bloqueo liberado.');
       });
 
       document.getElementById('btn-reset-upload').addEventListener('click', () => {
         uploadRunId++;
         isUploading = false;
         isPaused = false;
-        document.getElementById('btn-start-upload').disabled = false;
+        stopSimulatedColleague(true);
+        writeLocks({});
+        writeSharedState(buildSeedSharedState());
         document.getElementById('btn-pause-upload').disabled = true;
         document.getElementById('btn-pause-upload').textContent = '⏸ Pausar';
-        document.getElementById('portal-version').disabled = false;
-        buildWorkerState();
+        document.getElementById('btn-stop-upload').disabled = true;
+        buildWorkerState(false);
         renderInventory();
         renderUploadTable();
+        renderLockBannersAndControls();
         document.getElementById('console-body').innerHTML = '';
-        addLog('info', 'Demo reiniciada. Listo para iniciar carga a WebControl.');
+        addLog('info', 'Demo reiniciada. Estado compartido (.altosur_state) restablecido (3 docs pre-cargados en Carlos Muñoz por María González).');
         showToast('Demo reiniciada.');
       });
 
@@ -2207,8 +3611,41 @@
         document.getElementById('console-body').innerHTML = '';
       });
 
+      // Cross-tab real-time sync (storage event + 1s heartbeat monitor)
+      window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_FAENAS_KEY) {
+          renderFaenaSelectors();
+          loadDraftFromList(selectedMantKey);
+          renderMantenedor();
+          applyFaenaChange(activeFaenaKey);
+          showToast('Configuración de faenas actualizada por un colega ⚙️');
+        } else if (e.key === STORAGE_STATE_KEY || e.key === STORAGE_LOCKS_KEY) {
+          syncWorkersFromSharedState(isUploading);
+          renderInventory();
+          renderUploadTable();
+          renderLockBannersAndControls();
+        }
+      });
+
+      setInterval(() => {
+        const lock = getScopeLock(activeFaenaKey);
+        if (lock && isLockOwnedByAnother(lock)) {
+          renderLockBannersAndControls();
+          updateUploadKPIs();
+        }
+      }, 1000);
+
+      window.addEventListener('beforeunload', () => {
+        if (isUploading) {
+          releaseScopeLock(activeFaenaKey, TAB_ID);
+        }
+        if (simColleagueRun) {
+          releaseScopeLock(simColleagueRun.faenaKey, simColleagueRun.ownerTabId);
+        }
+      });
+
       // ============================================================
-      // 10. EXPORTACIÓN REAL A CSV (COMPATIBLE EXCEL UTF-8 BOM)
+      // 12. EXPORTACIÓN REAL A CSV (COMPATIBLE EXCEL UTF-8 BOM)
       // ============================================================
       function downloadCSV(filename, rows) {
         const csvContent = '\uFEFF' + rows.map(r =>
@@ -2226,36 +3663,49 @@
       }
 
       document.getElementById('btn-export-inv-csv').addEventListener('click', () => {
-        const header = ['RUT', 'DV Valido', 'Nombre', 'Rol', 'Total Archivos', 'Mapeados', ...DOC_TYPES.map(d => d.label), 'Estado'];
+        const activeDocs = getActiveDocs();
+        const cfg = getActiveFaenaConfig();
+        const header = ['RUT', 'DV Valido', 'Tipo Trabajador', 'Nombre', 'Rol', 'Total Archivos', 'Mapeados', ...activeDocs.map(d => d.label), 'Estado'];
         const rows = [header];
         workers.forEach(w => {
           rows.push([
             w.rutInfo.formatted,
             w.rutInfo.valid ? 'SI' : 'NO',
+            w.workerType,
             w.nombre,
             w.rol,
             w.totalFiles,
             w.mappedCount,
-            ...DOC_TYPES.map(d => w.docs[d.key] ? w.docs[d.key].file : 'FALTANTE'),
+            ...activeDocs.map(d => {
+              if (w.uploadStates[d.key] === 'wc_green' && !w.docs[d.key]) return 'VIGENTE EN WEBCONTROL';
+              return w.docs[d.key] ? w.docs[d.key].file : 'FALTANTE';
+            }),
             !w.rutInfo.valid ? 'RUT INVALIDO' : (w.isComplete ? 'COMPLETO' : 'INCOMPLETO')
           ]);
         });
-        downloadCSV('inventario_documental_altosur.csv', rows);
+        downloadCSV(`inventario_${cfg.shortName.toLowerCase()}.csv`, rows);
         showToast('Inventario exportado a CSV (Excel) ✅');
       });
 
       document.getElementById('btn-export-upload-csv').addEventListener('click', () => {
-        const header = ['RUT', 'Nombre', 'Rol', 'Portal', ...DOC_TYPES.map(d => d.wcName), 'Estado Final'];
+        const activeDocs = getActiveDocs();
+        const cfg = getActiveFaenaConfig();
+        const header = ['RUT', 'Tipo', 'Nombre', 'Rol', 'Faena', ...activeDocs.map(d => d.wcName), 'Estado Final'];
         const rows = [header];
         workers.forEach(w => {
           rows.push([
             w.rutInfo.formatted,
+            w.workerType,
             w.nombre,
             w.rol,
-            portalVersion.toUpperCase(),
-            ...DOC_TYPES.map(d => {
+            cfg.label,
+            ...activeDocs.map(d => {
               const st = w.uploadStates[d.key];
-              if (st === 'done') return 'CARGADO (' + (w.uploadTimes[d.key] || '') + ')';
+              const aud = w.uploadAudit[d.key];
+              if (st === 'done') return `CARGADO (${aud ? aud.recordedByUser + ' ' + aud.recordedAt : ''})`;
+              if (st === 'skipped') return `OMITIDO YA SUBIDO (${aud ? aud.recordedByUser + ' ' + aud.recordedAt : ''})`;
+              if (st === 'wc_green') return 'VIGENTE EN WEBCONTROL (VERDE)';
+              if (st === 'locked') return 'BLOQUEADO: ' + (w.uploadErrors[d.key] || '');
               if (st === 'error') return 'ERROR: ' + (w.uploadErrors[d.key] || '');
               if (st === 'missing') return 'FALTANTE';
               return 'EN COLA';
@@ -2263,18 +3713,406 @@
             w.overallUploadStatus.toUpperCase()
           ]);
         });
-        downloadCSV('reporte_carga_webcontrol.csv', rows);
+        downloadCSV(`reporte_carga_${cfg.shortName.toLowerCase()}.csv`, rows);
         showToast('Reporte de carga exportado a CSV (Excel) ✅');
       });
 
       // ============================================================
-      // 11. INICIALIZACIÓN
+      // 12.5 MANTENEDOR VISUAL DE FAENAS (config_faenas.json)
       // ============================================================
-      buildWorkerState();
+      let selectedMantKey = 'anglo_los_bronces';
+      let editingFaenaDraft = null;
+      let mantIsDirty = false;
+
+      function cloneFaenaObj(f) {
+        return JSON.parse(JSON.stringify(f));
+      }
+
+      function loadDraftFromList(faenaKey) {
+        const target = getFaenaByKey(faenaKey);
+        selectedMantKey = target.key;
+        editingFaenaDraft = cloneFaenaObj(target);
+        mantIsDirty = false;
+      }
+
+      function markMantDirty() {
+        mantIsDirty = true;
+        document.getElementById('mf-dirty-badge').style.display = 'inline-flex';
+      }
+
+      function renderMantenedorList() {
+        const listEl = document.getElementById('faena-list-container');
+        const faenas = getFaenas();
+        listEl.innerHTML = '';
+
+        faenas.forEach(f => {
+          const obligCount = f.docs.filter(d => d.included).length;
+          const item = document.createElement('div');
+          item.className = 'faena-list-item' + (f.key === selectedMantKey ? ' active' : '');
+          item.setAttribute('data-select-faena', f.key);
+          item.innerHTML = `
+            <div class="faena-item-top">
+              <span>${escapeHtml(f.label)}</span>
+              <span class="rol-pill">${obligCount} oblig.</span>
+            </div>
+            <div class="faena-item-meta">
+              <span>${escapeHtml(f.shortName)}</span>
+              <span>${f.portalVersion === 'caserones_classic' ? 'Clásica' : 'Anglo 4.2'}${f.requiereImc ? ' • IMC' : ''}</span>
+            </div>
+          `;
+          listEl.appendChild(item);
+        });
+      }
+
+      function renderMantenedorDetail() {
+        if (!editingFaenaDraft) loadDraftFromList(selectedMantKey);
+        const d = editingFaenaDraft;
+
+        document.getElementById('mf-editor-title').textContent = `✏️ Editando: ${d.label}`;
+        document.getElementById('mf-dirty-badge').style.display = mantIsDirty ? 'inline-flex' : 'none';
+        document.getElementById('mf-label').value = d.label;
+        document.getElementById('mf-division').value = d.shortName;
+        document.getElementById('mf-portal').value = d.portalVersion;
+        document.getElementById('mf-url').value = d.url;
+        document.getElementById('mf-maint').value = d.maintCode;
+        document.getElementById('mf-path').value = d.defaultPath;
+        document.getElementById('mf-imc').checked = Boolean(d.requiereImc);
+
+        const includedCount = d.docs.filter(x => x.included).length;
+        document.getElementById('mf-included-count').textContent = includedCount;
+
+        const tbody = document.getElementById('mf-docs-body');
+        tbody.innerHTML = '';
+
+        d.docs.forEach((doc, idx) => {
+          const tr = document.createElement('tr');
+          if (!doc.included) tr.style.opacity = '0.62';
+          tr.innerHTML = `
+            <td class="col-center">
+              <input type="checkbox" data-doc-idx="${idx}" data-doc-field="included" ${doc.included ? 'checked' : ''} title="Incluir como documento obligatorio de esta faena" />
+            </td>
+            <td>
+              <input type="text" class="tbl-input" data-doc-idx="${idx}" data-doc-field="label" value="${escapeAttr(doc.label)}" />
+            </td>
+            <td>
+              <input type="text" class="tbl-input" data-doc-idx="${idx}" data-doc-field="wcName" value="${escapeAttr(doc.wcName)}" />
+            </td>
+            <td>
+              <input type="text" class="tbl-input mono" data-doc-idx="${idx}" data-doc-field="filePattern" value="${escapeAttr(doc.filePattern)}" />
+            </td>
+            <td>
+              <select class="tbl-select" data-doc-idx="${idx}" data-doc-field="level">
+                <option value="1" ${doc.level === 1 ? 'selected' : ''}>Nivel 1 (Base)</option>
+                <option value="2" ${doc.level === 2 ? 'selected' : ''}>Nivel 2 (req. Cédula)</option>
+                <option value="3" ${doc.level === 3 ? 'selected' : ''}>Nivel 3 (req. Contrato)</option>
+              </select>
+            </td>
+            <td class="col-center">
+              <input type="checkbox" data-doc-idx="${idx}" data-doc-field="vencObligatorio" ${doc.vencObligatorio ? 'checked' : ''} title="Exige fecha de vencimiento obligatoria (*)" />
+            </td>
+            <td class="col-center">
+              <button class="btn-icon" data-remove-doc="${idx}" title="Quitar fila de documento">✕</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderMantenedor() {
+        renderMantenedorList();
+        renderMantenedorDetail();
+      }
+
+      document.getElementById('faena-list-container').addEventListener('click', (e) => {
+        const card = e.target.closest('[data-select-faena]');
+        if (!card) return;
+        const key = card.getAttribute('data-select-faena');
+        loadDraftFromList(key);
+        renderMantenedor();
+      });
+
+      function bindDraftInput(id, prop, isCheckbox) {
+        document.getElementById(id).addEventListener(isCheckbox ? 'change' : 'input', (e) => {
+          if (!editingFaenaDraft) return;
+          editingFaenaDraft[prop] = isCheckbox ? e.target.checked : e.target.value;
+          markMantDirty();
+          if (prop === 'portalVersion' && !mantIsDirty) return;
+        });
+      }
+
+      bindDraftInput('mf-label', 'label', false);
+      bindDraftInput('mf-division', 'shortName', false);
+      bindDraftInput('mf-portal', 'portalVersion', false);
+      bindDraftInput('mf-url', 'url', false);
+      bindDraftInput('mf-maint', 'maintCode', false);
+      bindDraftInput('mf-path', 'defaultPath', false);
+      bindDraftInput('mf-imc', 'requiereImc', true);
+
+      document.getElementById('mf-docs-body').addEventListener('input', (e) => {
+        const idx = parseInt(e.target.getAttribute('data-doc-idx'), 10);
+        const field = e.target.getAttribute('data-doc-field');
+        if (Number.isNaN(idx) || !field || !editingFaenaDraft.docs[idx]) return;
+        if (e.target.type === 'checkbox') return;
+        editingFaenaDraft.docs[idx][field] = field === 'level' ? parseInt(e.target.value, 10) : e.target.value;
+        markMantDirty();
+      });
+
+      document.getElementById('mf-docs-body').addEventListener('change', (e) => {
+        const idx = parseInt(e.target.getAttribute('data-doc-idx'), 10);
+        const field = e.target.getAttribute('data-doc-field');
+        if (Number.isNaN(idx) || !field || !editingFaenaDraft.docs[idx]) return;
+        if (e.target.type === 'checkbox') {
+          editingFaenaDraft.docs[idx][field] = e.target.checked;
+        } else {
+          editingFaenaDraft.docs[idx][field] = field === 'level' ? parseInt(e.target.value, 10) : e.target.value;
+        }
+        document.getElementById('mf-included-count').textContent = editingFaenaDraft.docs.filter(x => x.included).length;
+        markMantDirty();
+      });
+
+      document.getElementById('mf-docs-body').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove-doc]');
+        if (!btn) return;
+        const idx = parseInt(btn.getAttribute('data-remove-doc'), 10);
+        if (editingFaenaDraft.docs.length <= 1) {
+          showToast('Debe quedar al menos un documento en la faena.');
+          return;
+        }
+        editingFaenaDraft.docs.splice(idx, 1);
+        markMantDirty();
+        renderMantenedorDetail();
+      });
+
+      document.getElementById('btn-mf-add-doc').addEventListener('click', () => {
+        const n = editingFaenaDraft.docs.length + 1;
+        editingFaenaDraft.docs.push({
+          key: 'doc_custom_' + Date.now().toString(36).slice(-4),
+          label: 'Nuevo Doc ' + n,
+          wcName: 'Documento Adicional ' + n,
+          filePattern: '*_DOC_' + n + '.*',
+          level: 1,
+          vencObligatorio: false,
+          included: true
+        });
+        markMantDirty();
+        renderMantenedorDetail();
+      });
+
+      document.getElementById('btn-mf-save').addEventListener('click', () => {
+        if (!editingFaenaDraft) return;
+        if (!editingFaenaDraft.label.trim()) {
+          showToast('Ingresa un nombre visible para la faena.');
+          return;
+        }
+        const includedDocs = editingFaenaDraft.docs.filter(d => d.included);
+        if (includedDocs.length === 0) {
+          showToast('Marca al menos 1 documento obligatorio.');
+          return;
+        }
+        const faenas = getFaenas();
+        const idx = faenas.findIndex(f => f.key === editingFaenaDraft.key);
+        if (idx >= 0) faenas[idx] = cloneFaenaObj(editingFaenaDraft);
+        else faenas.push(cloneFaenaObj(editingFaenaDraft));
+        writeFaenasConfig(faenas);
+        mantIsDirty = false;
+        renderFaenaSelectors();
+        renderMantenedor();
+        applyFaenaChange(editingFaenaDraft.key);
+        addLog('ok', `⚙️ Configuración guardada en config_faenas.json para "${editingFaenaDraft.label}" (${includedDocs.length} obligatorios).`);
+        showToast('Faena guardada y aplicada en Inventario y Carga ✅');
+      });
+
+      document.getElementById('btn-mf-new').addEventListener('click', () => {
+        const faenas = getFaenas();
+        const suffix = (faenas.length + 1);
+        const newKey = 'faena_custom_' + Date.now().toString(36).slice(-4);
+        const created = {
+          key: newKey,
+          label: 'Anglo — Nueva Faena ' + suffix,
+          shortName: 'NUEVA_FAENA_' + suffix,
+          portalVersion: 'anglo_42',
+          maintCode: 'MANT-ANG-202612',
+          url: 'webcontrol.anglochile.cl/Webcontrol42',
+          defaultPath: 'C:\\OneDrive - Alto Sur\\Mantenciones\\Nueva_Faena_' + suffix,
+          requiereImc: false,
+          docs: cloneCatalogWithIncluded(['cedula', 'exPreoc', 'contrato'])
+        };
+        faenas.push(created);
+        writeFaenasConfig(faenas);
+        loadDraftFromList(newKey);
+        renderFaenaSelectors();
+        renderMantenedor();
+        showToast('Nueva faena creada. Ajusta sus documentos y guarda 💾.');
+      });
+
+      document.getElementById('btn-mf-dup').addEventListener('click', () => {
+        const faenas = getFaenas();
+        const base = getFaenaByKey(selectedMantKey);
+        const copy = cloneFaenaObj(base);
+        copy.key = base.key + '_copia_' + Date.now().toString(36).slice(-4);
+        copy.label = base.label + ' (Copia)';
+        copy.shortName = base.shortName + '_COPIA';
+        faenas.push(copy);
+        writeFaenasConfig(faenas);
+        loadDraftFromList(copy.key);
+        renderFaenaSelectors();
+        renderMantenedor();
+        showToast('Faena duplicada 📋');
+      });
+
+      document.getElementById('btn-mf-del').addEventListener('click', () => {
+        const faenas = getFaenas();
+        if (faenas.length <= 1) {
+          showToast('Debe existir al menos una faena configurada.');
+          return;
+        }
+        const filtered = faenas.filter(f => f.key !== selectedMantKey);
+        writeFaenasConfig(filtered);
+        const nextKey = filtered[0].key;
+        loadDraftFromList(nextKey);
+        renderFaenaSelectors();
+        renderMantenedor();
+        applyFaenaChange(nextKey);
+        showToast('Faena eliminada.');
+      });
+
+      function buildExportConfigPayload() {
+        const op = getOperatorInfo();
+        return {
+          schema_version: '1.0',
+          updated_at: new Date().toISOString(),
+          updated_by: op.name,
+          faenas: getFaenas().map(f => ({
+            id: f.key,
+            nombre: f.label,
+            division_webcontrol: f.shortName,
+            portal_version: f.portalVersion,
+            portal_url: f.url,
+            codigo_mantencion_defecto: f.maintCode,
+            ruta_carpeta_defecto: f.defaultPath,
+            requiere_imc: f.requiereImc,
+            documentos: f.docs.map(d => ({
+              key: d.key,
+              label: d.label,
+              wc_name: d.wcName,
+              file_pattern: d.filePattern,
+              level: d.level,
+              vencimiento_obligatorio: d.vencObligatorio,
+              included: d.included
+            }))
+          }))
+        };
+      }
+
+      function downloadJsonFile(filename, dataObj) {
+        const jsonStr = JSON.stringify(dataObj, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('btn-mf-view-json').addEventListener('click', () => {
+        document.getElementById('json-preview-text').value = JSON.stringify(buildExportConfigPayload(), null, 2);
+        document.getElementById('modal-json').classList.add('open');
+      });
+
+      document.getElementById('btn-copy-json').addEventListener('click', () => {
+        const text = document.getElementById('json-preview-text').value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('JSON copiado al portapapeles ✅'));
+        } else {
+          document.getElementById('json-preview-text').select();
+          document.execCommand('copy');
+          showToast('JSON copiado al portapapeles ✅');
+        }
+      });
+
+      document.getElementById('btn-mf-export-json').addEventListener('click', () => {
+        downloadJsonFile('config_faenas.json', buildExportConfigPayload());
+        showToast('config_faenas.json exportado ✅');
+      });
+
+      document.getElementById('btn-download-json-modal').addEventListener('click', () => {
+        downloadJsonFile('config_faenas.json', buildExportConfigPayload());
+        showToast('config_faenas.json exportado ✅');
+      });
+
+      document.getElementById('btn-mf-import-json').addEventListener('click', () => {
+        document.getElementById('input-import-json').value = '';
+        document.getElementById('input-import-json').click();
+      });
+
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            if (!parsed || !Array.isArray(parsed.faenas) || parsed.faenas.length === 0) {
+              showToast('Archivo JSON inválido: falta arreglo faenas.');
+              return;
+            }
+            const imported = parsed.faenas.map(f => normalizeFaena({
+              key: f.id || f.key,
+              label: f.nombre || f.label,
+              shortName: f.division_webcontrol || f.shortName,
+              portalVersion: f.portal_version || f.portalVersion,
+              url: f.portal_url || f.url,
+              maintCode: f.codigo_mantencion_defecto || f.maintCode,
+              defaultPath: f.ruta_carpeta_defecto || f.defaultPath,
+              requiereImc: f.requiere_imc !== undefined ? f.requiere_imc : f.requiereImc,
+              docs: (f.documentos || f.docs || []).map(d => ({
+                key: d.key,
+                label: d.label,
+                wcName: d.wc_name || d.wcName,
+                filePattern: d.file_pattern || d.filePattern,
+                level: d.level,
+                vencObligatorio: d.vencimiento_obligatorio !== undefined ? d.vencimiento_obligatorio : d.vencObligatorio,
+                included: d.included
+              }))
+            }));
+            writeFaenasConfig(imported);
+            loadDraftFromList(imported[0].key);
+            renderFaenaSelectors();
+            renderMantenedor();
+            applyFaenaChange(imported[0].key);
+            showToast(`Importadas ${imported.length} faenas desde JSON ✅`);
+          } catch (err) {
+            showToast('No se pudo leer el archivo JSON.');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      document.getElementById('btn-mf-restore').addEventListener('click', () => {
+        const defaults = buildDefaultFaenas();
+        writeFaenasConfig(defaults);
+        loadDraftFromList(defaults[0].key);
+        renderFaenaSelectors();
+        renderMantenedor();
+        applyFaenaChange(defaults[0].key);
+        showToast('Configuración restaurada a Los Bronces (8), Las Tórtolas (7) y Caserones (6).');
+      });
+
+      // ============================================================
+      // 13. INICIALIZACIÓN
+      // ============================================================
+      renderFaenaSelectors();
+      loadDraftFromList(activeFaenaKey);
+      renderMantenedor();
+      buildWorkerState(false);
       renderInventory();
       renderUploadTable();
-      addLog('info', 'Sistema inicializado. 8 carpetas detectadas en ' + document.getElementById('root-folder-path').value);
-      addLog('info', 'Listo para presentar: puedes probar filtros, tooltips y simular la carga en vivo.');
+      renderLockBannersAndControls();
+      addLog('info', 'Sistema inicializado en Los Bronces (8 documentos obligatorios). 8 carpetas detectadas.');
+      addLog('info', 'Prueba: 1) Cambiar de Los Bronces a Las Tórtolas, 2) Seleccionar "Con Pendientes" e iniciar carga, 3) Probar "Simular colega cargando" o editar reglas en "Mantenedor de Faenas".');
     })();
   </script>
 </body>
